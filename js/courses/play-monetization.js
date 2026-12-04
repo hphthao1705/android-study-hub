@@ -934,6 +934,203 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
           </section>
         </div>
       `
+    },
+    {
+      id: "rtdn-webhook-setup",
+      num: "07",
+      badge: "Backend",
+      title: "Cấu Hình & Kiểm Tra Webhook RTDN",
+      desc: "Real-time Developer Notifications: Google Play đẩy sự kiện mua / gia hạn / hủy / refund qua Cloud Pub/Sub về webhook backend. Cách setup Topic, Push Subscription, liên kết Play Console và checklist kiểm tra.",
+      content: `
+        <div class="space-y-8">
+          ${header("07", "RTDN / Webhook", "Cấu Hình & Kiểm Tra Webhook RTDN", "Thay vì backend liên tục gọi API hỏi Google user đã gia hạn chưa, hãy để Google Play chủ động báo cho backend mỗi khi trạng thái gói thay đổi.")}
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+            <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> RTDN cần đúng <strong>3 mắt xích</strong>: Topic Pub/Sub có quyền <strong>Pub/Sub Publisher</strong> cho tài khoản dịch vụ của Google Play &rarr; Push Subscription trỏ về URL webhook &rarr; Topic được khai báo trong Play Console. Thiếu một mắt xích là sự kiện không tới backend.</p>
+          </div>
+
+          <section class="space-y-4">
+            ${sectionTitle(1, "Webhook và RTDN là gì?")}
+            <div class="${card}">
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Webhook:</strong> cơ chế giao tiếp theo sự kiện qua HTTP. Thay vì backend <em>polling</em> (hỏi liên tục), hệ thống nguồn chủ động gửi một request <code class="${inlineCode}">POST</code> chứa dữ liệu sự kiện tới một URL cố định của backend ngay khi có thay đổi.</li>
+                <li><strong>RTDN (Real-time Developer Notifications):</strong> dịch vụ thông báo thời gian thực của Google Play. Khi có sự kiện (mua mới, gia hạn, hủy gia hạn, hết hạn, hoàn tiền...), Google Play đẩy thông báo vào <strong>Google Cloud Pub/Sub</strong>; Pub/Sub chuyển tiếp (push) về webhook để backend cập nhật quyền sử dụng (<em>entitlement</em>) của user.</li>
+              </ul>
+              <p class="${text}"><strong>Luồng dữ liệu:</strong></p>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Google Play Billing</span>
+                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                <span class="px-2.5 py-1.5 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Pub/Sub Topic</span>
+                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                <span class="px-2.5 py-1.5 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Push Subscription</span>
+                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                <span class="px-2.5 py-1.5 rounded-lg bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">Backend Webhook (HTTP POST)</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>RTDN chỉ là "chuông báo":</strong> thông báo chỉ chứa <code class="${inlineCode}">purchaseToken</code> và loại sự kiện, <strong>không</strong> chứa trạng thái đầy đủ của gói. Khi nhận được, backend phải gọi Google Play Developer API (ví dụ <code class="${inlineCode}">purchases.subscriptionsv2.get</code>) để lấy trạng thái thật rồi mới cập nhật DB.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(2, "Bước 1: Tạo Topic & cấp quyền trên Google Cloud Console")}
+            <div class="${card}">
+              <ol class="list-decimal pl-5 space-y-1.5 ${text}">
+                <li>Mở <strong>Google Cloud Console</strong>, chọn đúng Project liên kết với ứng dụng.</li>
+                <li>Vào <strong>Pub/Sub &rarr; Topics &rarr; Create topic</strong>.</li>
+                <li>Đặt <strong>Topic ID</strong> (ví dụ <code class="${inlineCode}">android-webhook</code>), giữ mặc định các tùy chọn khác, bấm <strong>Create</strong>. Tên đầy đủ của topic có dạng:
+                  <pre class="${code} mt-2"><code>projects/{project-id}/topics/{topic-id}</code></pre>
+                </li>
+                <li>Trong trang chi tiết Topic, mở bảng <strong>Permissions</strong> (bên phải) &rarr; <strong>Add principal</strong>:
+                  <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                    <li><strong>New principals:</strong> <code class="${inlineCode}">google-play-developer-notifications@system.gserviceaccount.com</code></li>
+                    <li><strong>Role:</strong> <strong>Pub/Sub Publisher</strong></li>
+                    <li>Bấm <strong>Save</strong>.</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
+              <p class="text-red-700 dark:text-red-300 text-sm"><i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Không thêm được principal?</strong> Nếu tổ chức bật Organization Policy <strong>Domain restricted sharing</strong> (<code class="${inlineCode}">iam.allowedPolicyMemberDomains</code>), GCP sẽ chặn thêm tài khoản ngoài domain công ty, kể cả tài khoản dịch vụ của Google Play. Cần nhờ admin tổ chức tạo ngoại lệ cho project này.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(3, "Bước 2: Tạo Push Subscription trỏ về webhook")}
+            <div class="${card}">
+              <p class="${text}">Trong trang chi tiết Topic, tab <strong>Subscriptions &rarr; Create subscription</strong> (hoặc <strong>Pub/Sub &rarr; Subscriptions &rarr; Create subscription</strong>):</p>
+              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700/50">
+                <table class="w-full text-sm">
+                  <thead class="bg-slate-50 dark:bg-slate-800/60">
+                    <tr>
+                      <th class="${th}">Trường</th>
+                      <th class="${th}">Giá trị khuyến nghị</th>
+                      <th class="${th}">Ghi chú</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="${td}">Subscription ID</td><td class="${td}"><code class="${inlineCode}">android-webhook-prod-sub</code></td><td class="${td}">Đặt tên phân biệt môi trường (stage / prod).</td></tr>
+                    <tr><td class="${td}">Cloud Pub/Sub topic</td><td class="${td}">Topic ở Bước 1</td><td class="${td}"><code class="${inlineCode}">projects/{project-id}/topics/{topic-id}</code></td></tr>
+                    <tr><td class="${td}">Delivery type</td><td class="${td}"><strong>Push</strong></td><td class="${td}">Pub/Sub chủ động gọi vào backend.</td></tr>
+                    <tr><td class="${td}">Endpoint URL</td><td class="${td}"><code class="${inlineCode}">https://api.example.com/webhook/v1/google-play</code></td><td class="${td}">Bắt buộc HTTPS, đúng route và đúng môi trường.</td></tr>
+                    <tr><td class="${td}">Payload unwrapping</td><td class="${td}">Tắt (mặc định)</td><td class="${td}">Tắt: body là JSON chuẩn của Pub/Sub, dữ liệu nằm trong <code class="${inlineCode}">message.data</code> dạng Base64. Bật: body là dữ liệu thô. Chọn theo cách backend parse.</td></tr>
+                    <tr><td class="${td}">Acknowledgement deadline</td><td class="${td}">30 giây</td><td class="${td}">Đủ thời gian cho backend gọi Play Developer API trước khi trả <code class="${inlineCode}">2xx</code>. Quá hạn, Pub/Sub coi như lỗi và gửi lại.</td></tr>
+                    <tr><td class="${td}">Message retention duration</td><td class="${td}">7 ngày (mặc định)</td><td class="${td}">Server bảo trì vài giờ vẫn không mất sự kiện; Pub/Sub tự retry.</td></tr>
+                    <tr><td class="${td}">Expiration period</td><td class="${td}"><strong>Never expire</strong></td><td class="${td}">Mặc định subscription <strong>tự bị xóa sau 31 ngày không hoạt động</strong>. Với app ít giao dịch, đây là lỗi "đột nhiên mất webhook" kinh điển.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="${text}">Bấm <strong>Create</strong> (hoặc <strong>Update</strong> nếu đang sửa).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Bảo mật endpoint:</strong> URL webhook là public, ai biết URL cũng gọi được. Nên bật <strong>Enable authentication</strong> trong Push Subscription (gắn một service account) để Pub/Sub gửi kèm OIDC token trong header <code class="${inlineCode}">Authorization: Bearer ...</code>; backend xác thực token này trước khi xử lý.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(4, "Bước 3: Liên kết Topic vào Google Play Console")}
+            <div class="${card}">
+              <ol class="list-decimal pl-5 space-y-1.5 ${text}">
+                <li>Mở <strong>Google Play Console</strong>, chọn ứng dụng.</li>
+                <li>Vào <strong>Monetize with Play &rarr; Monetization setup</strong>.</li>
+                <li>Ở phần <strong>Real-time developer notifications</strong>:
+                  <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                    <li>Tích <strong>Enable real-time notifications</strong>.</li>
+                    <li><strong>Topic name:</strong> dán chính xác <code class="${inlineCode}">projects/{project-id}/topics/{topic-id}</code>.</li>
+                    <li><strong>Notification content:</strong>
+                      <ul class="list-disc pl-5 mt-1 space-y-1">
+                        <li><em>Subscriptions and voided purchases only</em>: app chỉ bán gói định kỳ và cần theo dõi hoàn tiền.</li>
+                        <li><em>Subscriptions, voided purchases, and all one-time products</em>: app có bán cả gói mua một lần (Lifetime / In-app product).</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>Bấm <strong>Save changes</strong> (góc dưới bên phải).</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(5, "Payload backend nhận được")}
+            <div class="${card}">
+              <p class="${text}">Với Payload unwrapping tắt, body request có dạng:</p>
+              <pre class="${code}"><code>{
+  "message": {
+    "data": "eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOi...",  // Base64
+    "messageId": "136969346945",
+    "publishTime": "2026-12-04T03:12:45.123Z"
+  },
+  "subscription": "projects/{project-id}/subscriptions/android-webhook-prod-sub"
+}</code></pre>
+              <p class="${text}">Giải mã Base64 <code class="${inlineCode}">message.data</code> sẽ ra một trong các dạng sau:</p>
+              <pre class="${code}"><code>// Khi bấm "Send test notification"
+{ "version": "1.0", "packageName": "com.example.app",
+  "eventTimeMillis": "1764817965123",
+  "testNotification": { "version": "1.0" } }
+
+// Sự kiện subscription (gia hạn, hủy, hết hạn...)
+{ "version": "1.0", "packageName": "com.example.app",
+  "eventTimeMillis": "1764817965123",
+  "subscriptionNotification": {
+    "version": "1.0", "notificationType": 2,   // 2 = SUBSCRIPTION_RENEWED
+    "purchaseToken": "abcd...", "subscriptionId": "premium_monthly" } }
+
+// Có thể gặp thêm: oneTimeProductNotification, voidedPurchaseNotification</code></pre>
+              <p class="${text}">Xử lý xong (kể cả khi bỏ qua thông báo test) thì trả <code class="${inlineCode}">200</code> / <code class="${inlineCode}">204</code>. Mọi mã khác <code class="${inlineCode}">2xx</code> hoặc timeout đều khiến Pub/Sub gửi lại, nên logic xử lý phải <strong>idempotent</strong> (nhận trùng một sự kiện không gây sai dữ liệu).</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(6, "Checklist kiểm tra hệ thống đã setup đúng")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Hạng mục</th>
+                    <th class="${th}">Vị trí kiểm tra</th>
+                    <th class="${th}">Dấu hiệu đạt (Pass)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}"><strong>1. Quyền Publisher của Google Play</strong></td><td class="${td}">GCP &rarr; Pub/Sub &rarr; Topics &rarr; chọn Topic &rarr; <strong>Permissions</strong></td><td class="${td}">Có principal <code class="${inlineCode}">google-play-developer-notifications@system.gserviceaccount.com</code> với role <strong>Pub/Sub Publisher</strong>.</td></tr>
+                  <tr><td class="${td}"><strong>2. Endpoint URL</strong></td><td class="${td}">GCP &rarr; Pub/Sub &rarr; Subscriptions &rarr; mở Subscription &rarr; <strong>Details</strong></td><td class="${td}">Delivery type là <code class="${inlineCode}">Push</code>; Push endpoint khớp từng ký tự với URL backend đúng môi trường; Expiration là <em>Never</em>.</td></tr>
+                  <tr><td class="${td}"><strong>3. Kết nối từ Play Console</strong></td><td class="${td}">Play Console &rarr; Monetization setup &rarr; <strong>Send test notification</strong></td><td class="${td}">Hiện thông báo gửi thành công, không báo lỗi quyền truy cập Topic.</td></tr>
+                  <tr><td class="${td}"><strong>4. Backend tiếp nhận & phản hồi</strong></td><td class="${td}">Log backend + tab <strong>Metrics</strong> của Subscription</td><td class="${td}">Backend nhận <code class="${inlineCode}">POST</code> chứa <code class="${inlineCode}">testNotification</code> và trả <code class="${inlineCode}">200</code>; biểu đồ <strong>Unacked messages</strong> không tăng tồn đọng.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(7, "Lưu ý vận hành & lỗi thường gặp")}
+            <div class="${card}">
+              <p class="${text}"><strong>Tách Staging và Production</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li>Một package name chỉ khai báo được <strong>một</strong> Topic trong Play Console.</li>
+                <li>Muốn cả Staging và Production cùng nhận sự kiện: tạo <strong>2 Push Subscription</strong> (một trỏ URL stage, một trỏ URL prod) cùng gắn vào <strong>một</strong> Topic. Mỗi subscription nhận một bản sao của mọi thông báo.</li>
+                <li>Hệ quả: backend Staging sẽ nhận cả sự kiện của user thật. Staging chỉ được đọc / ghi log, không được thay đổi dữ liệu production.</li>
+              </ul>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Triệu chứng</th>
+                    <th class="${th}">Nguyên nhân</th>
+                    <th class="${th}">Cách xử lý</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}">Bảng Permissions báo <em>"You don't have permission to view..."</em> hoặc nút Edit bị mờ</td><td class="${td}">Tài khoản GCP của bạn chỉ có quyền Viewer</td><td class="${td}">Nhờ DevOps / Owner cấp <strong>Pub/Sub Editor</strong> hoặc <strong>Pub/Sub Admin</strong>.</td></tr>
+                  <tr><td class="${td}"><strong>Send test notification</strong> báo lỗi</td><td class="${td}">Sai tên Topic, hoặc thiếu role Pub/Sub Publisher cho tài khoản dịch vụ Google Play</td><td class="${td}">Kiểm tra lại mục 1 của checklist và chuỗi Topic name trong Play Console.</td></tr>
+                  <tr><td class="${td}">Gửi test thành công nhưng <strong>Unacked messages</strong> tăng</td><td class="${td}">Lỗi phía backend: sai route (<code class="${inlineCode}">404</code>), bị chặn xác thực / tường lửa (<code class="${inlineCode}">401</code> / <code class="${inlineCode}">403</code>), lỗi server (<code class="${inlineCode}">5xx</code>) hoặc xử lý quá ack deadline</td><td class="${td}">Xem log backend; đảm bảo trả <code class="${inlineCode}">2xx</code> nhanh. Pub/Sub sẽ tiếp tục retry đến hết thời gian retention.</td></tr>
+                  <tr><td class="${td}">Webhook từng chạy, rồi đột nhiên im lặng</td><td class="${td}">Subscription hết hạn do 31 ngày không hoạt động và bị xóa</td><td class="${td}">Tạo lại subscription với Expiration <strong>Never expire</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `
     }
   ]
 };
