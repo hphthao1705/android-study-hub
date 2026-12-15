@@ -1189,6 +1189,10 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
             <div class="${card}">
               <p class="${text}">Ở trường <strong>Eligibility criteria</strong>, chọn <strong>Existing subscribers trying to cancel</strong>, rồi chọn một trong hai:</p>
             </div>
+            <figure class="space-y-2">
+              <img src="images/play-monetization/retention-eligibility-criteria.png" alt="Dropdown Eligibility criteria trên Play Console: mục Existing subscribers trying to cancel mở ra hai lựa chọn Cohort-level retention offer và User-level retention offer" class="w-full rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">Add offer &rarr; Eligibility criteria &rarr; Existing subscribers trying to cancel</figcaption>
+            </figure>
             <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
               <table class="w-full text-sm bg-white dark:bg-slate-800/30">
                 <thead class="bg-slate-50 dark:bg-slate-800/60">
@@ -1208,6 +1212,10 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(4, "User criteria: ai đủ điều kiện")}
+            <figure class="space-y-2">
+              <img src="images/play-monetization/retention-user-offer-criteria.png" alt="Phần User criteria (Paid subscription duration, Minimum offer cooldown duration với One-time offer và Multiple) và Offer criteria (Start date and time, End date and time) trên Play Console" class="w-full max-w-2xl mx-auto rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">User criteria và Offer criteria (mục 4 và 5)</figcaption>
+            </figure>
             <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
               <table class="w-full text-sm bg-white dark:bg-slate-800/30">
                 <thead class="bg-slate-50 dark:bg-slate-800/60">
@@ -1249,6 +1257,10 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(6, "Phases: giảm bao nhiêu, trong bao lâu")}
+            <figure class="space-y-2">
+              <img src="images/play-monetization/retention-phases.png" alt="Phần Phases trên Play Console, chưa có phase nào, ghi Add up to 1 pricing phase for subscribers to receive và nút Add phase" class="w-full rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">Retention offer chỉ cho thêm tối đa 1 pricing phase</figcaption>
+            </figure>
             <div class="${card}">
               <p class="${text}">Retention offer chỉ cho tạo <strong>1 pricing phase</strong>. Hết phase đó, gói tự quay về giá gốc của base plan. Vì chỉ có 1 phase nên không làm được kiểu "tháng đầu giảm 50%, tháng sau giảm 25%".</p>
               <p class="${text}">Bấm <strong>Add phase</strong> để cấu hình. Các trường trong hộp thoại thường gồm:</p>
