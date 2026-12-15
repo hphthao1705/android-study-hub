@@ -1131,6 +1131,215 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
           </section>
         </div>
       `
+    },
+    {
+      id: "retention-offer-setup",
+      num: "08",
+      badge: "Subscription",
+      title: "Cấu Hình Retention Offer Giữ Chân Khách Hủy Gói",
+      desc: "Hiện ưu đãi ngay khi khách bấm hủy gói trên Google Play: gắn offer vào base plan đang bán, chọn Cohort-level, cấu hình User criteria, Offer criteria, Phases, hạn chế lạm dụng và xử lý RTDN ở backend.",
+      content: `
+        <div class="space-y-8">
+          ${header("08", "Retention", "Cấu Hình Retention Offer Giữ Chân Khách Hủy Gói", "Khi khách bấm hủy gói trong Play Store, Google Play tự hiện một ưu đãi giảm giá cho kỳ tiếp theo. App không cần thêm UI hay phát hành build mới.")}
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+            <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> Tạo offer trên <strong>base plan đang bán</strong> của subscription hiện có, <strong>không</strong> tạo subscription ID mới. Với đợt thử đầu tiên, chọn <strong>Cohort-level</strong>, <strong>One-time offer</strong>, giảm giá <strong>1 kỳ</strong> và đặt ngày kết thúc. Backend bắt buộc phải có RTDN.</p>
+          </div>
+
+          <section class="space-y-4">
+            ${sectionTitle(1, "Retention khác Win-back thế nào?")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Luồng</th>
+                    <th class="${th}">Khi nào xảy ra</th>
+                    <th class="${th}">Ví dụ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}"><strong>Retention</strong> (giữ chân)</td><td class="${td}">Khách bấm hủy khi gói <strong>vẫn còn hiệu lực</strong></td><td class="${td}">Giảm 30% kỳ sau nếu khách ở lại</td></tr>
+                  <tr><td class="${td}"><strong>Win-back</strong> (kéo lại)</td><td class="${td}">Gói <strong>đã hết hạn</strong>, khách đăng ký lại</td><td class="${td}">Hết hạn 30 ngày thì mời quay lại với giá giảm</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="${card}">
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li>Tắt tự gia hạn <strong>không</strong> làm mất quyền ngay. Khách vẫn dùng được đến hết kỳ đã trả.</li>
+                <li>Chọn luồng theo <strong>nơi khách thanh toán</strong> (Google Play, App Store hay Stripe), không theo thiết bị khách đang dùng. Bài này chỉ nói về Google Play.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(2, "Tạo offer trên subscription cũ, không tạo ID mới")}
+            <div class="${card}">
+              <p class="${text}">Retention offer chỉ hiện cho <strong>người đang giữ base plan đó</strong> khi họ bấm hủy. Khách đang có một <code class="${inlineCode}">purchaseToken</code> gắn với <code class="${inlineCode}">productId</code> và <code class="${inlineCode}">basePlanId</code> hiện tại.</p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Subscription ID mới:</strong> chưa có ai đăng ký nên không ai đủ điều kiện, offer không bao giờ hiện.</li>
+                <li><strong>Offer trên base plan cũ:</strong> khi khách nhận ưu đãi, <code class="${inlineCode}">purchaseToken</code> và gói giữ nguyên, chỉ giá kỳ tiếp theo thay đổi. Backend không phải xử lý chuyển gói.</li>
+              </ul>
+              <p class="${text}"><strong>Đường dẫn:</strong> Play Console &rarr; <strong>Monetize with Play &rarr; Products &rarr; Subscriptions</strong> &rarr; chọn subscription hiện có &rarr; base plan tự gia hạn đang active &rarr; <strong>Add offer</strong>.</p>
+              <p class="${text}">Đặt <strong>Offer ID</strong> dễ nhận biết, ví dụ <code class="${inlineCode}">retention-30off-1m</code>, vì backend sẽ dùng ID này để thống kê. Gói có nhiều base plan (tháng, năm) thì mỗi base plan cần một offer riêng.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(3, "Eligibility criteria: Cohort-level hay User-level?")}
+            <div class="${card}">
+              <p class="${text}">Ở trường <strong>Eligibility criteria</strong>, chọn <strong>Existing subscribers trying to cancel</strong>, rồi chọn một trong hai:</p>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Lựa chọn</th>
+                    <th class="${th}">Cách hoạt động</th>
+                    <th class="${th}">Khi nào dùng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}"><strong>Cohort-level retention offer</strong></td><td class="${td}">Google tự hiện offer cho mọi khách bấm hủy và khớp điều kiện bạn cấu hình.</td><td class="${td}">Đợt thử đầu tiên. Chỉ cần cấu hình, không phải code thêm.</td></tr>
+                  <tr><td class="${td}"><strong>User-level retention offer</strong></td><td class="${td}">Backend tự chọn từng khách qua Play Developer API.</td><td class="${td}">Khi cần quyết định theo lịch sử khách (đã nhận trước đây chưa, dùng bao lâu, giá trị khách). Phải làm thêm backend.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(4, "User criteria: ai đủ điều kiện")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Trường</th>
+                    <th class="${th}">Ý nghĩa</th>
+                    <th class="${th}">Đề xuất cho đợt thử (gói tháng)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}"><strong>Paid subscription duration</strong> (bắt buộc)</td><td class="${td}">Số ngày khách phải <strong>đã trả tiền</strong> cho gói thì mới thấy offer. Nhập <code class="${inlineCode}">0</code> thì cả khách đang free trial cũng nhận được, dễ bị lợi dụng kiểu đăng ký trial rồi hủy ngay để lấy giá giảm.</td><td class="${td}"><code class="${inlineCode}">30</code> đến <code class="${inlineCode}">60</code> ngày, tức đã trả ít nhất 1–2 kỳ.</td></tr>
+                  <tr><td class="${td}"><strong>Minimum offer cooldown duration</strong></td><td class="${td}"><strong>One-time offer:</strong> mỗi khách chỉ được xem và nhận một lần. <strong>Multiple:</strong> được thấy lại sau một khoảng chờ (cooldown) do bạn đặt.</td><td class="${td}"><strong>One-time offer</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Chú ý chữ "view" trong One-time offer:</strong> theo mô tả trên Console, khách đã <strong>thấy</strong> offer một lần mà từ chối thì có thể lần sau cũng không thấy nữa. Hãy kiểm tra hành vi này khi test.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(5, "Offer criteria: thời gian chạy")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Trường</th>
+                    <th class="${th}">Ý nghĩa</th>
+                    <th class="${th}">Đề xuất cho đợt thử</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}"><strong>Start date and time</strong></td><td class="${td}">Thời điểm offer bắt đầu hiện. Trước đó, khách bấm hủy sẽ không thấy gì.</td><td class="${td}">Chọn ngày sau khi QA xong và backend đã sẵn sàng ghi nhận <code class="${inlineCode}">offerId</code>.</td></tr>
+                  <tr><td class="${td}"><strong>End date and time</strong></td><td class="${td}"><strong>Offer runs indefinitely:</strong> chạy đến khi bạn tự tắt. <strong>Offer ends at a specified date:</strong> tự dừng vào ngày đã đặt, offer phải chạy ít nhất 24 giờ.</td><td class="${td}">Ngày kết thúc cụ thể, khoảng 4–8 tuần sau ngày bắt đầu, để có điểm dừng rõ ràng rồi đánh giá số liệu.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(6, "Phases: giảm bao nhiêu, trong bao lâu")}
+            <div class="${card}">
+              <p class="${text}">Retention offer chỉ cho tạo <strong>1 pricing phase</strong>. Hết phase đó, gói tự quay về giá gốc của base plan. Vì chỉ có 1 phase nên không làm được kiểu "tháng đầu giảm 50%, tháng sau giảm 25%".</p>
+              <p class="${text}">Bấm <strong>Add phase</strong> để cấu hình. Các trường trong hộp thoại thường gồm:</p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Loại phase:</strong> ví dụ giảm giá mỗi kỳ trong N kỳ, hoặc trả một lần cho cả giai đoạn. Đề xuất: giảm giá theo kỳ.</li>
+                <li><strong>Thời lượng:</strong> số kỳ thanh toán được giảm. Đề xuất: <strong>1 kỳ</strong>.</li>
+                <li><strong>Giá:</strong> giảm theo %, giảm một số tiền cố định, hoặc đặt giá cụ thể cho từng quốc gia. Đề xuất: <strong>giảm 20–30%</strong>, Google tự quy đổi cho mọi thị trường.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> Tên và lựa chọn trong hộp thoại Add phase có thể khác nhau theo phiên bản Play Console. Hãy đối chiếu với Console của bạn.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(7, "Khách có lợi dụng bằng cách cứ hủy để lấy giảm giá không?")}
+            <div class="${card}">
+              <p class="${text}">Google <strong>không</strong> xác minh khách "thật sự muốn hủy". Với Cohort-level, ai bấm hủy và khớp điều kiện đều thấy offer. Bạn không chặn được hành vi này, chỉ giới hạn được thiệt hại:</p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Hủy sớm hay sát ngày hết hạn đều như nhau:</strong> ưu đãi chỉ áp vào kỳ gia hạn tiếp theo, chờ đến cuối kỳ mới hủy không được lợi thêm.</li>
+                <li><strong>One-time offer</strong> chặn việc nhận đi nhận lại.</li>
+                <li><strong>Paid subscription duration</strong> chặn kiểu "mới đăng ký đã hủy để lấy giảm giá".</li>
+                <li><strong>1 phase, 1 kỳ, giảm vừa phải:</strong> mỗi lần lợi dụng được rất ít.</li>
+                <li><strong>Theo dõi qua RTDN:</strong> lưu <code class="${inlineCode}">offerId</code> theo từng khách để thấy ai nhận ưu đãi rồi vẫn hủy ngay sau đó.</li>
+                <li>Nếu tỷ lệ lạm dụng cao, chuyển sang <strong>User-level</strong> để backend quyết định từng khách.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(8, "Backend: RTDN và Play Developer API")}
+            <div class="${card}">
+              <p class="${text}">Google yêu cầu tích hợp <strong>RTDN</strong> (xem Chuyên Đề 07) để dùng retention offer. Luồng khi khách nhận ưu đãi:</p>
+              <ol class="list-decimal pl-5 space-y-1.5 ${text}">
+                <li>Khách bấm hủy, thấy offer và chấp nhận. Lúc này <strong>chưa bị trừ tiền</strong>.</li>
+                <li>Backend nhận <code class="${inlineCode}">SUBSCRIPTION_PLAN_TRANSITION_UPDATED</code> (<code class="${inlineCode}">21</code>), báo thay đổi dự kiến. Gọi <code class="${inlineCode}">purchases.subscriptionsv2.get</code> để xác nhận <code class="${inlineCode}">offerId</code> trong <code class="${inlineCode}">lineItems[].offerDetails</code>.</li>
+                <li>Đến ngày gia hạn, backend nhận <code class="${inlineCode}">SUBSCRIPTION_RENEWED</code> (<code class="${inlineCode}">2</code>). Lúc này ghi nhận doanh thu thực tế với giá đã giảm.</li>
+                <li>Kỳ sau đó gói trở lại giá gốc.</li>
+              </ol>
+              <pre class="${code}"><code>// Ý tưởng xử lý (pseudo-code)
+when (notificationType) {
+  21 -> {  // SUBSCRIPTION_PLAN_TRANSITION_UPDATED
+    val sub = playApi.subscriptionsv2.get(packageName, purchaseToken)
+    val offerId = sub.lineItems.firstOrNull()?.offerDetails?.offerId
+    analytics.recordRetentionAccepted(userId, offerId)   // không đổi entitlement
+  }
+  2 -> {   // SUBSCRIPTION_RENEWED
+    val sub = playApi.subscriptionsv2.get(packageName, purchaseToken)
+    entitlement.extend(userId, sub.lineItems.first().expiryTime)
+  }
+}</code></pre>
+            </div>
+            <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
+              <p class="text-red-700 dark:text-red-300 text-sm"><i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Không cấp lại quyền và không tạo subscription mới</strong> khi khách nhận offer. Quyền dùng vẫn liên tục từ trước. Xử lý phải <strong>idempotent</strong>: nhận trùng event không được cấp quyền hai lần.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(9, "Cấu hình gợi ý & checklist nghiệm thu")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Trường</th>
+                    <th class="${th}">Giá trị gợi ý (gói tháng)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}">Eligibility criteria</td><td class="${td}">Existing subscribers trying to cancel &rarr; <strong>Cohort-level</strong></td></tr>
+                  <tr><td class="${td}">Paid subscription duration</td><td class="${td}"><code class="${inlineCode}">30</code> ngày (hoặc <code class="${inlineCode}">60</code>)</td></tr>
+                  <tr><td class="${td}">Minimum offer cooldown duration</td><td class="${td}"><strong>One-time offer</strong></td></tr>
+                  <tr><td class="${td}">Start / End</td><td class="${td}">Sau khi QA xong / ngày cụ thể, khoảng 4–8 tuần sau</td></tr>
+                  <tr><td class="${td}">Phase</td><td class="${td}">1 kỳ, giảm 20–30%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="${card}">
+              <p class="${text}"><strong>Test:</strong> dùng tài khoản <strong>License Testing</strong>, trên base plan hoặc subscription riêng dành cho QA. Offer thật cho production vẫn phải nằm trên base plan khách đang dùng.</p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li>Đúng người mới thấy offer; khách chưa đủ số ngày trả phí thì không thấy.</li>
+                <li>Khách từ chối offer vẫn hủy được bình thường.</li>
+                <li>Giá ưu đãi, ngày thu tiền và giá sau ưu đãi hiển thị đúng.</li>
+                <li>Hủy cuối kỳ thì vẫn giữ quyền dùng đến hết kỳ.</li>
+                <li>Nhận offer không tạo subscription trùng; event lặp không cấp quyền hai lần.</li>
+                <li>One-time offer không hiện lại lần thứ hai.</li>
+              </ul>
+              <p class="${text}"><strong>Chỉ số cần đo:</strong> tỷ lệ khách giữ gói sau khi thấy offer, tỷ lệ khách thực sự gia hạn kỳ tiếp theo, doanh thu ròng sau giảm giá, và tỷ lệ khách nhận offer rồi hủy ngay sau kỳ giảm giá.</p>
+            </div>
+          </section>
+        </div>
+      `
     }
   ]
 };
