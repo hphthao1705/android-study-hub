@@ -1,4 +1,4 @@
-# 🤖 Android Mastery Hub — Pre-Interview Knowledge Base
+# 🌱 Thao's Garden — Android Knowledge Base
 
 [![Android](https://img.shields.io/badge/Platform-Android%20Architecture-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin%20%2F%20JVM-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](#-license)
 [![Netlify](https://img.shields.io/badge/Live%20Demo-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://thao-ho-study.netlify.app/)
 
-> **Android Mastery Hub** is an interactive, zero-build technical dashboard engineered to deconstruct deep runtime internals, JVM/ART bytecode transformations, compiler optimizations, and Clean Architecture patterns for Android engineers preparing for senior technical interviews.
+> **Thao's Garden** is an interactive, zero-build technical dashboard engineered to deconstruct deep runtime internals, JVM/ART bytecode transformations, compiler optimizations, and Clean Architecture patterns for Android engineers preparing for senior technical interviews.
 
 🌐 **Live site:** [https://thao-ho-study.netlify.app/](https://thao-ho-study.netlify.app/)
 
