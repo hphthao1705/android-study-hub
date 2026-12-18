@@ -1,27 +1,23 @@
 const header = (num, tag, title, subtitle) => `
-  <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
-    <div class="flex items-center gap-2 mb-3">
-      <span class="px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20 text-xs font-mono font-bold">Chuyên Đề ${num}</span>
-      <span class="px-2.5 py-1 rounded-md bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 text-xs font-mono font-bold">${tag}</span>
-    </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">${title}</h2>
-    <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">${subtitle}</p>
+  <div class="lesson-header">
+    <h2 class="lesson-title">${title}</h2>
+    <p class="lesson-subtitle">${subtitle}</p>
   </div>
 `;
 
 const sectionTitle = (num, title) => `
-  <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-    <span class="w-6 h-6 shrink-0 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center text-xs font-bold">${num}</span>
+  <h3 class="section-title">
+    <span class="section-num">${num}</span>
     ${title}
   </h3>
 `;
 
-const card = "p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3";
-const text = "text-slate-700 dark:text-slate-300 text-sm leading-relaxed";
-const code = "p-3 rounded-lg bg-slate-900 text-slate-200 text-xs overflow-x-auto";
-const inlineCode = "px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-pink-600 dark:text-pink-300 text-xs";
-const th = "p-3 text-left font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700";
-const td = "p-3 align-top text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800";
+const card = "p-4 lesson-card space-y-3";
+const text = "text-slate-700 dark:text-zinc-300 text-sm leading-relaxed";
+const code = "";
+const inlineCode = "";
+const th = "p-3 text-left font-semibold text-slate-900 dark:text-zinc-100 border-b border-slate-200 dark:border-zinc-700";
+const td = "p-3 align-top text-slate-700 dark:text-zinc-300 border-b border-slate-200 dark:border-zinc-800";
 
 export const graphicsAssetsCourse = {
   id: "android-graphics-assets",
@@ -94,9 +90,9 @@ Icon(
         <div class="space-y-8">
           ${header("02", "Workflow", "Quy trình xử lý theo độ chi tiết của hình", "Bảng quyết định nhanh: chọn định dạng và kỹ thuật tối ưu dựa trên tính chất ít/nhiều chi tiết của hình.")}
 
-          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-            <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-              <thead class="bg-slate-50 dark:bg-slate-800/60">
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+            <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+              <thead class="bg-slate-50 dark:bg-zinc-800/60">
                 <tr>
                   <th class="${th}">Loại hình</th>
                   <th class="${th}">Định dạng ưu tiên</th>
@@ -236,9 +232,9 @@ Icon(
 
           <section class="space-y-4">
             ${sectionTitle(2, "Quy tắc xuất ảnh")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Vị trí đăng</th>
                     <th class="${th}">Tỉ lệ</th>

@@ -68,8 +68,10 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
    - No paragraph longer than 3 to 4 lines: switch to bullets or a table.
 
 4. **Markup building blocks** (copy from the course file; these are the ones in use):
+   - The page itself renders the breadcrumb and the chips row (`Chuyên Đề <num>`, lesson `badge`, reading time) from the lesson object, so `header(...)` only outputs the title and subtitle. Never hard-code those chips in `content`.
+   - Shared classes, styled in `css/styles.css` with the course's category color (`--accent`): `lesson-header`, `lesson-title`, `lesson-subtitle`, `section-title`, `section-num`, `lesson-card` (glass card: use `${card}`). Do not use per-course Tailwind colours for these.
    - Text: `<p class="${text}">`, lists `<ul class="list-disc pl-5 space-y-1.5 ${text}">` / `<ol class="list-decimal ...">`.
-   - Code block: `<pre class="${code}"><code>...</code></pre>`; inline: `<code class="${inlineCode}">...</code>`.
+   - Code block: `<pre class="${code}"><code>...</code></pre>`. The app wraps every `<pre>` in a frame with a label and a Copy button; the label is guessed (Terminal, PowerShell, Kotlin, Gradle, JSON, XML...). Override it with `<pre data-label="Kotlin · Room setup">`. Inline: `<code class="${inlineCode}">...</code>` (styled globally).
    - Tip / warning callout:
      ```html
      <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
