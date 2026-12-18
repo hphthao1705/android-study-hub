@@ -1,12 +1,12 @@
 const roomSeniorGuideLesson = {
   id: "room-senior-guide",
   num: "01",
-  badge: "Overview",
-  title: "Room Database: từ nền tảng đến kiến trúc Senior",
+  badge: "Fundamentals",
+  title: "Tổng quan Room & SQLite",
   desc: "Cẩm nang chuyên sâu về SQLite Type Affinity, @TypeConverter, chuẩn hóa quan hệ 1-N, Concurrency WAL, InvalidationTracker, Transaction an toàn, tối ưu Indexing, Migration chuẩn Production và tích hợp Clean Architecture.",
   content: `
   <div class="lesson-prose">
-    <h1>Room Database: từ nền tảng đến kiến trúc Senior</h1>
+    <h1>Tổng quan Room & SQLite</h1>
     <h2>1. Nền Tảng SQLite & Hệ Thống Kiểu Dữ Liệu</h2>
     <p>Khác với các hệ quản trị CSDL dùng Static Typing (PostgreSQL, MySQL), SQLite hoạt động theo cơ chế <strong>Dynamic Typing thông qua Type Affinity</strong>. Kiểu dữ liệu gắn liền với <em>giá trị thực tế được lưu</em>, không gắn cố định vào định nghĩa cột.</p>
 
@@ -277,13 +277,13 @@ export const roomCourse = {
     {
       id: "room-sqlite-type-converter",
       num: "02",
-      badge: "Codegen",
-      title: "Cách Room sinh mã & custom TypeConverters",
+      badge: "Internals",
+      title: "Codegen & TypeConverters",
       desc: "Cách Room sinh mã _Impl, quản lý SQLite OpenHelper và xử lý phức tạp với TypeConverters.",
       content: `
         <div class="space-y-6">
           <div class="lesson-header">
-            <h1 class="lesson-title">Cách Room sinh mã & custom TypeConverters</h1>
+            <h1 class="lesson-title">Codegen & TypeConverters</h1>
             <p class="lesson-subtitle">Sức mạnh của Annotation Processing (KSP) trong Room ORM.</p>
           </div>
           <div class="p-4 lesson-card space-y-3">

@@ -1,6 +1,6 @@
 ---
 name: knowledge-lesson-creator
-description: Distill large amounts of raw information (long notes, articles, docs, transcripts, chat answers, screenshots) into one concise Vietnamese lesson and add it to this site (Thao's Garden) as a lesson object in a js/courses/*.js course file. Use when the user pastes or sends a lot of content and asks to condense it or turn it into a lesson (e.g., "rút gọn thành lesson", "tạo lesson từ nội dung này", "lưu kiến thức này vào web", "thêm 1 lesson về ...").
+description: Distill large amounts of raw information (long notes, articles, docs, transcripts, chat answers, screenshots) into one concise Vietnamese lesson and add it to this site (Thao's Garden) as a lesson object in a js/courses/*.js course file. Use when the user pastes or sends a lot of content and asks to condense it or turn it into a lesson (e.g., "rút gọn thành lesson", "tạo lesson từ nội dung này", "lưu kiến thức này vào web", "thêm 1 lesson về ..."). Also use it whenever a lesson, course or category is added or renamed: its naming rules and check script apply to every new name.
 ---
 
 # Knowledge Lesson Creator
@@ -14,7 +14,7 @@ Turn raw material from the user into **one** short, scannable Vietnamese lesson 
 - `images/<course-id>/`: screenshots for that course.
 - `README.md`: the course table (one row per course, listing its topics) and the project-structure tree.
 
-Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits.
+Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits. A new category must follow the rules below and get its own glow color in `js/data/category-theme.js`.
 
 ## Naming conventions
 
@@ -24,9 +24,42 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
 | Course `description` | One complete Vietnamese phrase of at most ~75 characters: that is what fits two lines on a 3-column home card without `...`. It must cover all lessons: update it whenever a lesson broadens the course. | `Mô hình kiếm tiền, đặt giá, test mua, refund, RTDN và Retention Offer.` |
 | Course `badge` | Content level only: `Chuyên Sâu` (internals, deep dive), `Thực Chiến` (hands-on, console/ops), `Mẹo Hay` (quick tips). | |
 | Course `status` | Optional. `"draft"` while a course has only placeholder lessons; the card then shows `Đang biên soạn`. Never use the badge for status. | |
-| Lesson `title` | Vietnamese, sentence case: capitalize only the first word, proper nouns and technical terms. Same text in `title` and `header(...)`. | `Đặt giá khi test: One-time vs Subscription` |
-| Lesson `badge` | Short English topic tag, identical to the tag in `header(...)`. Must not repeat the category or a level word. | `QC Testing`, `Channels`, `DRM & CDN` |
+| Category | English, 1 to 3 words, at most 18 characters, Title Case, `&` allowed. A broad field, not a product. Needs an entry in `CATEGORY_ACCENTS` with a hue no other category uses. | `Concurrency`, `Media & Streaming` |
+| Lesson `title` | **Short name: at most 25 characters** (one line in the sidebar). Vietnamese, sentence case: capitalize only the first word, proper nouns and technical terms. Same text in `title` and `header(...)`. See "Short lesson titles" below. | `Đặt giá khi test`, `Webhook RTDN` |
+| Lesson `badge` | Short English group tag (at most ~16 characters), identical to the tag in `header(...)`. A broader group than the title: never the title itself, a translation of it, the category, or a level word. | `QC Testing`, `Backend`, `Security` |
 | Lesson order | The order a reader would do things in (e.g. name the build before uploading it). Renumber `num` and `header(...)` when reordering. | |
+
+## Short lesson titles
+
+A lesson title names the topic only. Everything else goes to the subtitle (`header(...)` 4th argument) and `desc`.
+
+- At most 25 characters. Aim for 2 to 4 words.
+- Do not list contents with `&`, `vs`, commas: keep the one or two key terms.
+- Do not repeat the course name ("Room Database: ...", "... trên Google Play", "HLS trên Android: ...").
+- No implementation detail (`Integer.MIN_VALUE`, "debug theo response code"), no translation in parentheses, no question form, no `:` sub-title.
+- Do not open with a generic verb ("Cấu hình & ...", "Cách ...", "Tìm hiểu ..."): start with the topic.
+- The sidebar shows the badge under the title, so the title must not say the same thing as the badge.
+
+| Too long | Short |
+| :--- | :--- |
+| Testing tracks: Internal, Closed, Open & Internal app sharing | Testing tracks |
+| QC không mua được Non-consumable: debug theo response code | Lỗi mua Non-consumable |
+| "Multi-quantity unavailable over USD 100" nghĩa là gì? | Cảnh báo Multi-quantity |
+| Biến label & kỹ thuật bitmasking Integer.MIN_VALUE | Biến label & bitmasking |
+| HLS trên Android: Media3 ExoPlayer & Adaptive Bitrate | ExoPlayer & ABR |
+| Cấu hình & kiểm tra webhook RTDN | Webhook RTDN |
+| Exception Transparency (minh bạch ngoại lệ) | Exception Transparency |
+| Room Database: từ nền tảng đến kiến trúc Senior | Tổng quan Room & SQLite |
+
+## Check names
+
+Run this from the repo root after adding or renaming a lesson, course or category, and fix every `ERROR` before reporting the work as done (`WARN` lines are judgment calls: mention them to the user):
+
+```bash
+python .claude/skills/knowledge-lesson-creator/scripts/check_names.py
+```
+
+It checks lesson title length and form, badge overlap, course description length (home card), course badge level, and that every category is short and has a glow color.
 
 ## Steps
 
@@ -57,7 +90,7 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
      `
    }
    ```
-   - **Title**: the user prefers very short titles (examples: "Git revert", "Clone private repo", "Clean up branches"). Use the same text in `title` and in `header(...)`.
+   - **Title**: follow "Short lesson titles" above: at most 25 characters (examples: "Git revert", "Webhook RTDN", "Đặt giá khi test"). Use the same text in `title` and in `header(...)`.
    - **Sections**, numbered with `sectionTitle`, roughly:
      1. The problem or overview (1 to 2 sentences).
      2. The key ideas: bullets, numbered steps, or a comparison table.
@@ -104,6 +137,7 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
    - If the lesson broadens the course, update the course `description` too.
 
 8. **Verify**
+   - Run the name check (see "Check names") and fix every error.
    - Start the `static` preview (`.claude/launch.json`, port 5173). Run `window.app.openCourse('<course-id>'); window.app.selectLesson('<lesson-id>')`, check there are no console errors, images load (`naturalWidth > 0`), and the lesson renders. Take a screenshot.
 
 9. **Commit only when the user asks.** Use the repo style: `docs(<course-id>): add lesson on <topic>`, with a short bullet body.

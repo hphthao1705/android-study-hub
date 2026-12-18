@@ -10,13 +10,13 @@ export const hlsStreamingCourse = {
       id: "hls-architecture-segmentation",
       num: "01",
       badge: "Architecture",
-      title: "Phân đoạn IDR/GOP & container .ts vs .m4s",
+      title: "Phân đoạn & container",
       desc: "Quy tắc cắt lát I-Frame/IDR, vai trò của GOP, so sánh Container .ts vs .m4s và ưu thế cổng 80/443 qua hạ tầng CDN.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Phân đoạn IDR/GOP & container .ts vs .m4s
+              Phân đoạn & container
             </h2>
             <p class="lesson-subtitle">
               Bản chất chuyển đổi video stream thành các đoạn tĩnh độc lập (2s–10s) phân phối qua HTTP thông thường, cơ chế lập chỉ mục hai tầng và nguyên lý tối ưu hóa hạ tầng CDN.
@@ -104,14 +104,14 @@ export const hlsStreamingCourse = {
     {
       id: "player-mechanics-latency",
       num: "02",
-      badge: "Player & LL-HLS",
-      title: "Cơ chế trình phát & Low-Latency HLS",
+      badge: "Latency",
+      title: "Trình phát & LL-HLS",
       desc: "Double Buffering, PTS Matching, nguyên nhân gây trễ 10-30s và cơ chế 1-3s của LL-HLS.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Cơ chế trình phát & Low-Latency HLS
+              Trình phát & LL-HLS
             </h2>
             <p class="lesson-subtitle">
               Cách player ghép nối các file rời rạc thành dòng dữ liệu liên tục, giải phẫu nguyên nhân trễ lớn và cơ chế kỹ thuật giúp LL-HLS đạt độ trễ 1–3s mà vẫn tận dụng được CDN.
@@ -165,14 +165,14 @@ export const hlsStreamingCourse = {
     {
       id: "hls-advanced-playlist-security",
       num: "03",
-      badge: "DRM & CDN",
-      title: "Playlist nâng cao, DRM phần cứng & caching CDN",
+      badge: "Security",
+      title: "Playlist, DRM & CDN",
       desc: "VOD vs Live vs Event DVR, cờ #EXT-X-DISCONTINUITY, Demuxed Streams, AES-128 vs DRM CENC và Cache-Control.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Playlist nâng cao, DRM phần cứng & caching CDN
+              Playlist, DRM & CDN
             </h2>
             <p class="lesson-subtitle">
               Các kỹ thuật vận hành quy mô lớn: Phân loại Playlist, chèn quảng cáo SSAI qua Discontinuity, tách kênh âm thanh, bảo mật luồng cấp Studio và thiết lập Cache Policy.
@@ -244,13 +244,13 @@ export const hlsStreamingCourse = {
       id: "hls-abr-exoplayer",
       num: "04",
       badge: "Media3",
-      title: "HLS trên Android: Media3 ExoPlayer & Adaptive Bitrate",
+      title: "ExoPlayer & ABR",
       desc: "Cách ExoPlayer parse Master Playlist (.m3u8), Chunklist và tự động điều chuyển chất lượng mạng với TrackSelection.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              HLS trên Android: Media3 ExoPlayer & Adaptive Bitrate
+              ExoPlayer & ABR
             </h2>
             <p class="lesson-subtitle">
               Cơ chế phát luồng HTTP Live Streaming và tối ưu hóa Playback trên Android Media3.
@@ -287,13 +287,13 @@ player.prepare()</code></pre>
       id: "media3-transformer-compress",
       num: "05",
       badge: "Transformer",
-      title: "Cắt video & nén bitrate với Media3 Transformer",
+      title: "Cắt & nén video",
       desc: "Sử dụng AndroidX Media3 Transformer thay thế FFmpeg để cắt ghép video, chỉnh bitrate và trích xuất frame tối ưu hiệu năng.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Cắt video & nén bitrate với Media3 Transformer
+              Cắt & nén video
             </h2>
             <p class="lesson-subtitle">
               Xử lý media native hiệu năng cao bằng Media3 Transformer API.

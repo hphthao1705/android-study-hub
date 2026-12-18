@@ -4,19 +4,19 @@ export const coroutinesCourse = {
   category: "Concurrency",
   icon: "zap",
   badge: "Chuyên Sâu",
-  description: "Từ bytecode CPS, state machine đến flowOn, backpressure, Channels và Compose.",
+  description: "Bytecode CPS, state machine, flowOn, backpressure, Channels và Compose.",
   lessons: [
     {
       id: "cps-decompile-jit",
       num: "01",
       badge: "Bytecode",
-      title: "CPS, Decompile, JIT & COROUTINE_SUSPENDED",
+      title: "CPS & COROUTINE_SUSPENDED",
       desc: "Continuation Passing Style, Virtual Program Counter, Sentinel Value & Escape Analysis.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              CPS, Decompile, JIT & COROUTINE_SUSPENDED
+              CPS & COROUTINE_SUSPENDED
             </h2>
             <p class="lesson-subtitle">
               Bản chất cơ học tầng sâu: Cách Kotlin biến đổi code bất đồng bộ thành State Machine, quản trị vòng đời Call Stack trên Heap, và cách runtime tối ưu cấp phát bộ nhớ.
@@ -128,13 +128,13 @@ Object fetchUser(String id, Continuation \\$completion) {
       id: "label-bitmasking",
       num: "02",
       badge: "State Machine",
-      title: "Biến label & kỹ thuật bitmasking Integer.MIN_VALUE",
+      title: "Biến label & bitmasking",
       desc: "Virtual Program Counter, Tái sử dụng đối tượng Heap & Cơ chế phòng chống hỏng trạng thái đệ quy.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Biến label & kỹ thuật bitmasking Integer.MIN_VALUE
+              Biến label & bitmasking
             </h2>
             <p class="lesson-subtitle">
               Virtual Program Counter, Kỹ thuật tái sử dụng instance State Machine trên Heap và cơ chế bảo vệ trạng thái khi gọi hàm đệ quy.
@@ -238,13 +238,13 @@ public final Object invokeSuspend(Object result) {
       id: "coroutine-context",
       num: "03",
       badge: "Threading",
-      title: "Đại số CoroutineContext & quản trị luồng tầng sâu",
+      title: "CoroutineContext & luồng",
       desc: "Monoid Pattern, CombinedContext Tree, CoroutineScheduler, Work-Stealing, CPU_PERMIT & Starvation Prevention.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Đại số CoroutineContext & quản trị luồng tầng sâu
+              CoroutineContext & luồng
             </h2>
             <p class="lesson-subtitle">
               Mổ xẻ bản chất toán học của Context (Monoid, Keyed Set, CombinedContext Tree) và cơ chế chia sẻ thread pool ngầm giữa Dispatchers.Default & Dispatchers.IO qua thuật toán Work-Stealing.
@@ -318,13 +318,13 @@ public final Object invokeSuspend(Object result) {
       id: "flow-on-boundaries",
       num: "04",
       badge: "Context Safety",
-      title: "Toán tử flowOn đa tầng & Context Preservation",
+      title: "Toán tử flowOn",
       desc: "Ranh giới Upstream, bản chất ChannelFlowOperator, giải mã 2 tầng crash khi bọc withContext quanh emit và Context Fusion.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Toán tử flowOn đa tầng & Context Preservation
+              Toán tử flowOn
             </h2>
             <p class="lesson-subtitle">
               Bất biến thiết kế cốt lõi của Flow: Ngữ cảnh thực thi của downstream luôn được tôn trọng và không bao giờ bị upstream âm thầm thay đổi.
@@ -368,14 +368,14 @@ public final Object invokeSuspend(Object result) {
     {
       id: "exception-transparency",
       num: "05",
-      badge: "Exception Rules",
-      title: "Exception Transparency (minh bạch ngoại lệ)",
+      badge: "Error Handling",
+      title: "Exception Transparency",
       desc: "Flow Invariant, SafeCollector under-the-hood, thảm họa nuốt lỗi hạ lưu & ranh giới bất biến của toán tử .catch.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Exception Transparency (minh bạch ngoại lệ)
+              Exception Transparency
             </h2>
             <p class="lesson-subtitle">
               Một Flow không bao giờ được phép bắt hoặc nuốt ngoại lệ xảy ra ở downstream một cách âm thầm. Ngoại lệ phát sinh từ downstream luôn phải được ném thẳng về phía nơi gọi collect.
@@ -413,13 +413,13 @@ public final Object invokeSuspend(Object result) {
       id: "flow-advanced-backpressure",
       num: "06",
       badge: "Reactive Flow",
-      title: "Flow nâng cao: Backpressure & Operators",
+      title: "Backpressure & operators",
       desc: "Bản chất Backpressure qua suspend, Buffer Overflow, Flattening (Concat/Merge/Latest) và Throttling.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Flow nâng cao: Backpressure & Operators
+              Backpressure & operators
             </h2>
             <p class="lesson-subtitle">
               Bản chất Backpressure tự nhiên qua cơ chế suspend, 3 chiến lược buffer, và phân loại Flattening/Throttling operators.
@@ -458,14 +458,14 @@ public final Object invokeSuspend(Object result) {
     {
       id: "compose-lifecycle-collection",
       num: "07",
-      badge: "Compose Lifecycle",
-      title: "Jetpack Compose & vòng đời thu thập an toàn",
+      badge: "Lifecycle",
+      title: "Flow trong Compose",
       desc: "collectAsStateWithLifecycle, repeatOnLifecycle, cạm bẫy Deadlock tuần tự & bí mật 5000ms.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Jetpack Compose & vòng đời thu thập an toàn
+              Flow trong Compose
             </h2>
             <p class="lesson-subtitle">
               Nhận biết Android OS Lifecycle trong Declarative UI: triệt tiêu rò rỉ bộ nhớ, hao pin ngầm và giải mã cơ chế 5000ms WhileSubscribed.
@@ -492,14 +492,14 @@ public final Object invokeSuspend(Object result) {
     {
       id: "channels-concurrency-select",
       num: "08",
-      badge: "Channels",
-      title: "Channels, Concurrency & biểu thức select",
+      badge: "CSP",
+      title: "Channels & select",
       desc: "Triết lý CSP, Buffer Types, Pipelines, Fan-in/Fan-out, Atomic Multiplexing và so sánh Channel vs Flow.",
       content: `
         <div class="space-y-8">
           <div class="lesson-header">
             <h2 class="lesson-title">
-              Channels, Concurrency & biểu thức select
+              Channels & select
             </h2>
             <p class="lesson-subtitle">
               Triển khai lý thuyết CSP: Kênh truyền thông điệp bất đồng bộ (hot stream), các mô hình Fan-in, Fan-out và biểu thức ghép kênh atomic <code>select</code>.

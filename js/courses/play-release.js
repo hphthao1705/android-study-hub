@@ -31,11 +31,11 @@ export const playReleaseCourse = {
       id: "build-naming",
       num: "01",
       badge: "Versioning",
-      title: "Đặt tên build: versionCode, versionName & Release name",
+      title: "Đặt tên build",
       desc: "Ba thứ đều gọi là \"tên build\" nhưng quy tắc khác nhau: cái nào được trùng, cái nào không, chuẩn SemVer, công thức versionCode và gắn Git tag trước Go-live.",
       content: `
         <div class="space-y-8">
-          ${header("01", "Versioning", "Đặt tên build: versionCode, versionName & Release name", "\"Tên build\" trên Android và Play Console gồm các thành phần kỹ thuật hoàn toàn khác nhau. Hiểu đúng để không bị Console từ chối upload và không tự khóa mình vào một dãy số khó quản lý.")}
+          ${header("01", "Versioning", "Đặt tên build", "\"Tên build\" trên Android và Play Console gồm các thành phần kỹ thuật hoàn toàn khác nhau. Hiểu đúng để không bị Console từ chối upload và không tự khóa mình vào một dãy số khó quản lý.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
@@ -192,12 +192,12 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
     {
       id: "testing-tracks",
       num: "02",
-      badge: "Testing Tracks",
-      title: "Testing tracks: Internal, Closed, Open & Internal app sharing",
+      badge: "Play Console",
+      title: "Testing tracks",
       desc: "Các mục trong menu Testing của Play Console: phạm vi tester, thời gian review, Pre-launch report, cách gửi build cho Google review mà chưa public, và khai báo App access cho app có đăng nhập.",
       content: `
         <div class="space-y-8">
-          ${header("02", "Testing Tracks", "Testing tracks: Internal, Closed, Open & Internal app sharing", "Menu Testing trong Google Play Console gồm các track phát hành thử nghiệm và một công cụ kiểm thử tự động, sắp xếp từ phạm vi hẹp, nhanh nhất đến diện rộng.")}
+          ${header("02", "Play Console", "Testing tracks", "Menu Testing trong Google Play Console gồm các track phát hành thử nghiệm và một công cụ kiểm thử tự động, sắp xếp từ phạm vi hẹp, nhanh nhất đến diện rộng.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
@@ -376,12 +376,12 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
     {
       id: "closed-testing-release",
       num: "03",
-      badge: "Closed Testing",
-      title: "Thực hành: tạo release trên Closed testing",
+      badge: "Walkthrough",
+      title: "Release Closed testing",
       desc: "Đọc màn hình Closed testing khi có 2 track trùng tên Alpha, chọn track nào, rồi đi từng bước: tạo release, thêm tester, rollout để Google review. Dùng lại build Internal testing qua Add from library.",
       content: `
         <div class="space-y-8">
-          ${header("03", "Closed Testing", "Thực hành: tạo release trên Closed testing", "Đi theo màn hình thật của Play Console: từ danh sách Active tracks đến lúc bấm Start rollout để gửi build cho Google review.")}
+          ${header("03", "Walkthrough", "Release Closed testing", "Đi theo màn hình thật của Play Console: từ danh sách Active tracks đến lúc bấm Start rollout để gửi build cho Google review.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
