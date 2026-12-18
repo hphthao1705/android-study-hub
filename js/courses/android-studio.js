@@ -25,8 +25,7 @@ export const androidStudioCourse = {
   id: "android-studio",
   title: "Android Studio",
   category: "Developer Tools",
-  icon: "fa-screwdriver-wrench",
-  color: "from-green-500 to-lime-500",
+  icon: "square-terminal",
   badge: "Mẹo Hay",
   description: "Mẹo và cấu hình Android Studio giúp làm việc hằng ngày gọn gàng hơn: Git (branch cleanup, revert), GitHub CLI, IDE settings, công cụ debug.",
   lessons: [

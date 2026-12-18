@@ -27,8 +27,7 @@ export const graphicsAssetsCourse = {
   id: "android-graphics-assets",
   title: "Android Graphics & Image Assets",
   category: "UI & Graphics",
-  icon: "fa-image",
-  color: "from-pink-500 to-orange-500",
+  icon: "layers",
   badge: "Thực Chiến",
   description: "Quy tắc chọn Vector vs Raster, xử lý hình theo độ chi tiết, Density Buckets & quản lý bộ nhớ Bitmap, và quy chuẩn xuất ảnh Feed/Story cho Facebook & Instagram.",
   lessons: [

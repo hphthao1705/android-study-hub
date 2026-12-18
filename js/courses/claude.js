@@ -16,8 +16,7 @@ export const claudeCourse = {
   id: "claude",
   title: "Claude",
   category: "AI Tools",
-  icon: "fa-robot",
-  color: "from-amber-500 to-orange-500",
+  icon: "bot",
   badge: "Đang Cập Nhật",
   description: "Làm việc với Claude trong quy trình phát triển Android.",
   lessons: [

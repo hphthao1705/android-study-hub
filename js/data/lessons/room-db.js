@@ -4,8 +4,7 @@ export const roomCourse = {
   id: "room-database-senior",
   title: "Room Database & SQLite Architecture",
   category: "Persistence",
-  icon: "fa-database",
-  color: "from-amber-500 to-rose-600",
+  icon: "database",
   badge: "Chuyên Sâu",
   description: "Tối ưu hóa Room, TypeConverters, Migration an toàn, Write-Ahead Logging (WAL) và multithreading access.",
   lessons: [

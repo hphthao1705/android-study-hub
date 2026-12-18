@@ -27,8 +27,7 @@ export const playReleaseCourse = {
   id: "play-release",
   title: "Build & Release trên Google Play",
   category: "Build & Release",
-  icon: "fa-rocket",
-  color: "from-sky-500 to-indigo-500",
+  icon: "rocket",
   badge: "Thực Chiến",
   description: "Đưa app từ build đến Production trên Google Play Console: đặt tên build (versionCode / versionName), testing tracks, Internal app sharing, Pre-launch report, tạo release trên Closed testing để Google review và chuẩn bị Go-live.",
   lessons: [
