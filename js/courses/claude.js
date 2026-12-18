@@ -14,21 +14,22 @@ const text = "text-slate-700 dark:text-slate-300 text-sm leading-relaxed";
 
 export const claudeCourse = {
   id: "claude",
-  title: "Claude",
+  title: "Claude AI & Dev Workflow",
   category: "AI Tools",
   icon: "bot",
-  badge: "Đang Cập Nhật",
-  description: "Làm việc với Claude trong quy trình phát triển Android.",
+  badge: "Thực Chiến",
+  status: "draft", // đang biên soạn: card hiện nhãn "Đang biên soạn" thay cho số bài
+  description: "Dùng Claude trong phát triển Android: prompt, review code, tự động hóa.",
   lessons: [
     {
       id: "claude-intro",
       num: "01",
       badge: "Intro",
-      title: "Giới Thiệu Claude",
+      title: "Giới thiệu Claude",
       desc: "Nội dung đang được cập nhật.",
       content: `
         <div class="space-y-8">
-          ${header("01", "Intro", "Giới Thiệu Claude", "Nội dung bài học đang được cập nhật.")}
+          ${header("01", "Intro", "Giới thiệu Claude", "Nội dung bài học đang được cập nhật.")}
 
           <div class="${card}">
             <p class="${text}"><i class="fa-solid fa-pen-to-square mr-1"></i> Nội dung sẽ được bổ sung sau.</p>

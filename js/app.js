@@ -97,7 +97,9 @@ export function renderHomeView() {
         <h3 class="text-base font-bold text-slate-900 dark:text-zinc-100 mt-1 leading-snug">${course.title}</h3>
         <p class="text-slate-500 dark:text-zinc-400 text-sm mt-2 line-clamp-2">${course.description}</p>
       </div>
-      <div class="mt-4 font-mono text-[11px] text-slate-400 dark:text-zinc-500">${course.lessons.length} bài · ${course.badge}</div>
+      <div class="mt-4 font-mono text-[11px] text-slate-500 dark:text-zinc-400">${course.status === "draft"
+        ? `<span class="accent-text">●</span> Đang biên soạn · ${course.badge}`
+        : `${course.lessons.length} bài · ${course.badge}`}</div>
     </div>`;
   }).join('');
 

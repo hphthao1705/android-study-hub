@@ -4,23 +4,23 @@ export const hlsStreamingCourse = {
   category: "Media & Streaming",
   icon: "circle-play",
   badge: "Chuyên Sâu",
-  description: "Giải phẫu toàn diện giao thức Apple HLS (I-Frame, .ts vs .m4s, LL-HLS, Playlist VOD/Live/DVR, SSAI, DRM phần cứng) và áp dụng trên Android với Media3 ExoPlayer (ABR) & Transformer (Trimming, Compression).",
+  description: "Phân đoạn HLS, LL-HLS, DRM, CDN và phát, nén video với Media3.",
   lessons: [
     {
       id: "hls-architecture-segmentation",
       num: "01",
       badge: "Architecture",
-      title: "Bản Chất Phân Đoạn IDR-Frame, Port 80/443 & Container .ts vs .m4s",
+      title: "Phân đoạn IDR/GOP & container .ts vs .m4s",
       desc: "Quy tắc cắt lát I-Frame/IDR, vai trò của GOP, so sánh Container .ts vs .m4s và ưu thế cổng 80/443 qua hạ tầng CDN.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-mono font-bold">Chuyên Đề 01</span>
-              <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-mono font-bold">Architecture & Packaging</span>
+              <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-mono font-bold">Architecture</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Bản Chất Phân Đoạn IDR-Frame, Port 80/443 & Container .ts vs .m4s
+              Phân đoạn IDR/GOP & container .ts vs .m4s
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Bản chất chuyển đổi video stream thành các đoạn tĩnh độc lập (2s–10s) phân phối qua HTTP thông thường, cơ chế lập chỉ mục hai tầng và nguyên lý tối ưu hóa hạ tầng CDN.
@@ -108,18 +108,18 @@ export const hlsStreamingCourse = {
     {
       id: "player-mechanics-latency",
       num: "02",
-      badge: "Runtime Engine",
-      title: "Cơ Chế Trình Phát, Low-Latency HLS & Điều Phối ABR",
+      badge: "Player & LL-HLS",
+      title: "Cơ chế trình phát & Low-Latency HLS",
       desc: "Double Buffering, PTS Matching, nguyên nhân gây trễ 10-30s và cơ chế 1-3s của LL-HLS.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Chuyên Đề 02</span>
-              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Player Engine & Latency</span>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Player & LL-HLS</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Cơ Chế Trình Phát, Đột Phá Low-Latency HLS & Điều Phối ABR
+              Cơ chế trình phát & Low-Latency HLS
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Cách player ghép nối các file rời rạc thành dòng dữ liệu liên tục, giải phẫu nguyên nhân trễ lớn và cơ chế kỹ thuật giúp LL-HLS đạt độ trễ 1–3s mà vẫn tận dụng được CDN.
@@ -173,18 +173,18 @@ export const hlsStreamingCourse = {
     {
       id: "hls-advanced-playlist-security",
       num: "03",
-      badge: "Enterprise Ops",
-      title: "Playlist Nâng Cao, Bảo Mật DRM Phần Cứng & Caching CDN",
+      badge: "DRM & CDN",
+      title: "Playlist nâng cao, DRM phần cứng & caching CDN",
       desc: "VOD vs Live vs Event DVR, cờ #EXT-X-DISCONTINUITY, Demuxed Streams, AES-128 vs DRM CENC và Cache-Control.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-mono font-bold">Chuyên Đề 03</span>
-              <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-mono font-bold">Security & Production Ops</span>
+              <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-mono font-bold">DRM & CDN</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Playlist Chuyên Sâu, Vận Hành Nâng Cao & Bảo Mật DRM
+              Playlist nâng cao, DRM phần cứng & caching CDN
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Các kỹ thuật vận hành quy mô lớn: Phân loại Playlist, chèn quảng cáo SSAI qua Discontinuity, tách kênh âm thanh, bảo mật luồng cấp Studio và thiết lập Cache Policy.
@@ -256,17 +256,17 @@ export const hlsStreamingCourse = {
       id: "hls-abr-exoplayer",
       num: "04",
       badge: "Media3",
-      title: "HLS Trên Android: Media3 ExoPlayer & Adaptive Bitrate",
+      title: "HLS trên Android: Media3 ExoPlayer & Adaptive Bitrate",
       desc: "Cách ExoPlayer parse Master Playlist (.m3u8), Chunklist và tự động điều chuyển chất lượng mạng với TrackSelection.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Chuyên Đề 04</span>
-              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Android Media3 Playback</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Media3</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              HLS Trên Android: Media3 ExoPlayer & Adaptive Bitrate
+              HLS trên Android: Media3 ExoPlayer & Adaptive Bitrate
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Cơ chế phát luồng HTTP Live Streaming và tối ưu hóa Playback trên Android Media3.
@@ -303,17 +303,17 @@ player.prepare()</code></pre>
       id: "media3-transformer-compress",
       num: "05",
       badge: "Transformer",
-      title: "Video Trimming & Bitrate Compression",
+      title: "Cắt video & nén bitrate với Media3 Transformer",
       desc: "Sử dụng AndroidX Media3 Transformer thay thế FFmpeg để cắt ghép video, chỉnh bitrate và trích xuất frame tối ưu hiệu năng.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Chuyên Đề 05</span>
-              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Video Processing</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Transformer</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Video Trimming & Bitrate Compression
+              Cắt video & nén bitrate với Media3 Transformer
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Xử lý media native hiệu năng cao bằng Media3 Transformer API.

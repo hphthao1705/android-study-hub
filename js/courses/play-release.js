@@ -25,21 +25,183 @@ const td = "p-3 align-top text-slate-700 dark:text-slate-300 border-b border-sla
 
 export const playReleaseCourse = {
   id: "play-release",
-  title: "Build & Release trên Google Play",
+  title: "Google Play Build & Release",
   category: "Build & Release",
   icon: "rocket",
   badge: "Thực Chiến",
-  description: "Đưa app từ build đến Production trên Google Play Console: đặt tên build (versionCode / versionName), testing tracks, Internal app sharing, Pre-launch report, tạo release trên Closed testing để Google review và chuẩn bị Go-live.",
+  description: "Đặt tên build, testing track và từng bước tạo release để Google review.",
   lessons: [
     {
-      id: "testing-tracks",
+      id: "build-naming",
       num: "01",
-      badge: "Testing",
-      title: "Testing Tracks: Internal, Closed, Open & Internal App Sharing",
+      badge: "Versioning",
+      title: "Đặt tên build: versionCode, versionName & Release name",
+      desc: "Ba thứ đều gọi là \"tên build\" nhưng quy tắc khác nhau: cái nào được trùng, cái nào không, chuẩn SemVer, công thức versionCode và gắn Git tag trước Go-live.",
+      content: `
+        <div class="space-y-8">
+          ${header("01", "Versioning", "Đặt tên build: versionCode, versionName & Release name", "\"Tên build\" trên Android và Play Console gồm các thành phần kỹ thuật hoàn toàn khác nhau. Hiểu đúng để không bị Console từ chối upload và không tự khóa mình vào một dãy số khó quản lý.")}
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
+            <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-emerald-700 dark:text-emerald-300 text-sm">
+              <li><strong>versionCode:</strong> không bao giờ được trùng, mỗi lần upload phải tăng.</li>
+              <li><strong>versionName</strong> và <strong>Release name:</strong> trùng thoải mái, chỉ để hiển thị.</li>
+              <li>App mới: <code class="${inlineCode}">versionCode = 1</code>, <code class="${inlineCode}">versionName = "1.0.0"</code>, Release name <code class="${inlineCode}">1.0.0 (1)</code>. Mỗi lần build lại chỉ cần tăng versionCode.</li>
+            </ul>
+          </div>
+
+          <section class="space-y-4">
+            ${sectionTitle(1, "Thành phần nào được đặt trùng?")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
+              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
+                <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <tr>
+                    <th class="${th}">Thành phần</th>
+                    <th class="${th}">Được trùng?</th>
+                    <th class="${th}">Bản chất &amp; quy định của Google Play</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="${td}"><code class="${inlineCode}">versionCode</code></td>
+                    <td class="${td}"><strong class="text-red-600 dark:text-red-400">Không</strong></td>
+                    <td class="${td}">Số nguyên dương, Google Play dùng để so sánh bản nào mới hơn. Mỗi file <code class="${inlineCode}">.aab</code> upload lên Console (Internal, Closed hay Production đều vậy) phải có versionCode <strong>chưa từng dùng</strong>, kể cả bản đã xóa khỏi draft. Trên thực tế luôn phải <strong>tăng dần</strong>, vì thiết bị chỉ cập nhật lên bản có versionCode lớn hơn bản đang cài.</td>
+                  </tr>
+                  <tr>
+                    <td class="${td}"><code class="${inlineCode}">versionName</code></td>
+                    <td class="${td}"><strong class="text-emerald-600 dark:text-emerald-400">Được</strong></td>
+                    <td class="${td}">Chuỗi hiển thị cho người dùng trên Play Store và trong App info (ví dụ <code class="${inlineCode}">1.0.0</code>). Có thể giữ nguyên <code class="${inlineCode}">1.0.0</code> qua nhiều lần upload fix lỗi nội bộ, miễn mỗi lần đều tăng versionCode.</td>
+                  </tr>
+                  <tr>
+                    <td class="${td}"><strong>Release name</strong> (trên Play Console)</td>
+                    <td class="${td}"><strong class="text-emerald-600 dark:text-emerald-400">Được</strong></td>
+                    <td class="${td}">Tên của một lần phát hành trên giao diện Console, mặc định tự sinh dạng <code class="${inlineCode}">1.0.0 (12)</code> = versionName (versionCode). Đổi tùy ý để phân biệt các đợt phát hành nội bộ; người dùng không thấy.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="${card}">
+              <p class="${text}">Cả hai giá trị khai báo trong <code class="${inlineCode}">build.gradle.kts</code> của module app:</p>
+              <pre class="${code}"><code>android {
+    defaultConfig {
+        versionCode = 15        // số nội bộ, luôn tăng
+        versionName = "1.0.0"   // tên hiển thị, được trùng
+    }
+}</code></pre>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>versionCode dùng chung cho mọi track:</strong> mọi file <code class="${inlineCode}">.aab</code> đã upload nằm chung một kho (<strong>App bundle explorer</strong>), không tách theo track. Đã upload <code class="${inlineCode}">versionCode = 1</code> lên Internal testing thì không build một file khác cũng mang số <code class="${inlineCode}">1</code> để upload lên Closed testing được; phải tăng lên <code class="${inlineCode}">2</code>, hoặc dùng lại đúng file cũ (xem bài 03). versionName và Release name thì trùng giữa các track thoải mái.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(2, "Áp dụng Semantic Versioning cho versionName")}
+            <div class="${card}">
+              <p class="${text}">Định dạng chuẩn <code class="${inlineCode}">MAJOR.MINOR.PATCH</code>, ví dụ <code class="${inlineCode}">1.0.0</code>:</p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>MAJOR:</strong> thay đổi lớn, đổi luồng hoặc kiến trúc không tương thích ngược.</li>
+                <li><strong>MINOR:</strong> thêm tính năng mới nhưng vẫn tương thích ngược.</li>
+                <li><strong>PATCH:</strong> sửa lỗi nhỏ, hotfix, tối ưu hiệu năng.</li>
+              </ul>
+            </div>
+            <div class="${card}">
+              <p class="${text}"><strong>Làm sạch hậu tố trước khi lên Production:</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li>Bản test nội bộ có thể đặt <code class="${inlineCode}">1.0.0-beta01</code>, <code class="${inlineCode}">1.0.0-rc01</code> để dễ phân biệt.</li>
+                <li>Bản Production nên bỏ hết hậu tố thử nghiệm, chỉ để <code class="${inlineCode}">1.0.0</code>. Người dùng phổ thông thấy <code class="${inlineCode}">-beta</code> hay <code class="${inlineCode}">-rc</code> sẽ có cảm giác app chưa hoàn thiện.</li>
+                <li>Quy tắc này chỉ áp dụng cho <strong>versionName</strong> (người dùng thấy). Gắn hậu tố vào <strong>Release name</strong> trên Console thì để nguyên cũng không sao, vì chỉ team mới thấy.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(3, "Đánh số versionCode: 2 cách")}
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="${card}">
+                <p class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-star text-emerald-500 mr-1"></i> Cách 1: Tăng dần 1, 2, 3... (khuyên dùng)</p>
+                <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                  <li>Bắt đầu từ <code class="${inlineCode}">1</code>, mỗi lần upload tăng thêm 1.</li>
+                  <li>Đơn giản nhất, không cần tính toán, phù hợp app mới.</li>
+                </ul>
+              </div>
+              <div class="${card}">
+                <p class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-calculator text-sky-500 mr-1"></i> Cách 2: Tính theo versionName</p>
+                <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                  <li>Nhìn versionCode là biết version: <code class="${inlineCode}">1.2.3</code> build 2 &rarr; <code class="${inlineCode}">1020302</code>.</li>
+                  <li>Cần chừa số <strong>BUILD</strong> để build lại nhiều lần cho cùng một version.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="${card}">
+              <p class="${text}"><strong>Công thức cho cách 2</strong>, tính luôn trong Gradle:</p>
+              <pre class="${code}"><code>val major = 1
+val minor = 2
+val patch = 3
+val build = 2
+
+android {
+    defaultConfig {
+        // 1.2.3 build 2 -&gt; 1020302
+        versionCode = major * 1_000_000 + minor * 10_000 + patch * 100 + build
+        versionName = "$major.$minor.$patch"
+    }
+}</code></pre>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Đổi cách sau được không?</strong> Từ cách 1 sang cách 2 thì được: versionCode được nhảy lên (ví dụ 5 &rarr; 1000100), chỉ không được đi xuống. Từ cách 2 về cách 1 thì không. Giá trị tối đa là <code class="${inlineCode}">2100000000</code>.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(4, "Thiết lập cho bản phát hành đầu tiên")}
+            <div class="${card}">
+              <p class="${text}"><strong>Trong <code class="${inlineCode}">build.gradle.kts</code>:</strong></p>
+              <pre class="${code}"><code>android {
+    defaultConfig {
+        versionCode = 1         // build lại thì tăng lên 2, 3, 4...
+        versionName = "1.0.0"   // giữ nguyên đến ngày Go-live
+    }
+}</code></pre>
+              <p class="${text}">Nếu trong lúc Closed testing Google yêu cầu sửa lỗi, build lại <code class="${inlineCode}">.aab</code> với <code class="${inlineCode}">versionCode = 2</code> và vẫn giữ <code class="${inlineCode}">1.0.0</code>.</p>
+            </div>
+            <div class="${card}">
+              <p class="${text}"><strong>Ô Release name trên Play Console:</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Khuyên dùng:</strong> <code class="${inlineCode}">1.0.0 (1)</code>, tức versionName (versionCode). Build lại thì thành <code class="${inlineCode}">1.0.0 (2)</code>, <code class="${inlineCode}">1.0.0 (3)</code>, rất dễ theo dõi.</li>
+                <li><strong>Hoặc theo cách gọi nội bộ:</strong> <code class="${inlineCode}">1.0.0-rc01</code>, <code class="${inlineCode}">1.0.0-beta01</code>. Dùng được, nhưng cách trên gọn và khớp với Console hơn.</li>
+              </ul>
+            </div>
+            <div class="${card}">
+              <p class="${text}"><strong>Ô Release notes</strong> (bắt buộc nhập, tester sẽ đọc). Bản đầu tiên chỉ cần:</p>
+              <pre class="${code}"><code>- Bản phát hành đầu tiên phục vụ kiểm thử tính năng và duyệt ứng dụng.
+- Initial release for closed testing and review.</code></pre>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(5, "Gắn Git tag cho build gửi review")}
+            <div class="${card}">
+              <p class="${text}">Mỗi khi chốt một build để gửi Google review cho Go-live, tạo Git tag trỏ đúng commit đó. Sau này dễ truy lại chính xác mã nguồn của bản đang chạy trên Store và tạo nhánh hotfix ngay khi cần.</p>
+              <pre class="${code}"><code>git tag v1.0.0-build1
+git push origin v1.0.0-build1
+
+# Cần hotfix cho đúng bản đang live
+git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
+              <p class="${text}">Đặt tên tag gồm cả versionName và versionCode (<code class="${inlineCode}">build1</code>) để khớp 1-1 với dòng <strong>1.0.0 (1)</strong> trên Play Console.</p>
+            </div>
+          </section>
+        </div>
+      `
+    },
+    {
+      id: "testing-tracks",
+      num: "02",
+      badge: "Testing Tracks",
+      title: "Testing tracks: Internal, Closed, Open & Internal app sharing",
       desc: "Các mục trong menu Testing của Play Console: phạm vi tester, thời gian review, Pre-launch report, cách gửi build cho Google review mà chưa public, và khai báo App access cho app có đăng nhập.",
       content: `
         <div class="space-y-8">
-          ${header("01", "Release Pipeline", "Testing Tracks: Internal, Closed, Open & Internal App Sharing", "Menu Testing trong Google Play Console gồm các track phát hành thử nghiệm và một công cụ kiểm thử tự động, sắp xếp từ phạm vi hẹp, nhanh nhất đến diện rộng.")}
+          ${header("02", "Testing Tracks", "Testing tracks: Internal, Closed, Open & Internal app sharing", "Menu Testing trong Google Play Console gồm các track phát hành thử nghiệm và một công cụ kiểm thử tự động, sắp xếp từ phạm vi hẹp, nhanh nhất đến diện rộng.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
@@ -216,176 +378,14 @@ export const playReleaseCourse = {
       `
     },
     {
-      id: "build-naming",
-      num: "02",
-      badge: "Versioning",
-      title: "Đặt Tên Build: versionCode, versionName & Release Name",
-      desc: "Ba thứ đều gọi là \"tên build\" nhưng quy tắc khác nhau: cái nào được trùng, cái nào không, chuẩn SemVer, công thức versionCode và gắn Git tag trước Go-live.",
-      content: `
-        <div class="space-y-8">
-          ${header("02", "Versioning", "Đặt Tên Build: versionCode, versionName & Release Name", "\"Tên build\" trên Android và Play Console gồm các thành phần kỹ thuật hoàn toàn khác nhau. Hiểu đúng để không bị Console từ chối upload và không tự khóa mình vào một dãy số khó quản lý.")}
-
-          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-            <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
-            <ul class="list-disc pl-5 space-y-1.5 text-emerald-700 dark:text-emerald-300 text-sm">
-              <li><strong>versionCode:</strong> không bao giờ được trùng, mỗi lần upload phải tăng.</li>
-              <li><strong>versionName</strong> và <strong>Release name:</strong> trùng thoải mái, chỉ để hiển thị.</li>
-              <li>App mới: <code class="${inlineCode}">versionCode = 1</code>, <code class="${inlineCode}">versionName = "1.0.0"</code>, Release name <code class="${inlineCode}">1.0.0 (1)</code>. Mỗi lần build lại chỉ cần tăng versionCode.</li>
-            </ul>
-          </div>
-
-          <section class="space-y-4">
-            ${sectionTitle(1, "Thành phần nào được đặt trùng?")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
-                  <tr>
-                    <th class="${th}">Thành phần</th>
-                    <th class="${th}">Được trùng?</th>
-                    <th class="${th}">Bản chất &amp; quy định của Google Play</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="${td}"><code class="${inlineCode}">versionCode</code></td>
-                    <td class="${td}"><strong class="text-red-600 dark:text-red-400">Không</strong></td>
-                    <td class="${td}">Số nguyên dương, Google Play dùng để so sánh bản nào mới hơn. Mỗi file <code class="${inlineCode}">.aab</code> upload lên Console (Internal, Closed hay Production đều vậy) phải có versionCode <strong>chưa từng dùng</strong>, kể cả bản đã xóa khỏi draft. Trên thực tế luôn phải <strong>tăng dần</strong>, vì thiết bị chỉ cập nhật lên bản có versionCode lớn hơn bản đang cài.</td>
-                  </tr>
-                  <tr>
-                    <td class="${td}"><code class="${inlineCode}">versionName</code></td>
-                    <td class="${td}"><strong class="text-emerald-600 dark:text-emerald-400">Được</strong></td>
-                    <td class="${td}">Chuỗi hiển thị cho người dùng trên Play Store và trong App info (ví dụ <code class="${inlineCode}">1.0.0</code>). Có thể giữ nguyên <code class="${inlineCode}">1.0.0</code> qua nhiều lần upload fix lỗi nội bộ, miễn mỗi lần đều tăng versionCode.</td>
-                  </tr>
-                  <tr>
-                    <td class="${td}"><strong>Release name</strong> (trên Play Console)</td>
-                    <td class="${td}"><strong class="text-emerald-600 dark:text-emerald-400">Được</strong></td>
-                    <td class="${td}">Tên của một lần phát hành trên giao diện Console, mặc định tự sinh dạng <code class="${inlineCode}">1.0.0 (12)</code> = versionName (versionCode). Đổi tùy ý để phân biệt các đợt phát hành nội bộ; người dùng không thấy.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="${card}">
-              <p class="${text}">Cả hai giá trị khai báo trong <code class="${inlineCode}">build.gradle.kts</code> của module app:</p>
-              <pre class="${code}"><code>android {
-    defaultConfig {
-        versionCode = 15        // số nội bộ, luôn tăng
-        versionName = "1.0.0"   // tên hiển thị, được trùng
-    }
-}</code></pre>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>versionCode dùng chung cho mọi track:</strong> mọi file <code class="${inlineCode}">.aab</code> đã upload nằm chung một kho (<strong>App bundle explorer</strong>), không tách theo track. Đã upload <code class="${inlineCode}">versionCode = 1</code> lên Internal testing thì không build một file khác cũng mang số <code class="${inlineCode}">1</code> để upload lên Closed testing được; phải tăng lên <code class="${inlineCode}">2</code>, hoặc dùng lại đúng file cũ (xem bài 03). versionName và Release name thì trùng giữa các track thoải mái.</p>
-            </div>
-          </section>
-
-          <section class="space-y-4">
-            ${sectionTitle(2, "Áp dụng Semantic Versioning cho versionName")}
-            <div class="${card}">
-              <p class="${text}">Định dạng chuẩn <code class="${inlineCode}">MAJOR.MINOR.PATCH</code>, ví dụ <code class="${inlineCode}">1.0.0</code>:</p>
-              <ul class="list-disc pl-5 space-y-1.5 ${text}">
-                <li><strong>MAJOR:</strong> thay đổi lớn, đổi luồng hoặc kiến trúc không tương thích ngược.</li>
-                <li><strong>MINOR:</strong> thêm tính năng mới nhưng vẫn tương thích ngược.</li>
-                <li><strong>PATCH:</strong> sửa lỗi nhỏ, hotfix, tối ưu hiệu năng.</li>
-              </ul>
-            </div>
-            <div class="${card}">
-              <p class="${text}"><strong>Làm sạch hậu tố trước khi lên Production:</strong></p>
-              <ul class="list-disc pl-5 space-y-1.5 ${text}">
-                <li>Bản test nội bộ có thể đặt <code class="${inlineCode}">1.0.0-beta01</code>, <code class="${inlineCode}">1.0.0-rc01</code> để dễ phân biệt.</li>
-                <li>Bản Production nên bỏ hết hậu tố thử nghiệm, chỉ để <code class="${inlineCode}">1.0.0</code>. Người dùng phổ thông thấy <code class="${inlineCode}">-beta</code> hay <code class="${inlineCode}">-rc</code> sẽ có cảm giác app chưa hoàn thiện.</li>
-                <li>Quy tắc này chỉ áp dụng cho <strong>versionName</strong> (người dùng thấy). Gắn hậu tố vào <strong>Release name</strong> trên Console thì để nguyên cũng không sao, vì chỉ team mới thấy.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section class="space-y-4">
-            ${sectionTitle(3, "Đánh số versionCode: 2 cách")}
-            <div class="grid gap-3 sm:grid-cols-2">
-              <div class="${card}">
-                <p class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-star text-emerald-500 mr-1"></i> Cách 1: Tăng dần 1, 2, 3... (khuyên dùng)</p>
-                <ul class="list-disc pl-5 space-y-1.5 ${text}">
-                  <li>Bắt đầu từ <code class="${inlineCode}">1</code>, mỗi lần upload tăng thêm 1.</li>
-                  <li>Đơn giản nhất, không cần tính toán, phù hợp app mới.</li>
-                </ul>
-              </div>
-              <div class="${card}">
-                <p class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-calculator text-sky-500 mr-1"></i> Cách 2: Tính theo versionName</p>
-                <ul class="list-disc pl-5 space-y-1.5 ${text}">
-                  <li>Nhìn versionCode là biết version: <code class="${inlineCode}">1.2.3</code> build 2 &rarr; <code class="${inlineCode}">1020302</code>.</li>
-                  <li>Cần chừa số <strong>BUILD</strong> để build lại nhiều lần cho cùng một version.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="${card}">
-              <p class="${text}"><strong>Công thức cho cách 2</strong>, tính luôn trong Gradle:</p>
-              <pre class="${code}"><code>val major = 1
-val minor = 2
-val patch = 3
-val build = 2
-
-android {
-    defaultConfig {
-        // 1.2.3 build 2 -&gt; 1020302
-        versionCode = major * 1_000_000 + minor * 10_000 + patch * 100 + build
-        versionName = "$major.$minor.$patch"
-    }
-}</code></pre>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Đổi cách sau được không?</strong> Từ cách 1 sang cách 2 thì được: versionCode được nhảy lên (ví dụ 5 &rarr; 1000100), chỉ không được đi xuống. Từ cách 2 về cách 1 thì không. Giá trị tối đa là <code class="${inlineCode}">2100000000</code>.</p>
-            </div>
-          </section>
-
-          <section class="space-y-4">
-            ${sectionTitle(4, "Thiết lập cho bản phát hành đầu tiên")}
-            <div class="${card}">
-              <p class="${text}"><strong>Trong <code class="${inlineCode}">build.gradle.kts</code>:</strong></p>
-              <pre class="${code}"><code>android {
-    defaultConfig {
-        versionCode = 1         // build lại thì tăng lên 2, 3, 4...
-        versionName = "1.0.0"   // giữ nguyên đến ngày Go-live
-    }
-}</code></pre>
-              <p class="${text}">Nếu trong lúc Closed testing Google yêu cầu sửa lỗi, build lại <code class="${inlineCode}">.aab</code> với <code class="${inlineCode}">versionCode = 2</code> và vẫn giữ <code class="${inlineCode}">1.0.0</code>.</p>
-            </div>
-            <div class="${card}">
-              <p class="${text}"><strong>Ô Release name trên Play Console:</strong></p>
-              <ul class="list-disc pl-5 space-y-1.5 ${text}">
-                <li><strong>Khuyên dùng:</strong> <code class="${inlineCode}">1.0.0 (1)</code>, tức versionName (versionCode). Build lại thì thành <code class="${inlineCode}">1.0.0 (2)</code>, <code class="${inlineCode}">1.0.0 (3)</code>, rất dễ theo dõi.</li>
-                <li><strong>Hoặc theo cách gọi nội bộ:</strong> <code class="${inlineCode}">1.0.0-rc01</code>, <code class="${inlineCode}">1.0.0-beta01</code>. Dùng được, nhưng cách trên gọn và khớp với Console hơn.</li>
-              </ul>
-            </div>
-            <div class="${card}">
-              <p class="${text}"><strong>Ô Release notes</strong> (bắt buộc nhập, tester sẽ đọc). Bản đầu tiên chỉ cần:</p>
-              <pre class="${code}"><code>- Bản phát hành đầu tiên phục vụ kiểm thử tính năng và duyệt ứng dụng.
-- Initial release for closed testing and review.</code></pre>
-            </div>
-          </section>
-
-          <section class="space-y-4">
-            ${sectionTitle(5, "Gắn Git tag cho build gửi review")}
-            <div class="${card}">
-              <p class="${text}">Mỗi khi chốt một build để gửi Google review cho Go-live, tạo Git tag trỏ đúng commit đó. Sau này dễ truy lại chính xác mã nguồn của bản đang chạy trên Store và tạo nhánh hotfix ngay khi cần.</p>
-              <pre class="${code}"><code>git tag v1.0.0-build1
-git push origin v1.0.0-build1
-
-# Cần hotfix cho đúng bản đang live
-git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
-              <p class="${text}">Đặt tên tag gồm cả versionName và versionCode (<code class="${inlineCode}">build1</code>) để khớp 1-1 với dòng <strong>1.0.0 (1)</strong> trên Play Console.</p>
-            </div>
-          </section>
-        </div>
-      `
-    },
-    {
       id: "closed-testing-release",
       num: "03",
-      badge: "Thực Hành",
-      title: "Thực Hành: Tạo Release Trên Closed Testing",
+      badge: "Closed Testing",
+      title: "Thực hành: tạo release trên Closed testing",
       desc: "Đọc màn hình Closed testing khi có 2 track trùng tên Alpha, chọn track nào, rồi đi từng bước: tạo release, thêm tester, rollout để Google review. Dùng lại build Internal testing qua Add from library.",
       content: `
         <div class="space-y-8">
-          ${header("03", "Thực Hành", "Thực Hành: Tạo Release Trên Closed Testing", "Đi theo màn hình thật của Play Console: từ danh sách Active tracks đến lúc bấm Start rollout để gửi build cho Google review.")}
+          ${header("03", "Closed Testing", "Thực hành: tạo release trên Closed testing", "Đi theo màn hình thật của Play Console: từ danh sách Active tracks đến lúc bấm Start rollout để gửi build cho Google review.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
