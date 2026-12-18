@@ -2,8 +2,7 @@ export const coroutinesCourse = {
   id: "coroutines-flow-core",
   title: "Coroutines & Flow Core Mechanics",
   category: "Concurrency",
-  icon: "fa-bolt",
-  color: "from-emerald-500 to-sky-600",
+  icon: "zap",
   badge: "Chuyên Sâu",
   description: "Giải phẫu toàn diện biến đổi CPS, JVM bytecode, State Machine (label & bitmasking), JIT escape analysis và cơ chế hằng số COROUTINE_SUSPENDED.",
   lessons: [

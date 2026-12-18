@@ -2,8 +2,7 @@ export const hlsStreamingCourse = {
   id: "hls-streaming-deep-dive",
   title: "HTTP Live Streaming (HLS) & Video Processing",
   category: "Media & Streaming",
-  icon: "fa-video",
-  color: "from-purple-500 to-indigo-600",
+  icon: "circle-play",
   badge: "Chuyên Sâu",
   description: "Giải phẫu toàn diện giao thức Apple HLS (I-Frame, .ts vs .m4s, LL-HLS, Playlist VOD/Live/DVR, SSAI, DRM phần cứng) và áp dụng trên Android với Media3 ExoPlayer (ABR) & Transformer (Trimming, Compression).",
   lessons: [

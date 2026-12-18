@@ -27,8 +27,7 @@ export const playMonetizationCourse = {
   id: "google-play-monetization",
   title: "Google Play Monetization",
   category: "Monetization",
-  icon: "fa-sack-dollar",
-  color: "from-emerald-500 to-teal-500",
+  icon: "circle-dollar-sign",
   badge: "Thực Chiến",
   description: "Thiết lập giá tiền và mô hình kiếm tiền trên Google Play Console: Paid App, In-app Products, Subscriptions và Play Billing Library.",
   lessons: [

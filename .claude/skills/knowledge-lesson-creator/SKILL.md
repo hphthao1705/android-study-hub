@@ -9,7 +9,7 @@ Turn raw material from the user into **one** short, scannable Vietnamese lesson 
 
 ## Where lessons live
 
-- `js/courses/<course>.js`: one module per course. It exports a course object (`id`, `title`, `category`, `icon`, `color`, `badge`, `description`, `lessons: [...]`) and defines local helpers at the top: `header`, `sectionTitle`, `card`, `text`, `code`, `inlineCode`.
+- `js/courses/<course>.js`: one module per course. It exports a course object (`id`, `title`, `category`, `icon`, `badge`, `description`, `lessons: [...]`; `icon` is a [Lucide](https://lucide.dev/icons) icon name such as `database`, and `badge` also drives the home page filter tabs) and defines local helpers at the top: `header`, `sectionTitle`, `card`, `text`, `code`, `inlineCode`.
 - `js/data/courses-repository.js`: imports and lists every course. A new course must be added here.
 - `images/<course-id>/`: screenshots for that course.
 - `README.md`: the course table (one row per course, listing its topics) and the project-structure tree.
@@ -24,7 +24,7 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
 
 2. **Pick the course**
    - Add the lesson to the existing course that matches the topic. Read that file first and copy its helpers and markup style exactly.
-   - Only create a new course when nothing fits. Then copy the helper block from a similar course, pick a new gradient `color` and Font Awesome `icon`, register it in `courses-repository.js`, and add it to both README sections.
+   - Only create a new course when nothing fits. Then copy the helper block from a similar course, pick a Lucide `icon` name and reuse an existing `badge` where one fits (each distinct badge becomes a filter tab); if the course introduces a new `category`, add its glow color to `CATEGORY_ACCENTS` in `js/data/category-theme.js` (otherwise it falls back to indigo), register it in `courses-repository.js`, and add it to both README sections.
 
 3. **Write the lesson object** (append to `lessons`, next `num`, zero-padded):
    ```js
