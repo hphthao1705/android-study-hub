@@ -26,14 +26,14 @@
 
 | Category | Course Title | Core Mechanics Deconstructed |
 | :--- | :--- | :--- |
-| **Concurrency** | **Coroutines & Flow Core Mechanics** | CPS transformation, `COROUTINE_SUSPENDED`, `label` bitmasking (`Integer.MIN_VALUE`), `CoroutineScheduler` work-stealing, CSP Channels. |
+| **Concurrency** | **Kotlin Coroutines & Flow** | CPS transformation, `COROUTINE_SUSPENDED`, `label` bitmasking (`Integer.MIN_VALUE`), `CoroutineScheduler` work-stealing, CSP Channels. |
 | **Persistence** | **Room Database & SQLite Architecture** | TypeConverters, safe migrations, Write-Ahead Logging (WAL), multithreaded access. |
 | **Media & Streaming** | **HTTP Live Streaming (HLS) & Video Processing** | I-frame/GOP segmentation, `.ts` vs `.m4s`, Low-Latency HLS, SSAI, hardware DRM, Media3 ExoPlayer (ABR) & Transformer. |
-| **UI & Graphics** | **Android Graphics & Image Assets** | Vector vs Raster, density buckets, Bitmap memory management, Feed/Story export specs for Facebook & Instagram. |
+| **UI & Graphics** | **Graphics & Image Assets** | Vector vs Raster, density buckets, Bitmap memory management, Feed/Story export specs for Facebook & Instagram. |
 | **Monetization** | **Google Play Monetization** | Paid App vs In-app Products vs Subscriptions, Play Billing (`consumeAsync` / `acknowledgePurchase`), Play Console vs Google Cloud, server-side receipt validation. |
-| **Build & Release** | **Build & Release trên Google Play** | Internal / Closed / Open testing tracks, `versionCode` vs `versionName` & SemVer, Internal app sharing, Pre-launch report, Closed testing release walkthrough & review before go-live, App access demo accounts. |
-| **AI Tools** | **Claude** | Using Claude in the Android development workflow *(in progress)*. |
-| **Developer Tools** | **Android Studio** | Git branch sync & cleanup (`fetch.prune`, `git fetch -p`, removing merged local branches); cloning private repos with GitHub CLI (`gh auth login -w`, `gh repo clone`); undoing a merged feature with `git revert -m 1`. |
+| **Build & Release** | **Google Play Build & Release** | Internal / Closed / Open testing tracks, `versionCode` vs `versionName` & SemVer, Internal app sharing, Pre-launch report, Closed testing release walkthrough & review before go-live, App access demo accounts. |
+| **AI Tools** | **Claude AI & Dev Workflow** | Using Claude in the Android development workflow *(in progress)*. |
+| **Developer Tools** | **Git & GitHub Workflow** | Git branch sync & cleanup (`fetch.prune`, `git fetch -p`, removing merged local branches); cloning private repos with GitHub CLI (`gh auth login -w`, `gh repo clone`); undoing a merged feature with `git revert -m 1`. |
 
 ---
 
@@ -50,16 +50,16 @@ android-study-hub/
     ├── app.js                     # SPA logic: dashboard, reader, search, theme
     ├── data/
     │   ├── courses-repository.js  # Registers every course shown on the dashboard
-    │   └── lessons/
-    │       └── room-db.js         # Room Database course module
+    │   └── category-theme.js      # Glow color per category
     └── courses/
-        ├── coroutines-flow.js     # Coroutines & Flow
+        ├── coroutines-flow.js     # Kotlin Coroutines & Flow
+        ├── room-database.js       # Room Database & SQLite Architecture
         ├── hls-streaming.js       # HTTP Live Streaming (HLS)
-        ├── graphics-assets.js     # Android Graphics & Image Assets
+        ├── graphics-assets.js     # Graphics & Image Assets
         ├── play-monetization.js   # Google Play Monetization
-        ├── play-release.js        # Build & Release trên Google Play
-        ├── claude.js              # Claude
-        └── android-studio.js      # Android Studio
+        ├── play-release.js        # Google Play Build & Release
+        ├── claude.js              # Claude AI & Dev Workflow (draft)
+        └── android-studio.js      # Git & GitHub Workflow
 ```
 
 To add a course, create a module in `js/courses/` that exports a course object, then import and add it to `js/data/courses-repository.js`.

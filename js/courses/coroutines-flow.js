@@ -1,10 +1,10 @@
 export const coroutinesCourse = {
   id: "coroutines-flow-core",
-  title: "Coroutines & Flow Core Mechanics",
+  title: "Kotlin Coroutines & Flow",
   category: "Concurrency",
   icon: "zap",
   badge: "Chuyên Sâu",
-  description: "Giải phẫu toàn diện biến đổi CPS, JVM bytecode, State Machine (label & bitmasking), JIT escape analysis và cơ chế hằng số COROUTINE_SUSPENDED.",
+  description: "Từ bytecode CPS, state machine đến flowOn, backpressure, Channels và Compose.",
   lessons: [
     {
       id: "cps-decompile-jit",
@@ -17,10 +17,10 @@ export const coroutinesCourse = {
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Chuyên Đề 01</span>
-              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-mono font-bold">Bytecode & Runtime</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-mono font-bold">Bytecode</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Giải Phẫu Toàn Diện: CPS, Decompile, JIT & COROUTINE_SUSPENDED
+              CPS, Decompile, JIT & COROUTINE_SUSPENDED
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Bản chất cơ học tầng sâu: Cách Kotlin biến đổi code bất đồng bộ thành State Machine, quản trị vòng đời Call Stack trên Heap, và cách runtime tối ưu cấp phát bộ nhớ.
@@ -138,17 +138,17 @@ Object fetchUser(String id, Continuation \\$completion) {
       id: "label-bitmasking",
       num: "02",
       badge: "State Machine",
-      title: "Biến label & Kỹ Thuật Bitmasking Integer.MIN_VALUE",
+      title: "Biến label & kỹ thuật bitmasking Integer.MIN_VALUE",
       desc: "Virtual Program Counter, Tái sử dụng đối tượng Heap & Cơ chế phòng chống hỏng trạng thái đệ quy.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-mono font-bold">Chuyên Đề 02</span>
-              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Bitwise & Memory</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">State Machine</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Biến label & Kỹ Thuật Bitmasking Integer.MIN_VALUE
+              Biến label & kỹ thuật bitmasking Integer.MIN_VALUE
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Virtual Program Counter, Kỹ thuật tái sử dụng instance State Machine trên Heap và cơ chế bảo vệ trạng thái khi gọi hàm đệ quy.
@@ -258,17 +258,17 @@ public final Object invokeSuspend(Object result) {
       id: "coroutine-context",
       num: "03",
       badge: "Threading",
-      title: "Đại Số CoroutineContext & Quản Trị Luồng Tầng Sâu",
+      title: "Đại số CoroutineContext & quản trị luồng tầng sâu",
       desc: "Monoid Pattern, CombinedContext Tree, CoroutineScheduler, Work-Stealing, CPU_PERMIT & Starvation Prevention.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 text-xs font-mono font-bold">Chuyên Đề 03</span>
-              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Architecture & Threading</span>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Threading</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Đại Số CoroutineContext & Quản Trị Luồng (CoroutineScheduler)
+              Đại số CoroutineContext & quản trị luồng tầng sâu
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Mổ xẻ bản chất toán học của Context (Monoid, Keyed Set, CombinedContext Tree) và cơ chế chia sẻ thread pool ngầm giữa Dispatchers.Default & Dispatchers.IO qua thuật toán Work-Stealing.
@@ -342,17 +342,17 @@ public final Object invokeSuspend(Object result) {
       id: "flow-on-boundaries",
       num: "04",
       badge: "Context Safety",
-      title: "Toán Tử flowOn Đa Tầng & Context Preservation",
+      title: "Toán tử flowOn đa tầng & Context Preservation",
       desc: "Ranh giới Upstream, bản chất ChannelFlowOperator, giải mã 2 tầng crash khi bọc withContext quanh emit và Context Fusion.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Chuyên Đề 04</span>
-              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Context Preservation</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Context Safety</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Toán Tử flowOn Đa Tầng & Context Preservation
+              Toán tử flowOn đa tầng & Context Preservation
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Bất biến thiết kế cốt lõi của Flow: Ngữ cảnh thực thi của downstream luôn được tôn trọng và không bao giờ bị upstream âm thầm thay đổi.
@@ -397,17 +397,17 @@ public final Object invokeSuspend(Object result) {
       id: "exception-transparency",
       num: "05",
       badge: "Exception Rules",
-      title: "Exception Transparency (Minh Bạch Ngoại Lệ)",
+      title: "Exception Transparency (minh bạch ngoại lệ)",
       desc: "Flow Invariant, SafeCollector under-the-hood, thảm họa nuốt lỗi hạ lưu & ranh giới bất biến của toán tử .catch.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20 text-xs font-mono font-bold">Chuyên Đề 05</span>
-              <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-mono font-bold">Architecture Safety</span>
+              <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-mono font-bold">Exception Rules</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Exception Transparency (Minh Bạch Ngoại Lệ)
+              Exception Transparency (minh bạch ngoại lệ)
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Một Flow không bao giờ được phép bắt hoặc nuốt ngoại lệ xảy ra ở downstream một cách âm thầm. Ngoại lệ phát sinh từ downstream luôn phải được ném thẳng về phía nơi gọi collect.
@@ -445,17 +445,17 @@ public final Object invokeSuspend(Object result) {
       id: "flow-advanced-backpressure",
       num: "06",
       badge: "Reactive Flow",
-      title: "Flow Nâng Cao: Backpressure & Operators",
-      desc: "Bản chất Backpressure qua suspend, Buffer Overflow, Flattening (Concat/Merge/Latest), Throttling & Context Preservation.",
+      title: "Flow nâng cao: Backpressure & Operators",
+      desc: "Bản chất Backpressure qua suspend, Buffer Overflow, Flattening (Concat/Merge/Latest) và Throttling.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 text-xs font-mono font-bold">Chuyên Đề 06</span>
-              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Reactive Architecture</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Reactive Flow</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Kotlin Flow Nâng Cao: Backpressure & Operators
+              Flow nâng cao: Backpressure & Operators
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Bản chất Backpressure tự nhiên qua cơ chế suspend, 3 chiến lược buffer, và phân loại Flattening/Throttling operators.
@@ -495,17 +495,17 @@ public final Object invokeSuspend(Object result) {
       id: "compose-lifecycle-collection",
       num: "07",
       badge: "Compose Lifecycle",
-      title: "Jetpack Compose & Vòng Đời Thu Thập An Toàn",
+      title: "Jetpack Compose & vòng đời thu thập an toàn",
       desc: "collectAsStateWithLifecycle, repeatOnLifecycle, cạm bẫy Deadlock tuần tự & bí mật 5000ms.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-mono font-bold">Chuyên Đề 07</span>
-              <span class="px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-mono font-bold">UI Lifecycle</span>
+              <span class="px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-mono font-bold">Compose Lifecycle</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Jetpack Compose & Vòng Đời Thu Thập An Toàn
+              Jetpack Compose & vòng đời thu thập an toàn
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Nhận biết Android OS Lifecycle trong Declarative UI: triệt tiêu rò rỉ bộ nhớ, hao pin ngầm và giải mã cơ chế 5000ms WhileSubscribed.
@@ -532,18 +532,18 @@ public final Object invokeSuspend(Object result) {
     {
       id: "channels-concurrency-select",
       num: "08",
-      badge: "Concurrency",
-      title: "Channels, Concurrency & Biểu Thức Select",
+      badge: "Channels",
+      title: "Channels, Concurrency & biểu thức select",
       desc: "Triết lý CSP, Buffer Types, Pipelines, Fan-in/Fan-out, Atomic Multiplexing và so sánh Channel vs Flow.",
       content: `
         <div class="space-y-8">
           <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
             <div class="flex items-center gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-mono font-bold">Chuyên Đề 08</span>
-              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">CSP Architecture</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Channels</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Channels, Concurrency & Biểu Thức Select
+              Channels, Concurrency & biểu thức select
             </h2>
             <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
               Triển khai lý thuyết CSP: Kênh truyền thông điệp bất đồng bộ (hot stream), các mô hình Fan-in, Fan-out và biểu thức ghép kênh atomic <code>select</code>.

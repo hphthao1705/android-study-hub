@@ -16,6 +16,18 @@ Turn raw material from the user into **one** short, scannable Vietnamese lesson 
 
 Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits.
 
+## Naming conventions
+
+| Field | Rule | Example |
+| :--- | :--- | :--- |
+| Course `title` | English topic name, 2 to 6 words. Not a bare product name. | `Kotlin Coroutines & Flow`, `Google Play Build & Release` |
+| Course `description` | One complete Vietnamese phrase of at most ~75 characters: that is what fits two lines on a 3-column home card without `...`. It must cover all lessons: update it whenever a lesson broadens the course. | `Mô hình kiếm tiền, đặt giá, test mua, refund, RTDN và Retention Offer.` |
+| Course `badge` | Content level only: `Chuyên Sâu` (internals, deep dive), `Thực Chiến` (hands-on, console/ops), `Mẹo Hay` (quick tips). | |
+| Course `status` | Optional. `"draft"` while a course has only placeholder lessons; the card then shows `Đang biên soạn`. Never use the badge for status. | |
+| Lesson `title` | Vietnamese, sentence case: capitalize only the first word, proper nouns and technical terms. Same text in `title` and `header(...)`. | `Đặt giá khi test: One-time vs Subscription` |
+| Lesson `badge` | Short English topic tag, identical to the tag in `header(...)`. Must not repeat the category or a level word. | `QC Testing`, `Channels`, `DRM & CDN` |
+| Lesson order | The order a reader would do things in (e.g. name the build before uploading it). Renumber `num` and `header(...)` when reordering. | |
+
 ## Steps
 
 1. **Distill the input**

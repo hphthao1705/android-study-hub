@@ -23,11 +23,11 @@ const inlineCode = "px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-gr
 
 export const androidStudioCourse = {
   id: "android-studio",
-  title: "Android Studio",
+  title: "Git & GitHub Workflow",
   category: "Developer Tools",
-  icon: "square-terminal",
+  icon: "git-branch",
   badge: "Mẹo Hay",
-  description: "Mẹo và cấu hình Android Studio giúp làm việc hằng ngày gọn gàng hơn: Git (branch cleanup, revert), GitHub CLI, IDE settings, công cụ debug.",
+  description: "Dọn branch cũ, clone private repo bằng gh và revert an toàn merge commit.",
   lessons: [
     {
       id: "git-branch-cleanup",

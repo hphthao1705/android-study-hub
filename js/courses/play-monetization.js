@@ -29,17 +29,17 @@ export const playMonetizationCourse = {
   category: "Monetization",
   icon: "circle-dollar-sign",
   badge: "Thực Chiến",
-  description: "Thiết lập giá tiền và mô hình kiếm tiền trên Google Play Console: Paid App, In-app Products, Subscriptions và Play Billing Library.",
+  description: "Mô hình kiếm tiền, đặt giá, test mua, refund, RTDN và Retention Offer.",
   lessons: [
     {
       id: "monetization-models",
       num: "01",
-      badge: "Pricing",
-      title: "3 Mô Hình Kiếm Tiền Trên Google Play",
+      badge: "Pricing Models",
+      title: "3 mô hình kiếm tiền trên Google Play",
       desc: "App Pricing (Paid App), One-time Products (Consumable / Non-consumable) và Subscriptions: bản chất, cơ chế và ràng buộc kỹ thuật.",
       content: `
         <div class="space-y-8">
-          ${header("01", "Pricing Models", "3 Mô Hình Kiếm Tiền Trên Google Play", "Hiểu rõ bản chất, cơ chế hoạt động và các ràng buộc kỹ thuật của từng loại hình trước khi thiết lập giá trên Google Play Console.")}
+          ${header("01", "Pricing Models", "3 mô hình kiếm tiền trên Google Play", "Hiểu rõ bản chất, cơ chế hoạt động và các ràng buộc kỹ thuật của từng loại hình trước khi thiết lập giá trên Google Play Console.")}
 
           <section class="space-y-4">
             ${sectionTitle(1, "App Pricing (Giá ứng dụng / Paid App)")}
@@ -235,7 +235,7 @@ export const playMonetizationCourse = {
     {
       id: "play-console-vs-gcp",
       num: "02",
-      badge: "Setup",
+      badge: "Console Setup",
       title: "Google Play Console vs Google Cloud",
       desc: "Phân định vai trò giữa Google Play Console và Google Cloud Platform (GCP), và khi nào mới cần đụng đến GCP (Server-side Receipt Validation).",
       content: `
@@ -399,12 +399,12 @@ export const playMonetizationCourse = {
     {
       id: "pricing-during-testing",
       num: "03",
-      badge: "Testing",
-      title: "Đặt Giá Khi Test: One-time vs Subscription",
+      badge: "QC Testing",
+      title: "Đặt giá khi test: One-time vs Subscription",
       desc: "Có nên đặt giá tạm cho QC test rồi sửa lại trước Go-live? One-time product thì được, Subscription thì không nên. License Testing và cách làm chuẩn.",
       content: `
         <div class="space-y-8">
-          ${header("03", "QC Testing", "Đặt Giá Khi Test: One-time vs Subscription", "Client chưa chốt giá nhưng QC cần test luồng mua: đặt giá tạm rồi sửa sau có an toàn không? Câu trả lời khác nhau hoàn toàn giữa One-time product và Subscription.")}
+          ${header("03", "QC Testing", "Đặt giá khi test: One-time vs Subscription", "Client chưa chốt giá nhưng QC cần test luồng mua: đặt giá tạm rồi sửa sau có an toàn không? Câu trả lời khác nhau hoàn toàn giữa One-time product và Subscription.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> <strong>One-time product</strong> &rarr; đặt giá tạm rồi sửa sau hoàn toàn an toàn. <strong>Subscription</strong> &rarr; không nên sửa giá trên cùng một Base Plan; hãy đặt giá chính thức ngay từ đầu hoặc tạo Base Plan mới khi chốt giá.</p>
@@ -577,11 +577,11 @@ val params = BillingFlowParams.ProductDetailsParams.newBuilder()
       id: "multi-quantity-limit",
       num: "04",
       badge: "Pricing",
-      title: "\"Multi-quantity unavailable over USD 100\" Nghĩa Là Gì?",
+      title: "\"Multi-quantity unavailable over USD 100\" nghĩa là gì?",
       desc: "Thông báo trong bảng Availability and pricing không giới hạn số lần mua, mà chỉ tắt ô chọn số lượng (x2, x5) trong một lần thanh toán khi đơn giá vượt ngưỡng ~100 USD.",
       content: `
         <div class="space-y-8">
-          ${header("04", "Pricing", "\"Multi-quantity unavailable over USD 100\" Nghĩa Là Gì?", "Đặt giá gói coin hơn 100 USD rồi thấy cảnh báo này ở cột cuối bảng Availability and pricing: người dùng có còn mua được nhiều lần không? Có, chỉ là không chọn được số lượng trong cùng một lần bấm mua.")}
+          ${header("04", "Pricing", "\"Multi-quantity unavailable over USD 100\" nghĩa là gì?", "Đặt giá gói coin hơn 100 USD rồi thấy cảnh báo này ở cột cuối bảng Availability and pricing: người dùng có còn mua được nhiều lần không? Có, chỉ là không chọn được số lượng trong cùng một lần bấm mua.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> đây <strong>không phải</strong> giới hạn số lần giao dịch. Nó chỉ cho biết tính năng <strong>Multi-quantity</strong> (chọn x2, x5... ngay trên pop-up thanh toán) bị tắt với sản phẩm có <strong>đơn giá</strong> vượt ngưỡng. Người dùng vẫn mua được, mỗi lượt checkout đúng <code class="${inlineCode}">quantity = 1</code>.</p>
@@ -693,12 +693,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "non-consumable-test-errors",
       num: "05",
-      badge: "Testing",
-      title: "QC Không Mua Được Non-consumable: Debug Theo Response Code",
+      badge: "QC Testing",
+      title: "QC không mua được Non-consumable: debug theo response code",
       desc: "ITEM_ALREADY_OWNED (7), ITEM_UNAVAILABLE (4), DEVELOPER_ERROR (5): nguyên nhân thường gặp khi test gói mua 1 lần trên Internal/Closed testing và cách xử lý từng lỗi.",
       content: `
         <div class="space-y-8">
-          ${header("05", "QC Testing", "QC Không Mua Được Non-consumable: Debug Theo Response Code", "Gói mua 1 lần (Non-consumable) không mua được trên môi trường test thường không phải bug thanh toán, mà do cơ chế quản lý quyền sở hữu và cấu hình testing track của Google Play. Đọc response code trước, sửa sau.")}
+          ${header("05", "QC Testing", "QC không mua được Non-consumable: debug theo response code", "Gói mua 1 lần (Non-consumable) không mua được trên môi trường test thường không phải bug thanh toán, mà do cơ chế quản lý quyền sở hữu và cấu hình testing track của Google Play. Đọc response code trước, sửa sau.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> log <code class="${inlineCode}">billingResult.responseCode</code> và <code class="${inlineCode}">debugMessage</code> ở mọi callback. Ba mã hay gặp nhất khi test non-consumable: <strong>7</strong> (đã sở hữu), <strong>4</strong> (sản phẩm/track chưa sẵn sàng), <strong>5</strong> (code gọi sai).</p>
@@ -818,12 +818,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "refund-test-order",
       num: "06",
-      badge: "Testing",
-      title: "Refund Đơn Test & Remove Entitlement",
+      badge: "QC Testing",
+      title: "Refund đơn test & Remove entitlement",
       desc: "Refund đơn License testing có mất tiền không? Ý nghĩa từng trường trên màn hình Refund order, vì sao phải tích Remove entitlement, và khi nào refund mà không thu hồi quyền.",
       content: `
         <div class="space-y-8">
-          ${header("06", "QC Testing", "Refund Đơn Test & Remove Entitlement", "QC đã mua gói Lifetime và bị chặn ITEM_ALREADY_OWNED. Cách reset là Refund đơn test trong Order management, nhưng phải tích đúng một ô thì tài khoản mới mua lại được.")}
+          ${header("06", "QC Testing", "Refund đơn test & Remove entitlement", "QC đã mua gói Lifetime và bị chặn ITEM_ALREADY_OWNED. Cách reset là Refund đơn test trong Order management, nhưng phải tích đúng một ô thì tài khoản mới mua lại được.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> refund đơn của License tester <strong>không mất đồng nào</strong>. Khi test nội bộ, luôn tích <strong>Remove entitlement</strong>: chỉ refund mà không tích thì tài khoản test vẫn sở hữu gói và vẫn không mua lại được.</p>
@@ -937,12 +937,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "rtdn-webhook-setup",
       num: "07",
-      badge: "Backend",
-      title: "Cấu Hình & Kiểm Tra Webhook RTDN",
+      badge: "RTDN Webhook",
+      title: "Cấu hình & kiểm tra webhook RTDN",
       desc: "Real-time Developer Notifications: Google Play đẩy sự kiện mua / gia hạn / hủy / refund qua Cloud Pub/Sub về webhook backend. Cách setup Topic, Push Subscription, liên kết Play Console và checklist kiểm tra.",
       content: `
         <div class="space-y-8">
-          ${header("07", "RTDN / Webhook", "Cấu Hình & Kiểm Tra Webhook RTDN", "Thay vì backend liên tục gọi API hỏi Google user đã gia hạn chưa, hãy để Google Play chủ động báo cho backend mỗi khi trạng thái gói thay đổi.")}
+          ${header("07", "RTDN Webhook", "Cấu hình & kiểm tra webhook RTDN", "Thay vì backend liên tục gọi API hỏi Google user đã gia hạn chưa, hãy để Google Play chủ động báo cho backend mỗi khi trạng thái gói thay đổi.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> RTDN cần đúng <strong>3 mắt xích</strong>: Topic Pub/Sub có quyền <strong>Pub/Sub Publisher</strong> cho tài khoản dịch vụ của Google Play &rarr; Push Subscription trỏ về URL webhook &rarr; Topic được khai báo trong Play Console. Thiếu một mắt xích là sự kiện không tới backend.</p>
@@ -1134,12 +1134,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "retention-offer-setup",
       num: "08",
-      badge: "Subscription",
-      title: "Cấu Hình Retention Offer Giữ Chân Khách Hủy Gói",
+      badge: "Retention",
+      title: "Cấu hình Retention Offer giữ chân khách hủy gói",
       desc: "Hiện ưu đãi ngay khi khách bấm hủy gói trên Google Play: gắn offer vào base plan đang bán, chọn Cohort-level, cấu hình User criteria, Offer criteria, Phases, hạn chế lạm dụng và xử lý RTDN ở backend.",
       content: `
         <div class="space-y-8">
-          ${header("08", "Retention", "Cấu Hình Retention Offer Giữ Chân Khách Hủy Gói", "Khi khách bấm hủy gói trong Play Store, Google Play tự hiện một ưu đãi giảm giá cho kỳ tiếp theo. App không cần thêm UI hay phát hành build mới.")}
+          ${header("08", "Retention", "Cấu hình Retention Offer giữ chân khách hủy gói", "Khi khách bấm hủy gói trong Play Store, Google Play tự hiện một ưu đãi giảm giá cho kỳ tiếp theo. App không cần thêm UI hay phát hành build mới.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> <strong>Ý chính:</strong> Tạo offer trên <strong>base plan đang bán</strong> của subscription hiện có, <strong>không</strong> tạo subscription ID mới. Với đợt thử đầu tiên, chọn <strong>Cohort-level</strong>, <strong>One-time offer</strong>, giảm giá <strong>1 kỳ</strong> và đặt ngày kết thúc. Backend bắt buộc phải có RTDN.</p>

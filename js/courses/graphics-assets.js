@@ -25,21 +25,21 @@ const td = "p-3 align-top text-slate-700 dark:text-slate-300 border-b border-sla
 
 export const graphicsAssetsCourse = {
   id: "android-graphics-assets",
-  title: "Android Graphics & Image Assets",
+  title: "Graphics & Image Assets",
   category: "UI & Graphics",
   icon: "layers",
   badge: "Thực Chiến",
-  description: "Quy tắc chọn Vector vs Raster, xử lý hình theo độ chi tiết, Density Buckets & quản lý bộ nhớ Bitmap, và quy chuẩn xuất ảnh Feed/Story cho Facebook & Instagram.",
+  description: "Vector hay Raster, Density Buckets, bộ nhớ Bitmap và ảnh Feed/Story.",
   lessons: [
     {
       id: "asset-selection-rules",
       num: "01",
       badge: "Asset Types",
-      title: "Phân Loại Assets: Vector vs Raster (Bitmap)",
+      title: "Phân loại assets: Vector vs Raster (Bitmap)",
       desc: "VectorDrawable, AnimatedVectorDrawable, Lottie vs WebP/PNG/JPEG/Nine-Patch: khi nào dùng loại nào và vì sao.",
       content: `
         <div class="space-y-8">
-          ${header("01", "Asset Selection", "Phân Loại Assets: Vector vs Raster (Bitmap)", "Quy tắc chọn đúng loại đồ họa để tối ưu dung lượng APK, RAM và hiệu năng render.")}
+          ${header("01", "Asset Types", "Phân loại assets: Vector vs Raster (Bitmap)", "Quy tắc chọn đúng loại đồ họa để tối ưu dung lượng APK, RAM và hiệu năng render.")}
 
           <section class="space-y-4">
             ${sectionTitle(1, "Vector Asset (Đồ họa Vector)")}
@@ -88,11 +88,11 @@ Icon(
       id: "asset-detail-workflow",
       num: "02",
       badge: "Workflow",
-      title: "Quy Trình Xử Lý Theo Độ Chi Tiết Của Hình",
+      title: "Quy trình xử lý theo độ chi tiết của hình",
       desc: "Hình đơn giản dùng VectorDrawable/ImageVector, hình phức tạp dùng WebP kèm resize và Coil/Glide.",
       content: `
         <div class="space-y-8">
-          ${header("02", "Processing Workflow", "Quy Trình Xử Lý Theo Độ Chi Tiết Của Hình", "Bảng quyết định nhanh: chọn định dạng và kỹ thuật tối ưu dựa trên tính chất ít/nhiều chi tiết của hình.")}
+          ${header("02", "Workflow", "Quy trình xử lý theo độ chi tiết của hình", "Bảng quyết định nhanh: chọn định dạng và kỹ thuật tối ưu dựa trên tính chất ít/nhiều chi tiết của hình.")}
 
           <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
             <table class="w-full text-sm bg-white dark:bg-slate-800/30">
@@ -151,12 +151,12 @@ Icon(
     {
       id: "density-memory",
       num: "03",
-      badge: "Density & RAM",
-      title: "Density Buckets & Quản Lý Bộ Nhớ Bitmap",
+      badge: "Density & Memory",
+      title: "Density Buckets & quản lý bộ nhớ Bitmap",
       desc: "Công thức dp → px, tỉ lệ mdpi → xxxhdpi, vì sao Bitmap phải chia theo density và lợi ích của App Bundle.",
       content: `
         <div class="space-y-8">
-          ${header("03", "Density & Memory", "Density Buckets & Quản Lý Bộ Nhớ Bitmap", "Hiểu cách Android chọn tài nguyên theo mật độ màn hình để ảnh luôn sắc nét mà không lãng phí RAM.")}
+          ${header("03", "Density & Memory", "Density Buckets & quản lý bộ nhớ Bitmap", "Hiểu cách Android chọn tài nguyên theo mật độ màn hình để ảnh luôn sắc nét mà không lãng phí RAM.")}
 
           <section class="space-y-4">
             ${sectionTitle(1, "Mật độ màn hình & tỉ lệ quy đổi")}
@@ -216,11 +216,11 @@ Icon(
       id: "social-export-feed-story",
       num: "04",
       badge: "Social Export",
-      title: "Xuất Ảnh Đăng Facebook & Instagram: Feed vs Story",
+      title: "Xuất ảnh đăng Facebook & Instagram: Feed vs Story",
       desc: "Story 9:16 dùng canvas nền đen để tránh gradient tự động của Meta; Feed giữ 1:1 chuẩn 1080×1080.",
       content: `
         <div class="space-y-8">
-          ${header("04", "Social Export", "Xuất Ảnh Đăng Facebook & Instagram: Feed vs Story", "Chủ động kiểm soát tỉ lệ và nền ảnh khi share, thay vì để Meta tự xử lý và làm lộ góc bo.")}
+          ${header("04", "Social Export", "Xuất ảnh đăng Facebook & Instagram: Feed vs Story", "Chủ động kiểm soát tỉ lệ và nền ảnh khi share, thay vì để Meta tự xử lý và làm lộ góc bo.")}
 
           <section class="space-y-4">
             ${sectionTitle(1, "Bối cảnh & vấn đề")}

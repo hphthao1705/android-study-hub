@@ -1,12 +1,12 @@
-export const roomSeniorGuideLesson = {
+const roomSeniorGuideLesson = {
   id: "room-senior-guide",
   num: "01",
-  badge: "Architecture & Data",
-  title: "Room Database: Từ Nền Tảng Đến Kiến Trúc Senior",
+  badge: "Overview",
+  title: "Room Database: từ nền tảng đến kiến trúc Senior",
   desc: "Cẩm nang chuyên sâu về SQLite Type Affinity, @TypeConverter, chuẩn hóa quan hệ 1-N, Concurrency WAL, InvalidationTracker, Transaction an toàn, tối ưu Indexing, Migration chuẩn Production và tích hợp Clean Architecture.",
   content: `
   <div class="lesson-prose">
-    <h1>Room Database: Từ Nền Tảng Đến Kiến Trúc Senior</h1>
+    <h1>Room Database: từ nền tảng đến kiến trúc Senior</h1>
     <h2>1. Nền Tảng SQLite & Hệ Thống Kiểu Dữ Liệu</h2>
     <p>Khác với các hệ quản trị CSDL dùng Static Typing (PostgreSQL, MySQL), SQLite hoạt động theo cơ chế <strong>Dynamic Typing thông qua Type Affinity</strong>. Kiểu dữ liệu gắn liền với <em>giá trị thực tế được lưu</em>, không gắn cố định vào định nghĩa cột.</p>
 
@@ -263,4 +263,36 @@ interface NoteDao {
     </ul>
   </div>
   `
+};
+
+export const roomCourse = {
+  id: "room-database-senior",
+  title: "Room Database & SQLite Architecture",
+  category: "Persistence",
+  icon: "database",
+  badge: "Chuyên Sâu",
+  description: "TypeConverter, quan hệ 1-N, WAL, Transaction, Index và Migration an toàn.",
+  lessons: [
+    roomSeniorGuideLesson,
+    {
+      id: "room-sqlite-type-converter",
+      num: "02",
+      badge: "Codegen",
+      title: "Cách Room sinh mã & custom TypeConverters",
+      desc: "Cách Room sinh mã _Impl, quản lý SQLite OpenHelper và xử lý phức tạp với TypeConverters.",
+      content: `
+        <div class="space-y-6">
+          <div>
+            <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Codegen</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-2">2. Cách Room sinh mã & custom TypeConverters</h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Sức mạnh của Annotation Processing (KSP) trong Room ORM.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3">
+            <h3 class="font-bold text-amber-600 dark:text-amber-400 text-base">TypeConverter Best Practices</h3>
+            <p class="text-slate-700 dark:text-slate-300 text-sm">Tránh parse JSON phức tạp bằng Gson/Moshi trong TypeConverter trực tiếp trên Main Thread để không làm nghẽn UI.</p>
+          </div>
+        </div>
+      `
+    }
+  ]
 };
