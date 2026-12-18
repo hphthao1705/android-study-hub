@@ -1,27 +1,23 @@
 const header = (num, tag, title, subtitle) => `
-  <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
-    <div class="flex items-center gap-2 mb-3">
-      <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-mono font-bold">Chuyên Đề ${num}</span>
-      <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-mono font-bold">${tag}</span>
-    </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">${title}</h2>
-    <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">${subtitle}</p>
+  <div class="lesson-header">
+    <h2 class="lesson-title">${title}</h2>
+    <p class="lesson-subtitle">${subtitle}</p>
   </div>
 `;
 
 const sectionTitle = (num, title) => `
-  <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-    <span class="w-6 h-6 shrink-0 rounded-lg bg-sky-500/10 text-sky-500 flex items-center justify-center text-xs font-bold">${num}</span>
+  <h3 class="section-title">
+    <span class="section-num">${num}</span>
     ${title}
   </h3>
 `;
 
-const card = "p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3";
-const text = "text-slate-700 dark:text-slate-300 text-sm leading-relaxed";
-const code = "p-3 rounded-lg bg-slate-900 text-slate-200 text-xs overflow-x-auto";
-const inlineCode = "px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-sky-600 dark:text-sky-300 text-xs";
-const th = "p-3 text-left font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700";
-const td = "p-3 align-top text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800";
+const card = "p-4 lesson-card space-y-3";
+const text = "text-slate-700 dark:text-zinc-300 text-sm leading-relaxed";
+const code = "";
+const inlineCode = "";
+const th = "p-3 text-left font-semibold text-slate-900 dark:text-zinc-100 border-b border-slate-200 dark:border-zinc-700";
+const td = "p-3 align-top text-slate-700 dark:text-zinc-300 border-b border-slate-200 dark:border-zinc-800";
 
 export const playReleaseCourse = {
   id: "play-release",
@@ -52,9 +48,9 @@ export const playReleaseCourse = {
 
           <section class="space-y-4">
             ${sectionTitle(1, "Thành phần nào được đặt trùng?")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Thành phần</th>
                     <th class="${th}">Được trùng?</th>
@@ -354,9 +350,9 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(8, "Tóm tắt luồng phát hành chuẩn")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Bước</th>
                     <th class="${th}">Tester</th>
@@ -398,8 +394,8 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
           <section class="space-y-4">
             ${sectionTitle(1, "Đọc màn hình Closed testing")}
             <figure class="space-y-2">
-              <img src="images/play-release/closed-testing-tracks.png" alt="Màn hình Closed testing trên Google Play Console với 2 active track: Closed testing - Closed testing - Alpha và Closed testing - Alpha, cả hai chưa có release" class="w-full rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
-              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">Test and release &rarr; Testing &rarr; Closed testing</figcaption>
+              <img src="images/play-release/closed-testing-tracks.png" alt="Màn hình Closed testing trên Google Play Console với 2 active track: Closed testing - Closed testing - Alpha và Closed testing - Alpha, cả hai chưa có release" class="w-full rounded-xl border border-slate-200 dark:border-zinc-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-zinc-400 text-center">Test and release &rarr; Testing &rarr; Closed testing</figcaption>
             </figure>
             <div class="${card}">
               <p class="${text}">Mục <strong>Active tracks</strong> đang có 2 track, cả hai đều báo <em>"There is no release on this track"</em>:</p>

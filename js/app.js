@@ -178,18 +178,27 @@ export function renderSidebarLessons() {
   const container = document.getElementById("sidebar-lessons-list");
   if (!course || !container) return;
 
+  // Màu accent của category áp cho toàn bộ trang chi tiết
+  document.getElementById("course-detail-view")?.style.setProperty("--accent", accentFor(course.category));
+
   const titleElem = document.getElementById("sidebar-course-title");
   if (titleElem) titleElem.innerText = course.title;
+  const iconElem = document.getElementById("sidebar-course-icon");
+  if (iconElem) iconElem.innerHTML = `<i data-lucide="${course.icon}" class="w-[18px] h-[18px]" stroke-width="1.75"></i>`;
 
-  container.innerHTML = course.lessons.map(lesson => `
-    <button onclick="window.app.selectLesson('${lesson.id}')" id="lesson-btn-${lesson.id}" class="w-full text-left p-3 rounded-xl transition-all flex items-start gap-3 border ${lesson.id === currentLessonId ? 'bg-indigo-600/10 border-indigo-500/30 text-indigo-700 dark:text-indigo-300' : 'border-transparent hover:bg-slate-100 dark:hover:bg-zinc-800/50 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'}">
-      <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 mt-0.5">${lesson.num}</span>
+  container.innerHTML = course.lessons.map(lesson => {
+    const active = lesson.id === currentLessonId;
+    return `
+    <button onclick="window.app.selectLesson('${lesson.id}')" id="lesson-btn-${lesson.id}" ${active ? 'aria-current="page"' : ''} class="lesson-item ${active ? 'is-active' : ''}">
+      <span class="lesson-num">${lesson.num}</span>
       <div class="flex-1 min-w-0">
-        <p class="text-sm font-semibold truncate">${lesson.title}</p>
-        <p class="text-xs text-slate-500 truncate mt-0.5">${lesson.badge}</p>
+        <p class="text-sm font-semibold leading-snug ${active ? 'text-slate-900 dark:text-zinc-50' : 'text-slate-700 dark:text-zinc-300'}">${lesson.title}</p>
+        <p class="text-xs text-slate-500 dark:text-zinc-500 truncate mt-1">${lesson.badge}</p>
       </div>
-    </button>
-  `).join('');
+    </button>`;
+  }).join('');
+
+  window.lucide?.createIcons();
 }
 
 export function selectLesson(lessonId) {
@@ -203,8 +212,93 @@ export function selectLesson(lessonId) {
 
   renderSidebarLessons();
   contentContainer.innerHTML = lesson.content;
-  contentContainer.parentElement?.scrollTo(0, 0);
+  renderLessonChrome(course, lesson, contentContainer);
+  enhanceCodeBlocks(contentContainer);
+  window.lucide?.createIcons();
+  document.getElementById("lesson-scroll")?.scrollTo(0, 0);
   closeSidebarOnMobile();
+}
+
+function renderLessonChrome(course, lesson, contentContainer) {
+  const crumb = document.getElementById("lesson-breadcrumb");
+  if (crumb) {
+    const sep = `<span class="text-slate-300 dark:text-zinc-700">/</span>`;
+    const link = "hover:text-slate-900 dark:hover:text-zinc-200";
+    crumb.innerHTML = `
+      <a href="#" onclick="window.app.navigateToHome(); return false;" class="${link}">Trang chủ</a>${sep}
+      <a href="#" onclick="window.app.selectLesson('${course.lessons[0].id}'); return false;" class="${link}">${course.title}</a>${sep}
+      <span class="text-slate-700 dark:text-zinc-300 truncate max-w-[60vw]">${lesson.title}</span>`;
+  }
+
+  // Thời gian đọc ước tính: ~200 từ/phút
+  const words = contentContainer.innerText.trim().split(/\s+/).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+  const meta = document.getElementById("lesson-meta");
+  if (meta) {
+    meta.innerHTML = `
+      <span class="chip chip-accent">Chuyên Đề ${lesson.num}</span>
+      <span class="chip">${lesson.badge}</span>
+      <span class="font-mono text-xs text-slate-500 dark:text-zinc-500 ml-1">${minutes} phút đọc</span>`;
+  }
+}
+
+// Bọc mọi <pre> trong khung có nhãn (Terminal / Kotlin / ...) và nút Copy
+function enhanceCodeBlocks(root) {
+  root.querySelectorAll("pre").forEach(pre => {
+    if (pre.parentElement?.classList.contains("code-frame")) return;
+    const label = pre.dataset.label || guessCodeLabel(pre.innerText);
+    const frame = document.createElement("div");
+    frame.className = "code-frame";
+    frame.innerHTML = `
+      <div class="code-frame-head">
+        <span>${label}</span>
+        <button type="button" class="code-copy" aria-label="Copy code"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span></button>
+      </div>`;
+    pre.replaceWith(frame);
+    frame.appendChild(pre);
+    const btn = frame.querySelector(".code-copy");
+    btn.addEventListener("click", async () => {
+      try {
+        await copyText(pre.innerText);
+        btn.classList.add("copied");
+        btn.querySelector("span").textContent = "Đã copy";
+        setTimeout(() => { btn.classList.remove("copied"); btn.querySelector("span").textContent = "Copy"; }, 1500);
+      } catch (e) {
+        btn.querySelector("span").textContent = "Không copy được";
+      }
+    });
+  });
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    // Dự phòng khi Clipboard API bị chặn
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (!ok) throw e;
+  }
+}
+
+function guessCodeLabel(code) {
+  const lines = code.trim().split("\n").map(l => l.trim());
+  const first = lines.find(l => l && !l.startsWith("//")) || "";
+  if (/^\$env:|^(Move|Get|Set|New|Remove)-Item\b|^winget\b/.test(first)) return "PowerShell";
+  if (/^(\$\s*)?(git|gh|npm|npx|adb|cd|curl|brew|pip|python|ffmpeg|\.?\/?gradlew|keytool|bundletool|echo|export|mkdir|cat|ls|netlify)\b/.test(first)) return "Terminal";
+  if (first.startsWith("#EXT")) return "M3U8";
+  if (/[├└]─/.test(code)) return "Cấu trúc thư mục";
+  if (/^[{[]/.test(first)) return "JSON";
+  if (first.startsWith("<")) return "XML";
+  if (/^(android|dependencies|plugins)\s*\{/.test(first)) return "Gradle";
+  if (/^(public|private|final)\b/.test(first) || /\bextends\b/.test(first)) return "Java";
+  if (/\b(fun|val|var|class|object|suspend|import|package)\b|\.\w+\s*[{(]/.test(code) || /^[A-Z]\w*\(/.test(first)) return "Kotlin";
+  return "Code";
 }
 
 export function navigateToHome() {

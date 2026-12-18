@@ -282,14 +282,13 @@ export const roomCourse = {
       desc: "Cách Room sinh mã _Impl, quản lý SQLite OpenHelper và xử lý phức tạp với TypeConverters.",
       content: `
         <div class="space-y-6">
-          <div>
-            <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Codegen</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-2">2. Cách Room sinh mã & custom TypeConverters</h1>
-            <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Sức mạnh của Annotation Processing (KSP) trong Room ORM.</p>
+          <div class="lesson-header">
+            <h1 class="lesson-title">Cách Room sinh mã & custom TypeConverters</h1>
+            <p class="lesson-subtitle">Sức mạnh của Annotation Processing (KSP) trong Room ORM.</p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3">
+          <div class="p-4 lesson-card space-y-3">
             <h3 class="font-bold text-amber-600 dark:text-amber-400 text-base">TypeConverter Best Practices</h3>
-            <p class="text-slate-700 dark:text-slate-300 text-sm">Tránh parse JSON phức tạp bằng Gson/Moshi trong TypeConverter trực tiếp trên Main Thread để không làm nghẽn UI.</p>
+            <p class="text-slate-700 dark:text-zinc-300 text-sm">Tránh parse JSON phức tạp bằng Gson/Moshi trong TypeConverter trực tiếp trên Main Thread để không làm nghẽn UI.</p>
           </div>
         </div>
       `

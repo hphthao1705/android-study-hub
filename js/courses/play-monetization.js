@@ -1,27 +1,23 @@
 const header = (num, tag, title, subtitle) => `
-  <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
-    <div class="flex items-center gap-2 mb-3">
-      <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">Chuyên Đề ${num}</span>
-      <span class="px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 text-xs font-mono font-bold">${tag}</span>
-    </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">${title}</h2>
-    <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">${subtitle}</p>
+  <div class="lesson-header">
+    <h2 class="lesson-title">${title}</h2>
+    <p class="lesson-subtitle">${subtitle}</p>
   </div>
 `;
 
 const sectionTitle = (num, title) => `
-  <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-    <span class="w-6 h-6 shrink-0 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xs font-bold">${num}</span>
+  <h3 class="section-title">
+    <span class="section-num">${num}</span>
     ${title}
   </h3>
 `;
 
-const card = "p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3";
-const text = "text-slate-700 dark:text-slate-300 text-sm leading-relaxed";
-const code = "p-3 rounded-lg bg-slate-900 text-slate-200 text-xs overflow-x-auto";
-const inlineCode = "px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-300 text-xs";
-const th = "p-3 text-left font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700";
-const td = "p-3 align-top text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800";
+const card = "p-4 lesson-card space-y-3";
+const text = "text-slate-700 dark:text-zinc-300 text-sm leading-relaxed";
+const code = "";
+const inlineCode = "";
+const th = "p-3 text-left font-semibold text-slate-900 dark:text-zinc-100 border-b border-slate-200 dark:border-zinc-700";
+const td = "p-3 align-top text-slate-700 dark:text-zinc-300 border-b border-slate-200 dark:border-zinc-800";
 
 export const playMonetizationCourse = {
   id: "google-play-monetization",
@@ -68,9 +64,9 @@ export const playMonetizationCourse = {
               <p class="${text}"><strong>Quy tắc phân loại:</strong> bất kỳ gói nào <strong>trả tiền một lần và không tự động gia hạn</strong> (non-recurring) đều được tạo ở mục <strong>One-time products</strong> trên Play Console. Việc nó là Consumable hay Non-consumable <strong>không cấu hình trên Console</strong> mà do <strong>code trong app quyết định</strong> (có gọi consume hay không).</p>
               <p class="${text}">Được chia thành 2 nhóm kỹ thuật chính:</p>
             </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Loại</th>
                     <th class="${th}">Đặc điểm</th>
@@ -190,9 +186,9 @@ export const playMonetizationCourse = {
 
           <section class="space-y-4">
             ${sectionTitle(5, "Bảng so sánh tổng quan")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Tiêu chí</th>
                     <th class="${th}">App Pricing (Paid App)</th>
@@ -248,9 +244,9 @@ export const playMonetizationCourse = {
 
           <section class="space-y-4">
             ${sectionTitle(1, "Phân định vai trò giữa Google Play Console và Google Cloud")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Nền tảng</th>
                     <th class="${th}">Vai trò chính</th>
@@ -319,7 +315,7 @@ export const playMonetizationCourse = {
             </div>
 
             <div class="grid gap-3 sm:grid-cols-2">
-              <div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3">
+              <div class="p-4 lesson-card space-y-3">
                 <p class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-circle-xmark text-slate-400 mr-1"></i> Không cần GCP khi</p>
                 <ul class="list-disc pl-5 space-y-1.5 ${text}">
                   <li>App chạy hoàn toàn offline, hoặc chỉ dùng backend riêng không liên quan đến Google (AWS, VPS…).</li>
@@ -327,7 +323,7 @@ export const playMonetizationCourse = {
                   <li>Không dùng Firebase, Google Maps, Google Sign-In hay API nào khác của Google.</li>
                 </ul>
               </div>
-              <div class="p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 space-y-3">
+              <div class="p-4 lesson-card space-y-3">
                 <p class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Cần GCP khi</p>
                 <ul class="list-disc pl-5 space-y-1.5 ${text}">
                   <li>Có backend xác thực đơn hàng (Server-side Receipt Validation).</li>
@@ -342,9 +338,9 @@ export const playMonetizationCourse = {
               <p class="text-red-700 dark:text-red-300 text-sm"><i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Rủi ro:</strong> Chỉ xác thực trên client thì dễ bị crack hoặc giả giao dịch. Cách này chỉ chấp nhận được với app nhỏ hoặc sản phẩm giá trị thấp.</p>
             </div>
 
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Tình huống</th>
                     <th class="${th}">Vì sao cần GCP</th>
@@ -423,9 +419,9 @@ export const playMonetizationCourse = {
             </div>
             <div class="${card}">
               <p class="${text}"><strong>Chu kỳ subscription được rút ngắn tự động</strong> cho License tester, để QC kiểm tra luồng gia hạn, hủy gói, grace period nhanh chóng:</p>
-              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700/50">
+              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-700/50">
                 <table class="w-full text-sm">
-                  <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <thead class="bg-slate-50 dark:bg-zinc-800/60">
                     <tr>
                       <th class="${th}">Chu kỳ thật</th>
                       <th class="${th}">Chu kỳ khi test</th>
@@ -536,9 +532,9 @@ val params = BillingFlowParams.ProductDetailsParams.newBuilder()
 
           <section class="space-y-4">
             ${sectionTitle(6, "Bảng so sánh")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Tiêu chí</th>
                     <th class="${th}">One-time Product</th>
@@ -591,9 +587,9 @@ val params = BillingFlowParams.ProductDetailsParams.newBuilder()
             ${sectionTitle(1, "Thông báo xuất hiện ở đâu")}
             <div class="${card}">
               <p class="${text}">Trong <strong>Play Console &rarr; One-time products &rarr; chọn sản phẩm &rarr; Availability and pricing</strong>, mỗi quốc gia có thêm một cột thông tin, ví dụ:</p>
-              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700/50">
+              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-700/50">
                 <table class="w-full text-sm">
-                  <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <thead class="bg-slate-50 dark:bg-zinc-800/60">
                     <tr>
                       <th class="${th}">Quốc gia</th>
                       <th class="${th}">Giá</th>
@@ -658,9 +654,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(4, "Tóm tắt")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Tình huống</th>
                     <th class="${th}">Đơn giá &le; ~100 USD</th>
@@ -783,9 +779,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(5, "Bảng tra nhanh")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Response code</th>
                     <th class="${th}">Nguyên nhân chính</th>
@@ -833,9 +829,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
             ${sectionTitle(1, "Nhận diện đơn test trước khi bấm Refund")}
             <div class="${card}">
               <p class="${text}">Mở <strong>Order management &rarr; chọn đơn</strong>. Một đơn mua bằng tài khoản License testing có các dấu hiệu:</p>
-              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700/50">
+              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-700/50">
                 <table class="w-full text-sm">
-                  <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <thead class="bg-slate-50 dark:bg-zinc-800/60">
                     <tr>
                       <th class="${th}">Trường</th>
                       <th class="${th}">Ví dụ</th>
@@ -904,9 +900,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(5, "Tóm tắt")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Tùy chọn</th>
                     <th class="${th}">Tiền</th>
@@ -998,9 +994,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
             ${sectionTitle(3, "Bước 2: Tạo Push Subscription trỏ về webhook")}
             <div class="${card}">
               <p class="${text}">Trong trang chi tiết Topic, tab <strong>Subscriptions &rarr; Create subscription</strong> (hoặc <strong>Pub/Sub &rarr; Subscriptions &rarr; Create subscription</strong>):</p>
-              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700/50">
+              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-700/50">
                 <table class="w-full text-sm">
-                  <thead class="bg-slate-50 dark:bg-slate-800/60">
+                  <thead class="bg-slate-50 dark:bg-zinc-800/60">
                     <tr>
                       <th class="${th}">Trường</th>
                       <th class="${th}">Giá trị khuyến nghị</th>
@@ -1081,9 +1077,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(6, "Checklist kiểm tra hệ thống đã setup đúng")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Hạng mục</th>
                     <th class="${th}">Vị trí kiểm tra</th>
@@ -1110,9 +1106,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
                 <li>Hệ quả: backend Staging sẽ nhận cả sự kiện của user thật. Staging chỉ được đọc / ghi log, không được thay đổi dữ liệu production.</li>
               </ul>
             </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Triệu chứng</th>
                     <th class="${th}">Nguyên nhân</th>
@@ -1147,9 +1143,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(1, "Retention khác Win-back thế nào?")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Luồng</th>
                     <th class="${th}">Khi nào xảy ra</th>
@@ -1189,12 +1185,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
               <p class="${text}">Ở trường <strong>Eligibility criteria</strong>, chọn <strong>Existing subscribers trying to cancel</strong>, rồi chọn một trong hai:</p>
             </div>
             <figure class="space-y-2">
-              <img src="images/play-monetization/retention-eligibility-criteria.png" alt="Dropdown Eligibility criteria trên Play Console: mục Existing subscribers trying to cancel mở ra hai lựa chọn Cohort-level retention offer và User-level retention offer" class="w-full rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
-              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">Add offer &rarr; Eligibility criteria &rarr; Existing subscribers trying to cancel</figcaption>
+              <img src="images/play-monetization/retention-eligibility-criteria.png" alt="Dropdown Eligibility criteria trên Play Console: mục Existing subscribers trying to cancel mở ra hai lựa chọn Cohort-level retention offer và User-level retention offer" class="w-full rounded-xl border border-slate-200 dark:border-zinc-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-zinc-400 text-center">Add offer &rarr; Eligibility criteria &rarr; Existing subscribers trying to cancel</figcaption>
             </figure>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Lựa chọn</th>
                     <th class="${th}">Cách hoạt động</th>
@@ -1212,12 +1208,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
           <section class="space-y-4">
             ${sectionTitle(4, "User criteria: ai đủ điều kiện")}
             <figure class="space-y-2">
-              <img src="images/play-monetization/retention-user-offer-criteria.png" alt="Phần User criteria (Paid subscription duration, Minimum offer cooldown duration với One-time offer và Multiple) và Offer criteria (Start date and time, End date and time) trên Play Console" class="w-full max-w-2xl mx-auto rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
-              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">User criteria và Offer criteria (mục 4 và 5)</figcaption>
+              <img src="images/play-monetization/retention-user-offer-criteria.png" alt="Phần User criteria (Paid subscription duration, Minimum offer cooldown duration với One-time offer và Multiple) và Offer criteria (Start date and time, End date and time) trên Play Console" class="w-full max-w-2xl mx-auto rounded-xl border border-slate-200 dark:border-zinc-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-zinc-400 text-center">User criteria và Offer criteria (mục 4 và 5)</figcaption>
             </figure>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Trường</th>
                     <th class="${th}">Ý nghĩa</th>
@@ -1237,9 +1233,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
 
           <section class="space-y-4">
             ${sectionTitle(5, "Offer criteria: thời gian chạy")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Trường</th>
                     <th class="${th}">Ý nghĩa</th>
@@ -1257,8 +1253,8 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
           <section class="space-y-4">
             ${sectionTitle(6, "Phases: giảm bao nhiêu, trong bao lâu")}
             <figure class="space-y-2">
-              <img src="images/play-monetization/retention-phases.png" alt="Phần Phases trên Play Console, chưa có phase nào, ghi Add up to 1 pricing phase for subscribers to receive và nút Add phase" class="w-full rounded-xl border border-slate-200 dark:border-slate-700/50" loading="lazy">
-              <figcaption class="text-xs text-slate-500 dark:text-slate-400 text-center">Retention offer chỉ cho thêm tối đa 1 pricing phase</figcaption>
+              <img src="images/play-monetization/retention-phases.png" alt="Phần Phases trên Play Console, chưa có phase nào, ghi Add up to 1 pricing phase for subscribers to receive và nút Add phase" class="w-full rounded-xl border border-slate-200 dark:border-zinc-700/50" loading="lazy">
+              <figcaption class="text-xs text-slate-500 dark:text-zinc-400 text-center">Retention offer chỉ cho thêm tối đa 1 pricing phase</figcaption>
             </figure>
             <div class="${card}">
               <p class="${text}">Retention offer chỉ cho tạo <strong>1 pricing phase</strong>. Hết phase đó, gói tự quay về giá gốc của base plan. Vì chỉ có 1 phase nên không làm được kiểu "tháng đầu giảm 50%, tháng sau giảm 25%".</p>
@@ -1319,9 +1315,9 @@ when (notificationType) {
 
           <section class="space-y-4">
             ${sectionTitle(9, "Cấu hình gợi ý & checklist nghiệm thu")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/50">
-              <table class="w-full text-sm bg-white dark:bg-slate-800/30">
-                <thead class="bg-slate-50 dark:bg-slate-800/60">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
                   <tr>
                     <th class="${th}">Trường</th>
                     <th class="${th}">Giá trị gợi ý (gói tháng)</th>
