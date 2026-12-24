@@ -32,7 +32,7 @@
 | **UI & Graphics** | **Graphics & Image Assets** | Vector vs Raster, density buckets, Bitmap memory management, Feed/Story export specs for Facebook & Instagram. |
 | **Monetization** | **Google Play Monetization** | Paid App vs In-app Products vs Subscriptions, Play Billing (`consumeAsync` / `acknowledgePurchase`), Play Console vs Google Cloud, server-side receipt validation. |
 | **Build & Release** | **Google Play Build & Release** | Internal / Closed / Open testing tracks, `versionCode` vs `versionName` & SemVer, Internal app sharing, Pre-launch report, Closed testing release walkthrough & review before go-live, App access demo accounts. |
-| **AI Tools** | **Claude AI & Dev Workflow** | Using Claude in the Android development workflow *(in progress)*. |
+| **AI Tools** | **Claude AI & Dev Workflow** | Writing a Claude Code skill that enforces Clean Architecture (`SKILL.md`, feature & bugfix workflows), Konsist architecture tests, hooks. |
 | **Developer Tools** | **Git & GitHub Workflow** | Git branch sync & cleanup (`fetch.prune`, `git fetch -p`, removing merged local branches); cloning private repos with GitHub CLI (`gh auth login -w`, `gh repo clone`); undoing a merged feature with `git revert -m 1`. |
 
 ---
@@ -58,7 +58,7 @@ android-study-hub/
         ├── graphics-assets.js     # Graphics & Image Assets
         ├── play-monetization.js   # Google Play Monetization
         ├── play-release.js        # Google Play Build & Release
-        ├── claude.js              # Claude AI & Dev Workflow (draft)
+        ├── claude.js              # Claude AI & Dev Workflow
         └── android-studio.js      # Git & GitHub Workflow
 ```
 
