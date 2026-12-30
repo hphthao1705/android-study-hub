@@ -1,3 +1,10 @@
+const header = (num, tag, title, subtitle) => `
+  <div class="lesson-header">
+    <h2 class="lesson-title">${title}</h2>
+    <p class="lesson-subtitle">${subtitle}</p>
+  </div>
+`;
+
 export const coroutinesCourse = {
   id: "coroutines-flow-core",
   title: "Kotlin Coroutines & Flow",
@@ -15,14 +22,7 @@ export const coroutinesCourse = {
       desc: "Continuation Passing Style, Virtual Program Counter, Sentinel Value & Escape Analysis.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              CPS & COROUTINE_SUSPENDED
-            </h2>
-            <p class="lesson-subtitle">
-              Bản chất cơ học tầng sâu: Cách Kotlin biến đổi code bất đồng bộ thành State Machine, quản trị vòng đời Call Stack trên Heap, và cách runtime tối ưu cấp phát bộ nhớ.
-            </p>
-          </div>
+          ${header("01", "Bytecode", "CPS & COROUTINE_SUSPENDED", "Bản chất cơ học tầng sâu: Cách Kotlin biến đổi code bất đồng bộ thành State Machine, quản trị vòng đời Call Stack trên Heap, và cách runtime tối ưu cấp phát bộ nhớ.")}
 
           <!-- 1. CPS -->
           <section class="space-y-4">
@@ -32,21 +32,13 @@ export const coroutinesCourse = {
             </h3>
             <ul class="text-sm text-slate-600 dark:text-zinc-300 space-y-2 leading-relaxed list-disc pl-5">
               <li><strong>Bản chất:</strong> Kỹ thuật biến đổi luồng thực thi (control flow transformation) mà Kotlin Compiler áp dụng cho mọi hàm <code>suspend</code>.</li>
-              <li><strong>Cơ chế chèn tham số ẩn:</strong> Compiler tự động gắn thêm một tham số ngầm định ở cuối danh sách tham số: <code>\\$completion: Continuation&lt;? super T&gt;</code>.</li>
+              <li><strong>Cơ chế chèn tham số ẩn:</strong> Compiler tự động gắn thêm một tham số ngầm định ở cuối danh sách tham số: <code>$completion: Continuation&lt;? super T&gt;</code>.</li>
               <li><strong>Chuyển dịch Call Stack sang Heap:</strong> Thay vì dựa vào Stack Frame của hệ điều hành, toàn bộ ngữ cảnh và biến cục bộ được đóng gói thành một đối tượng <code>Continuation</code> nằm trên <strong>Heap</strong>.</li>
               <li><strong>Kiểu trả về <code>Object</code> (Union Type):</strong> Trong Java bytecode, kiểu trả về của hàm luôn đổi thành <code>java.lang.Object</code> để chứa được cả giá trị thật <code>T</code> hoặc cờ hiệu <code>COROUTINE_SUSPENDED</code>.</li>
             </ul>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs mt-3">
-              <div class="p-3.5 lesson-card">
-                <span class="text-slate-400 block mb-1 font-bold">// 1. Kotlin Source Code</span>
-                <span class="text-purple-600 dark:text-purple-400">suspend fun</span> fetchUser(id: <span class="text-sky-600 dark:text-sky-400">String</span>): <span class="text-emerald-600 dark:text-emerald-400">User</span>
-              </div>
-              <div class="p-3.5 lesson-card">
-                <span class="text-slate-400 block mb-1 font-bold">// 2. Decompiled Java Bytecode (CPS)</span>
-                <span class="text-sky-600 dark:text-sky-400">Object</span> fetchUser(<span class="text-sky-600 dark:text-sky-400">String</span> id, <span class="text-amber-600 dark:text-amber-400">Continuation&lt;? super User&gt;</span> \\$completion)
-              </div>
-            </div>
+            <pre data-label="Kotlin"><code>suspend fun fetchUser(id: String): User</code></pre>
+            <pre data-label="Java bytecode (CPS)"><code>Object fetchUser(String id, Continuation&lt;? super User&gt; $completion)</code></pre>
           </section>
 
           <!-- 2. Decompile & State Machine -->
@@ -59,7 +51,7 @@ export const coroutinesCourse = {
               <li><strong>Bản chất:</strong> Quá trình dịch ngược từ file <code>.class</code> / <code>.dex</code> ra Java code để quan sát kiến trúc ẩn do compiler sinh ra.</li>
               <li><strong>Bản chất State Machine:</strong> Một hàm suspend chứa nhiều điểm dừng sẽ được compiler bao gói lại trong một lớp nội danh kế thừa <code>ContinuationImpl</code>, điều khiển qua lệnh <code>switch(this.label)</code>.</li>
               <li><strong>Biến <code>label</code>:</strong> Đóng vai trò <strong>Virtual Program Counter</strong>. Trước mỗi lần gọi hàm suspend con, <code>label</code> tăng lên; khi resume lại, <code>switch(label)</code> nhảy cóc thẳng tới nhãn tương ứng thay vì chạy lại từ đầu.</li>
-              <li><strong>Tràn biến cục bộ (Spilling):</strong> Các biến cục bộ sống qua điểm suspend được compiler copy vào các trường <code>L\\$0, L\\$1</code> của State Machine để không bị mất khi nhả stack frame.</li>
+              <li><strong>Tràn biến cục bộ (Spilling):</strong> Các biến cục bộ sống qua điểm suspend được compiler copy vào các trường <code>L$0, L$1</code> của State Machine để không bị mất khi nhả stack frame.</li>
             </ul>
 
             <pre data-label="Java Decompile Trace · Logic Máy Trạng Thái Được Compiler Tạo Ra Tự Động"><code>class FetchUserStateMachine extends ContinuationImpl {
@@ -75,13 +67,13 @@ export const coroutinesCourse = {
     }
 }
 
-Object fetchUser(String id, Continuation \\$completion) {
+Object fetchUser(String id, Continuation $completion) {
     FetchUserStateMachine sm;
-    if (\\$completion instanceof FetchUserStateMachine && ((\\$completion.label & Integer.MIN_VALUE) != 0)) {
-        sm = (FetchUserStateMachine) \\$completion;
+    if ($completion instanceof FetchUserStateMachine && (($completion.label & Integer.MIN_VALUE) != 0)) {
+        sm = (FetchUserStateMachine) $completion;
         sm.label -= Integer.MIN_VALUE; // Tái sử dụng instance
     } else {
-        sm = new FetchUserStateMachine(\\$completion);
+        sm = new FetchUserStateMachine($completion);
     }
 
     switch (sm.label) {
@@ -134,14 +126,7 @@ Object fetchUser(String id, Continuation \\$completion) {
       desc: "Virtual Program Counter, Tái sử dụng đối tượng Heap & Cơ chế phòng chống hỏng trạng thái đệ quy.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Biến label & bitmasking
-            </h2>
-            <p class="lesson-subtitle">
-              Virtual Program Counter, Kỹ thuật tái sử dụng instance State Machine trên Heap và cơ chế bảo vệ trạng thái khi gọi hàm đệ quy.
-            </p>
-          </div>
+          ${header("02", "State Machine", "Biến label & bitmasking", "Virtual Program Counter, Kỹ thuật tái sử dụng instance State Machine trên Heap và cơ chế bảo vệ trạng thái khi gọi hàm đệ quy.")}
 
           <!-- 1. Biến label -->
           <section class="space-y-3">
@@ -173,18 +158,18 @@ Object fetchUser(String id, Continuation \\$completion) {
             </p>
 
             <pre data-label="Bytecode Flow · Cấu Trúc Java Decompile Kiểm Tra Tái Sử Dụng"><code>public final Object loadData(Continuation completion) {
-    MyContinuation \\$continuation;
+    MyContinuation $continuation;
 
     if (completion instanceof MyContinuation) {
-        \\$continuation = (MyContinuation) completion;
+        $continuation = (MyContinuation) completion;
 
         // KIỂM TRA VÀ BẬT/TẮT CỜ TÁI SỬ DỤNG
-        if ((\\$continuation.label & Integer.MIN_VALUE) != 0) {
-            \\$continuation.label -= Integer.MIN_VALUE; // Gỡ cờ dấu, khôi phục label gốc
+        if (($continuation.label & Integer.MIN_VALUE) != 0) {
+            $continuation.label -= Integer.MIN_VALUE; // Gỡ cờ dấu, khôi phục label gốc
             goto label_continue;
         }
     }
-    \\$continuation = new MyContinuation(completion);
+    $continuation = new MyContinuation(completion);
 
 label_continue:
     ...
@@ -207,9 +192,7 @@ public final Object invokeSuspend(Object result) {
               <code>Integer.MIN_VALUE</code> trong Java là số nguyên có bit dấu (MSB - bit thứ 31) bằng 1 và tất cả các bit còn lại bằng 0:
             </p>
 
-            <div class="p-3 bg-slate-100 dark:bg-zinc-950 rounded-xl border border-slate-200 dark:border-zinc-800 font-mono text-xs text-center text-sky-600 dark:text-sky-400 font-bold overflow-x-auto">
-              Integer.MIN_VALUE = 0x80000000 = 10000000_00000000_00000000_00000000 (Nhị phân)
-            </div>
+            <pre data-label="Binary"><code>Integer.MIN_VALUE = 0x80000000 = 10000000_00000000_00000000_00000000 (Nhị phân)</code></pre>
 
             <div class="space-y-3">
               <div class="p-3.5 lesson-card text-xs text-slate-700 dark:text-zinc-300 space-y-1">
@@ -219,12 +202,12 @@ public final Object invokeSuspend(Object result) {
 
               <div class="p-3.5 lesson-card text-xs text-slate-700 dark:text-zinc-300 space-y-1">
                 <strong class="text-sky-600 dark:text-sky-400 block font-bold text-sm">2. Kiểm tra (Checking):</strong>
-                <p>Trong hàm cha, phép tính <code class="font-mono font-bold">(\\$continuation.label & Integer.MIN_VALUE) != 0</code> kiểm tra bit dấu. Nếu khác 0: Compiler lập tức tái sử dụng instance mà không cấp phát mới.</p>
+                <p>Trong hàm cha, phép tính <code class="font-mono font-bold">($continuation.label & Integer.MIN_VALUE) != 0</code> kiểm tra bit dấu. Nếu khác 0: Compiler lập tức tái sử dụng instance mà không cấp phát mới.</p>
               </div>
 
               <div class="p-3.5 lesson-card text-xs text-slate-700 dark:text-zinc-300 space-y-1">
                 <strong class="text-emerald-600 dark:text-emerald-400 block font-bold text-sm">3. Gỡ cờ (Unmarking):</strong>
-                <p>Lệnh <code class="font-mono font-bold">\\$continuation.label -= Integer.MIN_VALUE</code> lật bit dấu trở về 0 để phục hồi chỉ số bước ban đầu.</p>
+                <p>Lệnh <code class="font-mono font-bold">$continuation.label -= Integer.MIN_VALUE</code> lật bit dấu trở về 0 để phục hồi chỉ số bước ban đầu.</p>
               </div>
             </div>
 
@@ -245,14 +228,7 @@ public final Object invokeSuspend(Object result) {
       desc: "Monoid Pattern, CombinedContext Tree, CoroutineScheduler, Work-Stealing, CPU_PERMIT & Starvation Prevention.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              CoroutineContext & luồng
-            </h2>
-            <p class="lesson-subtitle">
-              Mổ xẻ bản chất toán học của Context (Monoid, Keyed Set, CombinedContext Tree) và cơ chế chia sẻ thread pool ngầm giữa Dispatchers.Default & Dispatchers.IO qua thuật toán Work-Stealing.
-            </p>
-          </div>
+          ${header("03", "Threading", "CoroutineContext & luồng", "Mổ xẻ bản chất toán học của Context (Monoid, Keyed Set, CombinedContext Tree) và cơ chế chia sẻ thread pool ngầm giữa Dispatchers.Default & Dispatchers.IO qua thuật toán Work-Stealing.")}
 
           <!-- 1. Monoid -->
           <section class="space-y-4">
@@ -306,13 +282,9 @@ public final Object invokeSuspend(Object result) {
               <span class="section-num">3</span>
               Khoanh Vùng Tài Nguyên Bằng limitedParallelism
             </h3>
-            <div class="p-4 bg-slate-900 rounded-xl font-mono text-xs text-slate-300 space-y-2">
-              <span class="text-purple-400">val</span> imageIoDispatcher = <span class="text-sky-400">Dispatchers.IO.limitedParallelism</span>(4)<br/>
-              <span class="text-purple-400">val</span> databaseDispatcher = <span class="text-sky-400">Dispatchers.IO.limitedParallelism</span>(8)
-              <p class="text-[11px] text-slate-400 font-sans mt-2">
-                Tạo ra view điều phối độc lập, bảo vệ 60 thread còn lại của IO pool khỏi tình trạng Thread Starvation khi có batch tác vụ nặng bị treo.
-              </p>
-            </div>
+            <pre data-label="Kotlin"><code>val imageIoDispatcher = Dispatchers.IO.limitedParallelism(4)
+val databaseDispatcher = Dispatchers.IO.limitedParallelism(8)</code></pre>
+            <p class="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">Tạo ra view điều phối độc lập, bảo vệ 60 thread còn lại của IO pool khỏi tình trạng Thread Starvation khi có batch tác vụ nặng bị treo.</p>
           </section>
         </div>
       `
@@ -326,14 +298,7 @@ public final Object invokeSuspend(Object result) {
       desc: "Ranh giới Upstream, bản chất ChannelFlowOperator, giải mã 2 tầng crash khi bọc withContext quanh emit và Context Fusion.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Toán tử flowOn
-            </h2>
-            <p class="lesson-subtitle">
-              Bất biến thiết kế cốt lõi của Flow: Ngữ cảnh thực thi của downstream luôn được tôn trọng và không bao giờ bị upstream âm thầm thay đổi.
-            </p>
-          </div>
+          ${header("04", "Context Safety", "Toán tử flowOn", "Bất biến thiết kế cốt lõi của Flow: Ngữ cảnh thực thi của downstream luôn được tôn trọng và không bao giờ bị upstream âm thầm thay đổi.")}
 
           <!-- 1. Context Preservation -->
           <section class="space-y-4">
@@ -341,13 +306,11 @@ public final Object invokeSuspend(Object result) {
               <span class="section-num">1</span>
               Nguyên Lý Context Preservation & Giải Mã 2 Tầng Crash
             </h3>
-            <div class="p-4 bg-slate-900 rounded-xl font-mono text-xs text-red-400 border border-red-900/40">
-              <div>fun loadData() = flow {</div>
-              <div>&nbsp;&nbsp;<span class="line-through">withContext(Dispatchers.IO)</span> {</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;emit("data") <span class="text-red-500 font-bold">// CRASH! Vi phạm Flow Invariant</span></div>
-              <div>&nbsp;&nbsp;}</div>
-              <div>}</div>
-            </div>
+            <pre data-label="Kotlin"><code>fun loadData() = flow {
+  withContext(Dispatchers.IO) {   // SAI: đổi context bên trong flow { }
+    emit("data")                  // CRASH! Vi phạm Flow Invariant
+  }
+}</code></pre>
 
             <div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 rounded-xl text-xs text-slate-700 dark:text-zinc-300 space-y-2">
               <p><strong>• Tầng 1:</strong> <code>SafeCollector</code> phát hiện context lúc emit khác context lúc collect, ném ngay <code>IllegalStateException: Flow invariant is violated</code>.</p>
@@ -378,14 +341,7 @@ public final Object invokeSuspend(Object result) {
       desc: "Flow Invariant, SafeCollector under-the-hood, thảm họa nuốt lỗi hạ lưu & ranh giới bất biến của toán tử .catch.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Exception Transparency
-            </h2>
-            <p class="lesson-subtitle">
-              Một Flow không bao giờ được phép bắt hoặc nuốt ngoại lệ xảy ra ở downstream một cách âm thầm. Ngoại lệ phát sinh từ downstream luôn phải được ném thẳng về phía nơi gọi collect.
-            </p>
-          </div>
+          ${header("05", "Error Handling", "Exception Transparency", "Một Flow không bao giờ được phép bắt hoặc nuốt ngoại lệ xảy ra ở downstream một cách âm thầm. Ngoại lệ phát sinh từ downstream luôn phải được ném thẳng về phía nơi gọi collect.")}
 
           <section class="space-y-4">
             <h3 class="section-title">
@@ -423,14 +379,7 @@ public final Object invokeSuspend(Object result) {
       desc: "Bản chất Backpressure qua suspend, Buffer Overflow, Flattening (Concat/Merge/Latest) và Throttling.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Backpressure & operators
-            </h2>
-            <p class="lesson-subtitle">
-              Bản chất Backpressure tự nhiên qua cơ chế suspend, 3 chiến lược buffer, và phân loại Flattening/Throttling operators.
-            </p>
-          </div>
+          ${header("06", "Reactive Flow", "Backpressure & operators", "Bản chất Backpressure tự nhiên qua cơ chế suspend, 3 chiến lược buffer, và phân loại Flattening/Throttling operators.")}
 
           <section class="space-y-4">
             <h3 class="section-title">
@@ -470,14 +419,7 @@ public final Object invokeSuspend(Object result) {
       desc: "collectAsStateWithLifecycle, repeatOnLifecycle, cạm bẫy Deadlock tuần tự & bí mật 5000ms.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Flow trong Compose
-            </h2>
-            <p class="lesson-subtitle">
-              Nhận biết Android OS Lifecycle trong Declarative UI: triệt tiêu rò rỉ bộ nhớ, hao pin ngầm và giải mã cơ chế 5000ms WhileSubscribed.
-            </p>
-          </div>
+          ${header("07", "Lifecycle", "Flow trong Compose", "Nhận biết Android OS Lifecycle trong Declarative UI: triệt tiêu rò rỉ bộ nhớ, hao pin ngầm và giải mã cơ chế 5000ms WhileSubscribed.")}
 
           <section class="space-y-4">
             <h3 class="section-title">
@@ -505,14 +447,7 @@ public final Object invokeSuspend(Object result) {
       desc: "Triết lý CSP, Buffer Types, Pipelines, Fan-in/Fan-out, Atomic Multiplexing và so sánh Channel vs Flow.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Channels & select
-            </h2>
-            <p class="lesson-subtitle">
-              Triển khai lý thuyết CSP: Kênh truyền thông điệp bất đồng bộ (hot stream), các mô hình Fan-in, Fan-out và biểu thức ghép kênh atomic <code>select</code>.
-            </p>
-          </div>
+          ${header("08", "CSP", "Channels & select", "Triển khai lý thuyết CSP: Kênh truyền thông điệp bất đồng bộ (hot stream), các mô hình Fan-in, Fan-out và biểu thức ghép kênh atomic <code>select</code>.")}
 
           <section class="space-y-4">
             <h3 class="section-title">

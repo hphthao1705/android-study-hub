@@ -1,12 +1,30 @@
+const header = (num, tag, title, subtitle) => `
+  <div class="lesson-header">
+    <h2 class="lesson-title">${title}</h2>
+    <p class="lesson-subtitle">${subtitle}</p>
+  </div>
+`;
+
+const sectionTitle = (num, title) => `
+  <h3 class="section-title">
+    <span class="section-num">${num}</span>
+    ${title}
+  </h3>
+`;
+
+const card = "p-4 lesson-card space-y-3";
+const text = "text-slate-700 dark:text-zinc-300 text-sm leading-relaxed";
+const code = "";
+
 const roomSeniorGuideLesson = {
   id: "room-senior-guide",
   num: "01",
   badge: "Fundamentals",
   title: "Tổng quan Room & SQLite",
-  desc: "Cẩm nang chuyên sâu về SQLite Type Affinity, @TypeConverter, chuẩn hóa quan hệ 1-N, Concurrency WAL, InvalidationTracker, Transaction an toàn, tối ưu Indexing, Migration chuẩn Production và tích hợp Clean Architecture.",
+  desc: "Cẩm nang chuyên sâu về SQLite Type Affinity, chuẩn hóa quan hệ 1-N, Concurrency WAL, InvalidationTracker, Transaction an toàn, tối ưu Indexing, Migration chuẩn Production và tích hợp Clean Architecture.",
   content: `
+  ${header("01", "Fundamentals", "Tổng quan Room & SQLite", "Từ kiểu dữ liệu SQLite, quan hệ 1-N và WAL đến index, migration và Clean Architecture.")}
   <div class="lesson-prose">
-    <h1>Tổng quan Room & SQLite</h1>
     <h2>1. Nền Tảng SQLite & Hệ Thống Kiểu Dữ Liệu</h2>
     <p>Khác với các hệ quản trị CSDL dùng Static Typing (PostgreSQL, MySQL), SQLite hoạt động theo cơ chế <strong>Dynamic Typing thông qua Type Affinity</strong>. Kiểu dữ liệu gắn liền với <em>giá trị thực tế được lưu</em>, không gắn cố định vào định nghĩa cột.</p>
 
@@ -65,47 +83,11 @@ const roomSeniorGuideLesson = {
       <li><strong><code>@Dao</code> (Data Access Object):</strong> Interface định nghĩa các truy vấn CRUD (<code>@Insert</code>, <code>@Update</code>, <code>@Delete</code>, <code>@Query</code>). Mọi thao tác I/O thông thường bắt buộc là <code>suspend fun</code> chạy trên background thread.</li>
       <li><strong><code>@Database</code>:</strong> Abstract class kế thừa <code>RoomDatabase</code>, giữ kết nối database, quản lý version và migration.</li>
     </ul>
+    <p>Cách Room sinh code và chuyển kiểu dữ liệu với <code>@TypeConverter</code>: xem <a class="lesson-link" href="#/room-database-senior/room-sqlite-type-converter">bài 02, Codegen & TypeConverters</a>.</p>
 
     <hr/>
 
-    <h2>3. Chuyển Đổi Dữ Liệu Với @TypeConverter</h2>
-    <p>Bản chất của <code>@TypeConverter</code> không chỉ giới hạn ở <code>String &harr; TEXT</code>, mà là cung cấp cặp hàm 2 chiều để chuyển đổi một kiểu dữ liệu Kotlin phức tạp thành một trong 5 kiểu SQLite hiểu được (<code>NULL</code>, <code>INTEGER</code>, <code>REAL</code>, <code>TEXT</code>, <code>BLOB</code>) và ngược lại.</p>
-
-    <pre><code class="language-kotlin">import androidx.room.TypeConverter
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
-import java.time.Instant
-
-class AppTypeConverters {
-
-    // 1. Instant <-> Long (INTEGER)
-    @TypeConverter
-    fun fromInstant(instant: Instant?): Long? = instant?.toEpochMilli()
-
-    @TypeConverter
-    fun toInstant(millis: Long?): Instant? = millis?.let { Instant.ofEpochMilli(it) }
-
-    // 2. List&lt;String&gt; <-> JSON String (TEXT)
-    @TypeConverter
-    fun fromStringList(tags: List&lt;String&gt;?): String? = tags?.let { Json.encodeToString(it) }
-
-    @TypeConverter
-    fun toStringList(jsonString: String?): List&lt;String&gt;? = 
-        jsonString?.let { Json.decodeFromString&lt;List&lt;String&gt;&gt;(it) }
-}
-</code></pre>
-
-    <p>Đăng ký cấp Database để áp dụng toàn cục:</p>
-    <pre><code class="language-kotlin">@Database(entities = [NoteEntity::class], version = 1, exportSchema = true)
-@TypeConverters(AppTypeConverters::class)
-abstract class AppDatabase : RoomDatabase() {
-    abstract fun noteDao(): NoteDao
-}
-</code></pre>
-
-    <hr/>
-
-    <h2>4. Chuẩn Hóa Dữ Liệu: Quan Hệ 1-N (One-to-Many) Thay Thế JSON</h2>
+    <h2>3. Chuẩn Hóa Dữ Liệu: Quan Hệ 1-N (One-to-Many) Thay Thế JSON</h2>
     <p>Lưu danh sách dạng chuỗi JSON khiến truy vấn tìm kiếm <code>WHERE tag = ?</code> rơi vào $O(N)$ (Full Table Scan). Chuẩn hóa sang quan hệ 1-N giúp đạt tốc độ truy vấn $O(\\log N)$ nhờ B-Tree Index và đảm bảo toàn vẹn dữ liệu.</p>
 
     <pre><code class="language-kotlin">// Bảng Cha: notes (1)
@@ -187,7 +169,7 @@ interface NoteDao {
 
     <hr/>
 
-    <h2>5. Concurrency & Quản Lý Dữ Liệu Tầng Thấp</h2>
+    <h2>4. Concurrency & Quản Lý Dữ Liệu Tầng Thấp</h2>
     <ul>
       <li><strong>Cơ chế InvalidationTracker:</strong> Room tạo bảng ngầm <code>room_table_modification_log</code> và gắn triggers (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) lên các bảng quan sát. Khi dữ liệu đổi, tracker trên background thread phát hiện cờ và kích hoạt re-query cho các luồng <code>Flow&lt;T&gt;</code>.</li>
       <li><strong>WAL (Write-Ahead Logging) vs Rollback Journal:</strong>
@@ -206,7 +188,7 @@ interface NoteDao {
 
     <hr/>
 
-    <h2>6. Tối Ưu Hiệu Năng Truy Vấn (Performance Tuning)</h2>
+    <h2>5. Tối Ưu Hiệu Năng Truy Vấn (Performance Tuning)</h2>
     <ol>
       <li><strong>Đánh Index có chọn lọc:</strong> Thêm <code>indices = [Index(value = ["col_name"])]</code> cho các cột hay dùng trong <code>WHERE</code>, <code>JOIN</code>, <code>ORDER BY</code>. Tránh đánh dư thừa vì sẽ làm chậm các lệnh ghi (phải cập nhật lại cây B-Tree).</li>
       <li><strong>Tránh <code>SELECT *</code> bằng Partial Entities:</strong> Chỉ select những cột cần hiển thị trên UI vào một data class riêng để giảm dung lượng tải qua <code>CursorWindow</code> (giới hạn 2MB).</li>
@@ -215,7 +197,7 @@ interface NoteDao {
 
     <hr/>
 
-    <h2>7. Chiến Lược Database Migration Chuẩn Production</h2>
+    <h2>6. Chiến Lược Database Migration Chuẩn Production</h2>
     <div class="table-responsive">
       <table class="table table-bordered">
         <thead>
@@ -255,7 +237,7 @@ interface NoteDao {
 
     <hr/>
 
-    <h2>8. Tích Hợp Chuẩn Clean Architecture</h2>
+    <h2>7. Tích Hợp Chuẩn Clean Architecture</h2>
     <ul>
       <li><strong>Phân tách Model:</strong> Không truyền trực tiếp <code>@Entity</code> lên Domain Layer hoặc Compose UI. Luôn dùng mapper (<code>Entity.toDomain()</code>) chuyển đổi sang Domain Model.</li>
       <li><strong>Single Source of Truth (SSOT):</strong> Repository điều phối: Kéo dữ liệu từ API &rarr; Lưu vào Room Database &rarr; Phát luồng <code>Flow&lt;DomainModel&gt;</code> từ Room lên ViewModel.</li>
@@ -279,16 +261,89 @@ export const roomCourse = {
       num: "02",
       badge: "Internals",
       title: "Codegen & TypeConverters",
-      desc: "Cách Room sinh mã _Impl, quản lý SQLite OpenHelper và xử lý phức tạp với TypeConverters.",
+      desc: "Hiểu code _Impl do Room sinh ra, thời điểm mở database, cách viết TypeConverter và các lỗi hay gặp.",
       content: `
-        <div class="space-y-6">
-          <div class="lesson-header">
-            <h1 class="lesson-title">Codegen & TypeConverters</h1>
-            <p class="lesson-subtitle">Sức mạnh của Annotation Processing (KSP) trong Room ORM.</p>
-          </div>
-          <div class="p-4 lesson-card space-y-3">
-            <h3 class="font-bold text-amber-600 dark:text-amber-400 text-base">TypeConverter Best Practices</h3>
-            <p class="text-slate-700 dark:text-zinc-300 text-sm">Tránh parse JSON phức tạp bằng Gson/Moshi trong TypeConverter trực tiếp trên Main Thread để không làm nghẽn UI.</p>
+        <div class="space-y-8">
+          ${header("02", "Internals", "Codegen & TypeConverters", "Room sinh code gì lúc biên dịch, mở database khi nào, và chuyển kiểu Kotlin sang kiểu SQLite ra sao.")}
+
+          <section class="space-y-4">
+            ${sectionTitle(1, "Room sinh ra những gì?")}
+            <div class="${card}">
+              <p class="${text}">Bạn chỉ viết interface và abstract class. Lúc biên dịch, KSP đọc annotation, kiểm tra câu SQL rồi sinh phần cài đặt trong thư mục <code>build/generated/ksp/</code>:</p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong><code>AppDatabase_Impl</code>:</strong> tạo bảng, kiểm tra schema và cung cấp các DAO.</li>
+                <li><strong><code>NoteDao_Impl</code>:</strong> gắn tham số vào câu SQL, chạy truy vấn, đọc từng dòng kết quả thành object Kotlin và gọi TypeConverter khi cần.</li>
+              </ul>
+              <p class="${text}">SQL sai tên bảng hoặc tên cột thì lỗi ngay lúc build, không đợi đến lúc chạy.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(2, "OpenHelper: mở database khi nào?")}
+            <div class="${card}">
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Mở trễ (lazy):</strong> gọi <code>build()</code> chưa mở file. Database chỉ mở ở lần truy cập đầu tiên, và lúc đó mới chạy tạo bảng hoặc migration.</li>
+                <li><strong>Kiểm tra schema:</strong> Room lưu một mã hash của schema trong bảng <code>room_master_table</code> và so lại khi mở.</li>
+                <li><strong>Đổi Entity mà quên tăng <code>version</code>:</strong> hash không khớp, app crash với lỗi <em>"Room cannot verify the data integrity"</em>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(3, "Viết và đăng ký TypeConverter")}
+            <div class="${card}">
+              <p class="${text}">SQLite chỉ hiểu 5 kiểu: <code>NULL</code>, <code>INTEGER</code>, <code>REAL</code>, <code>TEXT</code>, <code>BLOB</code>. <code>@TypeConverter</code> là cặp hàm hai chiều đổi một kiểu Kotlin phức tạp sang một trong các kiểu đó và ngược lại.</p>
+              <pre class="${code}"><code>import androidx.room.TypeConverter
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import java.time.Instant
+
+class AppTypeConverters {
+
+    // 1. Instant &lt;-&gt; Long (INTEGER)
+    @TypeConverter
+    fun fromInstant(instant: Instant?): Long? = instant?.toEpochMilli()
+
+    @TypeConverter
+    fun toInstant(millis: Long?): Instant? = millis?.let { Instant.ofEpochMilli(it) }
+
+    // 2. List&lt;String&gt; &lt;-&gt; JSON String (TEXT)
+    @TypeConverter
+    fun fromStringList(tags: List&lt;String&gt;?): String? = tags?.let { Json.encodeToString(it) }
+
+    @TypeConverter
+    fun toStringList(jsonString: String?): List&lt;String&gt;? = 
+        jsonString?.let { Json.decodeFromString&lt;List&lt;String&gt;&gt;(it) }
+}</code></pre>
+              <p class="${text}">Đăng ký ở cấp Database để áp dụng toàn cục:</p>
+              <pre class="${code}"><code>@Database(entities = [NoteEntity::class], version = 1, exportSchema = true)
+@TypeConverters(AppTypeConverters::class)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun noteDao(): NoteDao
+}</code></pre>
+              <p class="${text}">Có thể đặt <code>@TypeConverters</code> trên một DAO, Entity hoặc một field để thu hẹp phạm vi. Enum không cần converter: Room tự lưu theo tên dạng <code>TEXT</code>.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(4, "Những lỗi hay gặp")}
+            <div class="${card}">
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Parse JSON nặng trên Main Thread:</strong> converter chạy trên chính thread đang đọc dữ liệu, một lần cho mỗi dòng. Dùng DAO <code>suspend</code> hoặc <code>Flow</code>, và không bật <code>allowMainThreadQueries()</code>.</li>
+                <li><strong>Lưu danh sách bằng JSON rồi muốn lọc theo phần tử:</strong> cột JSON không đánh index theo từng phần tử được. Cần truy vấn thì tách bảng 1-N (xem <a class="lesson-link" href="#/room-database-senior/room-senior-guide">bài 01</a>).</li>
+                <li><strong>Đổi định dạng trong converter:</strong> kiểu cột vẫn là <code>TEXT</code> nên Room không phát hiện và không đòi migration. Dữ liệu cũ có thể parse lỗi: hãy đọc được cả định dạng cũ, hoặc tự viết migration.</li>
+                <li><strong>Converter cần dependency</strong> (ví dụ <code>Json</code> đã cấu hình): đánh dấu class bằng <code>@ProvidedTypeConverter</code> và truyền instance qua <code>addTypeConverter()</code> khi build database.</li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
+            <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ghi nhớ nhanh</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-emerald-700 dark:text-emerald-300 text-sm">
+              <li>KSP sinh các class <code>_Impl</code>; SQL được kiểm tra lúc build.</li>
+              <li>Đổi Entity thì phải tăng <code>version</code> và có migration.</li>
+              <li>Converter dành cho giá trị đơn giản; dữ liệu cần truy vấn thì tách bảng.</li>
+            </ul>
           </div>
         </div>
       `

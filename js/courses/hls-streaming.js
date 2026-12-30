@@ -1,6 +1,13 @@
+const header = (num, tag, title, subtitle) => `
+  <div class="lesson-header">
+    <h2 class="lesson-title">${title}</h2>
+    <p class="lesson-subtitle">${subtitle}</p>
+  </div>
+`;
+
 export const hlsStreamingCourse = {
   id: "hls-streaming-deep-dive",
-  title: "HTTP Live Streaming (HLS) & Video Processing",
+  title: "HLS & Video Processing",
   category: "Media & Streaming",
   icon: "circle-play",
   badge: "Chuyên Sâu",
@@ -14,14 +21,7 @@ export const hlsStreamingCourse = {
       desc: "Quy tắc cắt lát I-Frame/IDR, vai trò của GOP, so sánh Container .ts vs .m4s và ưu thế cổng 80/443 qua hạ tầng CDN.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Phân đoạn & container
-            </h2>
-            <p class="lesson-subtitle">
-              Bản chất chuyển đổi video stream thành các đoạn tĩnh độc lập (2s–10s) phân phối qua HTTP thông thường, cơ chế lập chỉ mục hai tầng và nguyên lý tối ưu hóa hạ tầng CDN.
-            </p>
-          </div>
+          ${header("01", "Architecture", "Phân đoạn & container", "Bản chất chuyển đổi video stream thành các đoạn tĩnh độc lập (2s–10s) phân phối qua HTTP thông thường, cơ chế lập chỉ mục hai tầng và nguyên lý tối ưu hóa hạ tầng CDN.")}
 
           <section class="space-y-4">
             <h3 class="section-title">
@@ -34,23 +34,15 @@ export const hlsStreamingCourse = {
               <li><strong>Phân phối qua Port 80/443:</strong> Sử dụng giao thức HTTP/HTTPS tiêu chuẩn, giúp luồng phát vượt qua 100% tường lửa (firewall) doanh nghiệp mà không cần mở các cổng streaming chuyên dụng như RTMP/RTSP.</li>
             </ul>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs mt-3">
-              <div class="p-3.5 lesson-card">
-                <span class="text-slate-400 block mb-1 font-bold">// 1. Master Playlist (master.m3u8)</span>
-                <span class="text-purple-600 dark:text-purple-400">#EXT-X-STREAM-INF:</span>BANDWIDTH=5000000,RESOLUTION=1920x1080<br/>
-                <span class="text-sky-600 dark:text-sky-400">1080p/index.m3u8</span><br/>
-                <span class="text-purple-600 dark:text-purple-400">#EXT-X-STREAM-INF:</span>BANDWIDTH=2500000,RESOLUTION=1280x720<br/>
-                <span class="text-sky-600 dark:text-sky-400">720p/index.m3u8</span>
-              </div>
-              <div class="p-3.5 lesson-card">
-                <span class="text-slate-400 block mb-1 font-bold">// 2. Media Playlist (1080p/index.m3u8)</span>
-                <span class="text-purple-600 dark:text-purple-400">#EXT-X-TARGETDURATION:</span>6<br/>
-                <span class="text-purple-600 dark:text-purple-400">#EXTINF:</span>6.000,<br/>
-                <span class="text-emerald-600 dark:text-emerald-400">segment_001.m4s</span><br/>
-                <span class="text-purple-600 dark:text-purple-400">#EXTINF:</span>6.000,<br/>
-                <span class="text-emerald-600 dark:text-emerald-400">segment_002.m4s</span>
-              </div>
-            </div>
+            <pre data-label="Master playlist · master.m3u8"><code>#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720
+720p/index.m3u8</code></pre>
+            <pre data-label="Media playlist · 1080p/index.m3u8"><code>#EXT-X-TARGETDURATION:6
+#EXTINF:6.000,
+segment_001.m4s
+#EXTINF:6.000,
+segment_002.m4s</code></pre>
           </section>
 
           <section class="space-y-4">
@@ -109,14 +101,7 @@ export const hlsStreamingCourse = {
       desc: "Double Buffering, PTS Matching, nguyên nhân gây trễ 10-30s và cơ chế 1-3s của LL-HLS.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Trình phát & LL-HLS
-            </h2>
-            <p class="lesson-subtitle">
-              Cách player ghép nối các file rời rạc thành dòng dữ liệu liên tục, giải phẫu nguyên nhân trễ lớn và cơ chế kỹ thuật giúp LL-HLS đạt độ trễ 1–3s mà vẫn tận dụng được CDN.
-            </p>
-          </div>
+          ${header("02", "Latency", "Trình phát & LL-HLS", "Cách player ghép nối các file rời rạc thành dòng dữ liệu liên tục, giải phẫu nguyên nhân trễ lớn và cơ chế kỹ thuật giúp LL-HLS đạt độ trễ 1–3s mà vẫn tận dụng được CDN.")}
 
           <section class="space-y-4">
             <h3 class="section-title">
@@ -170,14 +155,7 @@ export const hlsStreamingCourse = {
       desc: "VOD vs Live vs Event DVR, cờ #EXT-X-DISCONTINUITY, Demuxed Streams, AES-128 vs DRM CENC và Cache-Control.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Playlist, DRM & CDN
-            </h2>
-            <p class="lesson-subtitle">
-              Các kỹ thuật vận hành quy mô lớn: Phân loại Playlist, chèn quảng cáo SSAI qua Discontinuity, tách kênh âm thanh, bảo mật luồng cấp Studio và thiết lập Cache Policy.
-            </p>
-          </div>
+          ${header("03", "Security", "Playlist, DRM & CDN", "Các kỹ thuật vận hành quy mô lớn: Phân loại Playlist, chèn quảng cáo SSAI qua Discontinuity, tách kênh âm thanh, bảo mật luồng cấp Studio và thiết lập Cache Policy.")}
 
           <section class="space-y-4">
             <h3 class="section-title">
@@ -227,15 +205,10 @@ export const hlsStreamingCourse = {
               <span class="section-num">3</span>
               Chiến Lược Caching Trên Hạ Tầng Mạng Phân Phối (CDN)
             </h3>
-            <div class="p-4 bg-slate-900 rounded-xl font-mono text-xs text-slate-300 space-y-2">
-              <span class="text-purple-400">// 1. File Playlist Trực Tiếp (.m3u8 Live)</span><br/>
-              <span class="text-sky-400">Cache-Control:</span> no-cache, no-store, max-age=1<br/>
-              <span class="text-slate-500 text-[11px] font-sans block mb-2">Tránh lưu cache lâu khiến client không cập nhật được phân đoạn mới, dẫn đến đứng hình luồng phát.</span>
-
-              <span class="text-purple-400">// 2. File Phân Đoạn Video Tĩnh (.ts / .m4s)</span><br/>
-              <span class="text-sky-400">Cache-Control:</span> public, max-age=31536000, immutable<br/>
-              <span class="text-slate-500 text-[11px] font-sans block">Dữ liệu bất biến một khi đã xuất bản. Giữ vĩnh viễn trên Edge Server để triệt tiêu tải cho Origin Server.</span>
-            </div>
+            <pre data-label="HTTP · playlist .m3u8 live"><code>Cache-Control: no-cache, no-store, max-age=1</code></pre>
+            <p class="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">Tránh lưu cache lâu khiến client không cập nhật được phân đoạn mới, dẫn đến đứng hình luồng phát.</p>
+            <pre data-label="HTTP · phân đoạn .ts / .m4s"><code>Cache-Control: public, max-age=31536000, immutable</code></pre>
+            <p class="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">Dữ liệu bất biến một khi đã xuất bản. Giữ vĩnh viễn trên Edge Server để triệt tiêu tải cho Origin Server.</p>
           </section>
         </div>
       `
@@ -248,14 +221,7 @@ export const hlsStreamingCourse = {
       desc: "Cách ExoPlayer parse Master Playlist (.m3u8), Chunklist và tự động điều chuyển chất lượng mạng với TrackSelection.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              ExoPlayer & ABR
-            </h2>
-            <p class="lesson-subtitle">
-              Cơ chế phát luồng HTTP Live Streaming và tối ưu hóa Playback trên Android Media3.
-            </p>
-          </div>
+          ${header("04", "Media3", "ExoPlayer & ABR", "Cơ chế phát luồng HTTP Live Streaming và tối ưu hóa Playback trên Android Media3.")}
 
           <div class="p-4 lesson-card space-y-3">
             <h3 class="font-bold text-purple-600 dark:text-purple-400 text-base flex items-center gap-2">
@@ -291,14 +257,7 @@ player.prepare()</code></pre>
       desc: "Sử dụng AndroidX Media3 Transformer thay thế FFmpeg để cắt ghép video, chỉnh bitrate và trích xuất frame tối ưu hiệu năng.",
       content: `
         <div class="space-y-8">
-          <div class="lesson-header">
-            <h2 class="lesson-title">
-              Cắt & nén video
-            </h2>
-            <p class="lesson-subtitle">
-              Xử lý media native hiệu năng cao bằng Media3 Transformer API.
-            </p>
-          </div>
+          ${header("05", "Transformer", "Cắt & nén video", "Xử lý media native hiệu năng cao bằng Media3 Transformer API.")}
 
           <div class="p-4 lesson-card space-y-3">
             <h3 class="font-bold text-purple-600 dark:text-purple-400 text-base flex items-center gap-2">

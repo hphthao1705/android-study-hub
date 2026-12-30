@@ -85,8 +85,13 @@ export const playReleaseCourse = {
     }
 }</code></pre>
             </div>
-            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>versionCode dùng chung cho mọi track:</strong> mọi file <code class="${inlineCode}">.aab</code> đã upload nằm chung một kho (<strong>App bundle explorer</strong>), không tách theo track. Đã upload <code class="${inlineCode}">versionCode = 1</code> lên Internal testing thì không build một file khác cũng mang số <code class="${inlineCode}">1</code> để upload lên Closed testing được; phải tăng lên <code class="${inlineCode}">2</code>, hoặc dùng lại đúng file cũ (xem bài 03). versionName và Release name thì trùng giữa các track thoải mái.</p>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2">
+              <p class="text-amber-700 dark:text-amber-300 text-sm font-bold"><i class="fa-solid fa-lightbulb mr-1"></i> versionCode dùng chung cho mọi track</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-amber-700 dark:text-amber-300 text-sm">
+                <li>Mọi file <code class="${inlineCode}">.aab</code> đã upload nằm chung một kho (<strong>App bundle explorer</strong>), không tách theo track.</li>
+                <li>Đã upload <code class="${inlineCode}">versionCode = 1</code> lên Internal testing thì không upload được một file khác cũng mang số <code class="${inlineCode}">1</code> lên Closed testing. Tăng lên <code class="${inlineCode}">2</code>, hoặc dùng lại đúng file cũ (xem <a class="lesson-link" href="#/play-release/closed-testing-release">bài 04</a>).</li>
+                <li>versionName và Release name thì trùng giữa các track thoải mái.</li>
+              </ul>
             </div>
           </section>
 
@@ -194,10 +199,10 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
       num: "02",
       badge: "Play Console",
       title: "Testing tracks",
-      desc: "Các mục trong menu Testing của Play Console: phạm vi tester, thời gian review, Pre-launch report, cách gửi build cho Google review mà chưa public, và khai báo App access cho app có đăng nhập.",
+      desc: "Chọn đúng track trong menu Testing của Play Console theo phạm vi tester, thời gian review và mục đích, kể cả Internal app sharing.",
       content: `
         <div class="space-y-8">
-          ${header("02", "Play Console", "Testing tracks", "Menu Testing trong Google Play Console gồm các track phát hành thử nghiệm và một công cụ kiểm thử tự động, sắp xếp từ phạm vi hẹp, nhanh nhất đến diện rộng.")}
+          ${header("02", "Play Console", "Testing tracks", "Menu Testing trong Google Play Console gồm các track phát hành thử nghiệm, sắp xếp từ phạm vi hẹp, nhanh nhất đến diện rộng.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
@@ -229,8 +234,13 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
                 <li><strong>Thời gian review:</strong> bắt buộc qua quy trình xét duyệt đầy đủ của Google (tương tự Production), thường từ vài giờ đến vài ngày.</li>
               </ul>
             </div>
-            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Tài khoản developer cá nhân</strong> tạo từ ngày <strong>13/11/2023</strong> trở đi phải chạy Closed testing với một số lượng tối thiểu tester opt-in <strong>liên tục ít nhất 14 ngày</strong> thì mới được xin quyền phát hành Production. Mức ban đầu là 20 tester, từ cuối 2024 Google đã giảm xuống <strong>12 tester</strong>; kiểm tra lại con số hiện hành trên Play Console Help trước khi lên kế hoạch. Tài khoản tổ chức (Organization) không bị yêu cầu này.</p>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2">
+              <p class="text-amber-700 dark:text-amber-300 text-sm font-bold"><i class="fa-solid fa-lightbulb mr-1"></i> Tài khoản developer cá nhân tạo từ 13/11/2023</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-amber-700 dark:text-amber-300 text-sm">
+                <li>Phải chạy Closed testing với đủ số tester opt-in <strong>liên tục ít nhất 14 ngày</strong> thì mới được xin quyền phát hành Production.</li>
+                <li>Số tester tối thiểu ban đầu là 20, từ cuối 2024 Google đã giảm xuống <strong>12 tester</strong>. Kiểm tra lại con số hiện hành trên Play Console Help trước khi lên kế hoạch.</li>
+                <li>Tài khoản tổ chức (Organization) không bị yêu cầu này.</li>
+              </ul>
             </div>
           </section>
 
@@ -273,25 +283,44 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
           </section>
 
           <section class="space-y-4">
-            ${sectionTitle(5, "Pre-launch report (Báo cáo trước khi ra mắt)")}
-            <div class="${card}">
-              <p class="${text}"><strong>Bản chất:</strong> không phải track gửi app cho người dùng, mà là hệ thống kiểm thử tự động của Google chạy trên <strong>Firebase Test Lab</strong>.</p>
-              <p class="${text}"><strong>Cách hoạt động:</strong> khi upload build lên track testing (Closed/Open), robot của Google tự cài và chạy thử app trên nhiều thiết bị Android thật khác nhau về kích thước màn hình, phần cứng, ngôn ngữ và phiên bản Android.</p>
-              <p class="${text}"><strong>Kết quả cung cấp:</strong></p>
-              <ul class="list-disc pl-5 space-y-1.5 ${text}">
-                <li><strong>Sự cố:</strong> Crash, ANR (App Not Responding).</li>
-                <li><strong>UI:</strong> tràn màn hình, vỡ layout, tỷ lệ co giãn không chuẩn, vấn đề accessibility.</li>
-                <li><strong>Hiệu năng:</strong> thời gian khởi động (cold/warm start), RAM/CPU tiêu thụ.</li>
-                <li><strong>Bảo mật:</strong> cảnh báo thư viện cũ, rủi ro bảo mật tiềm ẩn.</li>
-              </ul>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>App có màn hình đăng nhập:</strong> robot chỉ thấy được màn login nếu không có thông tin đăng nhập. Cung cấp tài khoản test trong phần cấu hình Pre-launch report để robot đi sâu được vào app.</p>
+            ${sectionTitle(5, "Tóm tắt luồng phát hành chuẩn")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
+                  <tr>
+                    <th class="${th}">Bước</th>
+                    <th class="${th}">Tester</th>
+                    <th class="${th}">Google review</th>
+                    <th class="${th}">Dùng khi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}"><strong>Internal app sharing</strong></td><td class="${td}">Ai có link (đã bật tính năng)</td><td class="${td}">Không</td><td class="${td}">Test nhánh, hotfix</td></tr>
+                  <tr><td class="${td}"><strong>Internal testing</strong></td><td class="${td}">Tối đa 100 email</td><td class="${td}">Nhanh, không review đầy đủ</td><td class="${td}">Dev &amp; QA kiểm tra tính năng</td></tr>
+                  <tr><td class="${td}"><strong>Closed testing</strong></td><td class="${td}">Email list / Google Groups</td><td class="${td}">Đầy đủ</td><td class="${td}">Beta kín, xin review trước Go-live, Pre-launch report</td></tr>
+                  <tr><td class="${td}"><strong>Open testing</strong></td><td class="${td}">Bất kỳ ai trên Store</td><td class="${td}">Đầy đủ</td><td class="${td}">Mở rộng cộng đồng thử nghiệm</td></tr>
+                  <tr><td class="${td}"><strong>Production</strong></td><td class="${td}">Tất cả người dùng</td><td class="${td}">Đầy đủ</td><td class="${td}">Phát hành chính thức</td></tr>
+                </tbody>
+              </table>
             </div>
           </section>
 
+          <p class="${text}">Bước tiếp theo: <a class="lesson-link" href="#/play-release/review-before-go-live">bài 03, Review trước Go-live</a>.</p>
+        </div>
+      `
+    },
+    {
+      id: "review-before-go-live",
+      num: "03",
+      badge: "App Review",
+      title: "Review trước Go-live",
+      desc: "Gửi build cho Google review thật mà chưa public, đọc Pre-launch report và khai báo App access để không bị từ chối.",
+      content: `
+        <div class="space-y-8">
+          ${header("03", "App Review", "Review trước Go-live", "Dùng Closed testing để Google duyệt app sớm, xem lỗi robot tìm được và chuẩn bị tài khoản demo cho reviewer.")}
+
           <section class="space-y-4">
-            ${sectionTitle(6, "Gửi build cho Google review mà chưa public: dùng Closed testing")}
+            ${sectionTitle(1, "Gửi build cho Google review mà chưa public: dùng Closed testing")}
             <div class="${card}">
               <p class="${text}"><strong>Vì sao Closed testing là lựa chọn phù hợp nhất:</strong></p>
               <ul class="list-disc pl-5 space-y-1.5 ${text}">
@@ -301,7 +330,7 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
               </ul>
             </div>
             <div class="${card}">
-              <p class="${text}"><strong>Quy trình:</strong></p>
+              <p class="${text}"><strong>Quy trình</strong> (từng bước trên màn hình thật: <a class="lesson-link" href="#/play-release/closed-testing-release">bài 04, Release Closed testing</a>):</p>
               <ol class="list-decimal pl-5 space-y-1.5 ${text}">
                 <li><strong>Chuẩn bị file:</strong> build <code class="${inlineCode}">.aab</code> ở chế độ <strong>Release</strong>, ký bằng upload key chính thức sẽ dùng cho Go-live.</li>
                 <li><strong>Tạo release:</strong> Play Console &rarr; chọn app &rarr; <strong>Testing &rarr; Closed testing</strong> &rarr; chọn track mặc định (Alpha) hoặc <strong>Create track</strong> &rarr; <strong>Create new release</strong> &rarr; upload <code class="${inlineCode}">.aab</code>, điền Release name và Release notes &rarr; <strong>Next</strong>.</li>
@@ -320,7 +349,25 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
           </section>
 
           <section class="space-y-4">
-            ${sectionTitle(7, "App có đăng nhập: bắt buộc khai báo App access")}
+            ${sectionTitle(2, "Pre-launch report (Báo cáo trước khi ra mắt)")}
+            <div class="${card}">
+              <p class="${text}"><strong>Bản chất:</strong> không phải track gửi app cho người dùng, mà là hệ thống kiểm thử tự động của Google chạy trên <strong>Firebase Test Lab</strong>.</p>
+              <p class="${text}"><strong>Cách hoạt động:</strong> khi upload build lên track testing (Closed/Open), robot của Google tự cài và chạy thử app trên nhiều thiết bị Android thật khác nhau về kích thước màn hình, phần cứng, ngôn ngữ và phiên bản Android.</p>
+              <p class="${text}"><strong>Kết quả cung cấp:</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5 ${text}">
+                <li><strong>Sự cố:</strong> Crash, ANR (App Not Responding).</li>
+                <li><strong>UI:</strong> tràn màn hình, vỡ layout, tỷ lệ co giãn không chuẩn, vấn đề accessibility.</li>
+                <li><strong>Hiệu năng:</strong> thời gian khởi động (cold/warm start), RAM/CPU tiêu thụ.</li>
+                <li><strong>Bảo mật:</strong> cảnh báo thư viện cũ, rủi ro bảo mật tiềm ẩn.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>App có màn hình đăng nhập:</strong> robot chỉ thấy được màn login nếu không có thông tin đăng nhập. Cung cấp tài khoản test trong phần cấu hình Pre-launch report để robot đi sâu được vào app.</p>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${sectionTitle(3, "App có đăng nhập: bắt buộc khai báo App access")}
             <div class="${card}">
               <p class="${text}">Nếu app yêu cầu đăng nhập để dùng toàn bộ hoặc một phần tính năng, phải cung cấp <strong>tài khoản demo</strong> cho reviewer. Thiếu hoặc tài khoản không hoạt động &rarr; bản phát hành bị <strong>Rejected</strong> với lý do vi phạm <strong>App access</strong>.</p>
               <ul class="list-disc pl-5 space-y-1.5 ${text}">
@@ -347,41 +394,18 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
               </ul>
             </div>
           </section>
-
-          <section class="space-y-4">
-            ${sectionTitle(8, "Tóm tắt luồng phát hành chuẩn")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
-              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
-                <thead class="bg-slate-50 dark:bg-zinc-800/60">
-                  <tr>
-                    <th class="${th}">Bước</th>
-                    <th class="${th}">Tester</th>
-                    <th class="${th}">Google review</th>
-                    <th class="${th}">Dùng khi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="${td}"><strong>Internal app sharing</strong></td><td class="${td}">Ai có link (đã bật tính năng)</td><td class="${td}">Không</td><td class="${td}">Test nhánh, hotfix</td></tr>
-                  <tr><td class="${td}"><strong>Internal testing</strong></td><td class="${td}">Tối đa 100 email</td><td class="${td}">Nhanh, không review đầy đủ</td><td class="${td}">Dev &amp; QA kiểm tra tính năng</td></tr>
-                  <tr><td class="${td}"><strong>Closed testing</strong></td><td class="${td}">Email list / Google Groups</td><td class="${td}">Đầy đủ</td><td class="${td}">Beta kín, xin review trước Go-live, Pre-launch report</td></tr>
-                  <tr><td class="${td}"><strong>Open testing</strong></td><td class="${td}">Bất kỳ ai trên Store</td><td class="${td}">Đầy đủ</td><td class="${td}">Mở rộng cộng đồng thử nghiệm</td></tr>
-                  <tr><td class="${td}"><strong>Production</strong></td><td class="${td}">Tất cả người dùng</td><td class="${td}">Đầy đủ</td><td class="${td}">Phát hành chính thức</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
         </div>
       `
     },
     {
       id: "closed-testing-release",
-      num: "03",
+      num: "04",
       badge: "Walkthrough",
       title: "Release Closed testing",
       desc: "Đọc màn hình Closed testing khi có 2 track trùng tên Alpha, chọn track nào, rồi đi từng bước: tạo release, thêm tester, rollout để Google review. Dùng lại build Internal testing qua Add from library.",
       content: `
         <div class="space-y-8">
-          ${header("03", "Walkthrough", "Release Closed testing", "Đi theo màn hình thật của Play Console: từ danh sách Active tracks đến lúc bấm Start rollout để gửi build cho Google review.")}
+          ${header("04", "Walkthrough", "Release Closed testing", "Đi theo màn hình thật của Play Console: từ danh sách Active tracks đến lúc bấm Start rollout để gửi build cho Google review.")}
 
           <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
             <p class="text-emerald-700 dark:text-emerald-300 text-sm font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Ý chính</p>
@@ -417,7 +441,7 @@ git checkout -b hotfix/1.0.1 v1.0.0-build1</code></pre>
               <ul class="list-disc pl-5 space-y-1.5 ${text}">
                 <li>Bấm <strong>Create new release</strong> ở góc trên bên phải.</li>
                 <li>Kéo thả file <code class="${inlineCode}">.aab</code> vào khu vực upload.</li>
-                <li><strong>Release name:</strong> Console tự điền theo dạng <code class="${inlineCode}">versionName (versionCode)</code>, ví dụ <code class="${inlineCode}">1.0.0 (1)</code>; sửa được tùy ý (xem bài 02).</li>
+                <li><strong>Release name:</strong> Console tự điền theo dạng <code class="${inlineCode}">versionName (versionCode)</code>, ví dụ <code class="${inlineCode}">1.0.0 (1)</code>; sửa được tùy ý (xem <a class="lesson-link" href="#/play-release/build-naming">bài 01, Đặt tên build</a>).</li>
                 <li><strong>Release notes:</strong> ghi chú thay đổi cho tester.</li>
               </ul>
             </div>

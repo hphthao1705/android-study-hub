@@ -731,12 +731,12 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
               <ol class="list-decimal pl-5 space-y-1.5 ${text}">
                 <li>Vào <strong>Google Play Console &rarr; Order management</strong>.</li>
                 <li>Tìm đơn hàng test gần nhất của tài khoản QC (lọc theo email).</li>
-                <li>Chọn <strong>Refund</strong> và tích <strong>Remove entitlement</strong> để thu hồi quyền sở hữu. Sau đó tài khoản QC mua lại được ngay (chi tiết ở <strong>Chuyên Đề 06</strong>).</li>
+                <li>Chọn <strong>Refund</strong> và tích <strong>Remove entitlement</strong> để thu hồi quyền sở hữu. Sau đó tài khoản QC mua lại được ngay (chi tiết ở <a class="lesson-link" href="#/google-play-monetization/refund-test-order">bài 06, Refund đơn test</a>).</li>
                 <li>Hoặc dùng một Gmail test mới nằm trong danh sách <strong>License testing</strong>.</li>
               </ol>
             </div>
             <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Lưu ý cho dev:</strong> khi nhận code 7, app nên gọi <code class="${inlineCode}">queryPurchasesAsync()</code> và mở khóa tính năng cho người dùng (restore), thay vì chỉ báo lỗi. Người dùng thật cài lại app hoặc đổi máy cũng sẽ gặp đúng mã này. Cách consume tạm trong build debug đã nói ở <strong>Chuyên Đề 03</strong>.</p>
+              <p class="text-amber-700 dark:text-amber-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> <strong>Lưu ý cho dev:</strong> khi nhận code 7, app nên gọi <code class="${inlineCode}">queryPurchasesAsync()</code> và mở khóa tính năng cho người dùng (restore), thay vì chỉ báo lỗi. Người dùng thật cài lại app hoặc đổi máy cũng sẽ gặp đúng mã này. Cách consume tạm trong build debug đã nói ở <a class="lesson-link" href="#/google-play-monetization/pricing-during-testing">bài 03, Đặt giá khi test</a>.</p>
             </div>
           </section>
 
@@ -1140,7 +1140,7 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
       section: "Subscription",
       badge: "Subscription",
       title: "Retention Offer",
-      desc: "Hiện ưu đãi ngay khi khách bấm hủy gói trên Google Play: gắn offer vào base plan đang bán, chọn Cohort-level, cấu hình User criteria, Offer criteria, Phases, hạn chế lạm dụng và xử lý RTDN ở backend.",
+      desc: "Hiện ưu đãi ngay khi khách bấm hủy gói trên Google Play: gắn offer vào base plan đang bán, chọn Cohort-level, cấu hình User criteria, Offer criteria và Phases.",
       content: `
         <div class="space-y-8">
           ${header("08", "Subscription", "Retention Offer", "Khi khách bấm hủy gói trong Play Store, Google Play tự hiện một ưu đãi giảm giá cho kỳ tiếp theo. App không cần thêm UI hay phát hành build mới.")}
@@ -1279,7 +1279,43 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
           </section>
 
           <section class="space-y-4">
-            ${sectionTitle(7, "Khách có lợi dụng bằng cách cứ hủy để lấy giảm giá không?")}
+            ${sectionTitle(7, "Tóm tắt cấu hình gợi ý")}
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
+              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
+                <thead class="bg-slate-50 dark:bg-zinc-800/60">
+                  <tr>
+                    <th class="${th}">Trường</th>
+                    <th class="${th}">Giá trị gợi ý (gói tháng)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="${td}">Eligibility criteria</td><td class="${td}">Existing subscribers trying to cancel &rarr; <strong>Cohort-level</strong></td></tr>
+                  <tr><td class="${td}">Paid subscription duration</td><td class="${td}"><code class="${inlineCode}">30</code> ngày (hoặc <code class="${inlineCode}">60</code>)</td></tr>
+                  <tr><td class="${td}">Minimum offer cooldown duration</td><td class="${td}"><strong>One-time offer</strong></td></tr>
+                  <tr><td class="${td}">Start / End</td><td class="${td}">Sau khi QA xong / ngày cụ thể, khoảng 4–8 tuần sau</td></tr>
+                  <tr><td class="${td}">Phase</td><td class="${td}">1 kỳ, giảm 20–30%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="${text}">Sau khi cấu hình xong: <a class="lesson-link" href="#/google-play-monetization/retention-offer-operations">bài 09, Vận hành Retention Offer</a> (chống lạm dụng, backend, nghiệm thu).</p>
+        </div>
+      `
+    },
+    {
+      id: "retention-offer-operations",
+      num: "09",
+      section: "Subscription",
+      badge: "Backend",
+      title: "Vận hành Retention Offer",
+      desc: "Hạn chế khách lợi dụng ưu đãi, xử lý RTDN ở backend khi khách nhận offer, và nghiệm thu trước khi chạy thật.",
+      content: `
+        <div class="space-y-8">
+          ${header("09", "Backend", "Vận hành Retention Offer", "Phần việc sau khi tạo offer trên Play Console: chống lạm dụng, xử lý sự kiện ở backend, test và đo kết quả.")}
+
+          <section class="space-y-4">
+            ${sectionTitle(1, "Khách có lợi dụng bằng cách cứ hủy để lấy giảm giá không?")}
             <div class="${card}">
               <p class="${text}">Google <strong>không</strong> xác minh khách "thật sự muốn hủy". Với Cohort-level, ai bấm hủy và khớp điều kiện đều thấy offer. Bạn không chặn được hành vi này, chỉ giới hạn được thiệt hại:</p>
               <ul class="list-disc pl-5 space-y-1.5 ${text}">
@@ -1294,9 +1330,9 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
           </section>
 
           <section class="space-y-4">
-            ${sectionTitle(8, "Backend: RTDN và Play Developer API")}
+            ${sectionTitle(2, "Backend: RTDN và Play Developer API")}
             <div class="${card}">
-              <p class="${text}">Google yêu cầu tích hợp <strong>RTDN</strong> (xem Chuyên Đề 07) để dùng retention offer. Luồng khi khách nhận ưu đãi:</p>
+              <p class="${text}">Google yêu cầu tích hợp <strong>RTDN</strong> (xem <a class="lesson-link" href="#/google-play-monetization/rtdn-webhook-setup">bài 07, Webhook RTDN</a>) để dùng retention offer. Luồng khi khách nhận ưu đãi:</p>
               <ol class="list-decimal pl-5 space-y-1.5 ${text}">
                 <li>Khách bấm hủy, thấy offer và chấp nhận. Lúc này <strong>chưa bị trừ tiền</strong>.</li>
                 <li>Backend nhận <code class="${inlineCode}">SUBSCRIPTION_PLAN_TRANSITION_UPDATED</code> (<code class="${inlineCode}">21</code>), báo thay đổi dự kiến. Gọi <code class="${inlineCode}">purchases.subscriptionsv2.get</code> để xác nhận <code class="${inlineCode}">offerId</code> trong <code class="${inlineCode}">lineItems[].offerDetails</code>.</li>
@@ -1322,24 +1358,7 @@ when (notificationType) {
           </section>
 
           <section class="space-y-4">
-            ${sectionTitle(9, "Cấu hình gợi ý & checklist nghiệm thu")}
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-700/50">
-              <table class="w-full text-sm bg-white dark:bg-zinc-800/30">
-                <thead class="bg-slate-50 dark:bg-zinc-800/60">
-                  <tr>
-                    <th class="${th}">Trường</th>
-                    <th class="${th}">Giá trị gợi ý (gói tháng)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="${td}">Eligibility criteria</td><td class="${td}">Existing subscribers trying to cancel &rarr; <strong>Cohort-level</strong></td></tr>
-                  <tr><td class="${td}">Paid subscription duration</td><td class="${td}"><code class="${inlineCode}">30</code> ngày (hoặc <code class="${inlineCode}">60</code>)</td></tr>
-                  <tr><td class="${td}">Minimum offer cooldown duration</td><td class="${td}"><strong>One-time offer</strong></td></tr>
-                  <tr><td class="${td}">Start / End</td><td class="${td}">Sau khi QA xong / ngày cụ thể, khoảng 4–8 tuần sau</td></tr>
-                  <tr><td class="${td}">Phase</td><td class="${td}">1 kỳ, giảm 20–30%</td></tr>
-                </tbody>
-              </table>
-            </div>
+            ${sectionTitle(3, "Checklist nghiệm thu & chỉ số cần đo")}
             <div class="${card}">
               <p class="${text}"><strong>Test:</strong> dùng tài khoản <strong>License Testing</strong>, trên base plan hoặc subscription riêng dành cho QA. Offer thật cho production vẫn phải nằm trên base plan khách đang dùng.</p>
               <ul class="list-disc pl-5 space-y-1.5 ${text}">
