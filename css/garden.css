@@ -308,3 +308,14 @@ html:root .pager-title { margin-top: 2px; font-weight: 500; }
   html:root .lesson-pager { grid-template-columns: 1fr; }
   html:root .pager-link.is-next { grid-column: 1; }
 }
+
+/* Link sang bài khác trong nội dung bài học */
+html:root .lesson-link { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+html:root .lesson-link:hover { text-decoration-thickness: 2px; }
+
+/* Chữ amber-700 trên nền amber nhạt chỉ đạt 4.33:1 */
+html:root:not(.dark) #lesson-content .text-amber-700 { color: #92400e; }
+
+/* Code inline dài (URL, tên class) được xuống dòng, không đẩy tràn trên mobile */
+html:root #lesson-content { overflow-wrap: break-word; }
+html:root #lesson-content :not(pre) > code, html:root #lesson-content .section-title { overflow-wrap: anywhere; }

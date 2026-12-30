@@ -394,7 +394,7 @@ function renderLesson(course, lesson) {
 function renderLessonChrome(course, lesson, contentContainer) {
   const crumb = document.getElementById("lesson-breadcrumb");
   if (crumb) {
-    const sep = `<span class="text-slate-300 dark:text-zinc-700">/</span>`;
+    const sep = `<span aria-hidden="true">/</span>`;
     const link = "hover:text-slate-900 dark:hover:text-zinc-200";
     crumb.innerHTML = `
       <a href="#/" class="${link}">Trang chủ</a>${sep}
