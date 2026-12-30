@@ -1,23 +1,88 @@
 import { coursesRepository } from './data/courses-repository.js';
-import { accentFor } from './data/category-theme.js';
+import { accentFor, groupFor, GROUP_NAMES } from './data/category-theme.js';
+import { search, highlight, escapeHtml } from './search.js';
 
-let currentCourseId = coursesRepository[0]?.id || "";
-let currentLessonId = coursesRepository[0]?.lessons[0]?.id || "";
+const SITE_TITLE = "Thao's Garden";
+
+let currentCourseId = "";
+let currentLessonId = "";
 let searchQuery = "";
-let activeBadge = ""; // "" = Tất cả
+let activeGroup = ""; // "" = Tất cả
+let homeScroll = 0;
+const sectionOpen = new Map(); // "<courseId>/<section>" -> true/false, chỉ lưu phần người đọc đã tự gập/mở
+const COLLAPSE_FROM = 10; // chủ đề dài hơn số bài này thì mặc định chỉ mở phần đang đọc
+
+// Nhóm theo mảng kiến thức; thứ tự này cũng quyết định số thứ tự trên thẻ
+const courseGroups = GROUP_NAMES
+  .map(name => ({ name, courses: coursesRepository.filter(c => groupFor(c.category) === name) }))
+  .filter(g => g.courses.length);
+const orderedCourses = courseGroups.flatMap(g => g.courses);
 
 export function initApp() {
   setupEventListeners();
   updateThemeIcon();
+  window.addEventListener("hashchange", renderRoute);
+  renderRoute();
+}
+
+/* ===== Điều hướng: mỗi màn hình có link riêng =====
+   #/                      trang chủ
+   #/?q=flow               kết quả tìm kiếm
+   #/<courseId>/<lessonId> bài học (thiếu lessonId thì mở bài đầu) */
+const lessonHash = (course, lesson) => `#/${course.id}${lesson ? `/${lesson.id}` : ""}`;
+const homeHash = (query = "") => query.trim() ? `#/?q=${encodeURIComponent(query.trim())}` : "#/";
+const isHomeVisible = () => !document.getElementById("home-view")?.classList.contains("hidden");
+
+function renderRoute() {
+  const [path, params = ""] = location.hash.slice(1).split("?");
+  const [courseId, lessonId] = path.split("/").filter(Boolean);
+  const course = coursesRepository.find(c => c.id === courseId);
+
+  if (course) {
+    const lesson = course.lessons.find(l => l.id === lessonId) || course.lessons[0];
+    const hash = lessonHash(course, lesson);
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+    showLesson(course, lesson);
+    return;
+  }
+
+  if (courseId) history.replaceState(null, "", "#/"); // link sai hoặc bài đã đổi id
+  const query = new URLSearchParams(params).get("q") || "";
+  const sameList = query === searchQuery.trim();
+  const cameFromLesson = !isHomeVisible();
+  if (!sameList) {
+    searchQuery = query;
+    const input = document.getElementById("search-input");
+    if (input) input.value = query;
+  }
   renderHomeView();
+  document.getElementById("home-view")?.scrollTo(0, cameFromLesson && sameList ? homeScroll : 0);
+}
+
+function setSearchQuery(value) {
+  const fromLesson = !isHomeVisible();
+  searchQuery = value;
+  activeGroup = ""; // từ khoá mới luôn tìm trên mọi mảng
+  homeScroll = 0;
+  // Gõ thêm ký tự không tạo thêm bước Back; rời bài học để tìm thì có
+  history[fromLesson ? "pushState" : "replaceState"](null, "", homeHash(value));
+  renderHomeView();
+  document.getElementById("home-view")?.scrollTo(0, 0);
+}
+
+function setMobileSearchOpen(open) {
+  document.querySelector(".site-header")?.classList.toggle("search-open", open);
+  document.getElementById("search-open-btn")?.setAttribute("aria-expanded", String(open));
 }
 
 function setupEventListeners() {
   const searchInput = document.getElementById("search-input");
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      renderHomeView();
+    searchInput.addEventListener("input", (e) => setSearchQuery(e.target.value));
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing || !searchQuery.trim()) return;
+      const first = document.querySelector("#courses-grid .result");
+      if (first && isHomeVisible()) location.hash = first.getAttribute("href");
     });
   }
 
@@ -29,7 +94,7 @@ function setupEventListeners() {
     const isCmdK = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k";
     if (isCmdK || (e.key === "/" && !typing)) {
       e.preventDefault();
-      if (document.getElementById("home-view")?.classList.contains("hidden")) navigateToHome();
+      setMobileSearchOpen(true);
       searchInput.focus();
       searchInput.select();
     } else if (e.key === "Escape" && document.activeElement === searchInput) {
@@ -39,10 +104,23 @@ function setupEventListeners() {
   const hint = document.getElementById("search-shortcut-hint");
   if (hint && /Mac|iPhone|iPad/.test(navigator.platform)) hint.textContent = "⌘K";
 
-  const logoBtn = document.getElementById("nav-logo-btn");
-  if (logoBtn) {
-    logoBtn.addEventListener("click", navigateToHome);
-  }
+  // Mobile: ô tìm kiếm mở ra từ nút kính lúp, bấm lần nữa để đóng
+  document.getElementById("search-open-btn")?.addEventListener("click", () => {
+    const open = !document.querySelector(".site-header")?.classList.contains("search-open");
+    setMobileSearchOpen(open);
+    if (open) {
+      searchInput?.focus();
+    } else if (isHomeVisible() && searchQuery) {
+      if (searchInput) searchInput.value = "";
+      setSearchQuery("");
+    }
+  });
+
+  document.getElementById("nav-logo-btn")?.addEventListener("click", () => {
+    activeGroup = "";
+    homeScroll = 0;
+    if (isHomeVisible() && !searchQuery) renderRoute(); // hash không đổi nên không có hashchange
+  });
 
   const themeBtn = document.getElementById("theme-toggle-btn");
   if (themeBtn) {
@@ -67,25 +145,28 @@ export function renderHomeView() {
   const grid = document.getElementById("courses-grid");
   if (!grid) return;
 
+  const searching = Boolean(searchQuery.trim());
+  homeView.classList.toggle("is-searching", searching);
   renderFilterTabs();
 
-  const filteredCourses = coursesRepository.filter(c =>
-    (!activeBadge || c.badge === activeBadge) && (
-      c.title.toLowerCase().includes(searchQuery) ||
-      c.description.toLowerCase().includes(searchQuery) ||
-      c.category.toLowerCase().includes(searchQuery)
-    )
-  );
+  document.title = searching ? `${searchQuery.trim()} · ${SITE_TITLE}` : SITE_TITLE;
+  if (searching) setMobileSearchOpen(true);
 
-  if (filteredCourses.length === 0) {
-    grid.innerHTML = `<p class="col-span-full text-sm text-slate-500 dark:text-zinc-500 py-10 text-center">Không có chủ đề nào khớp.</p>`;
-    return;
-  }
+  grid.innerHTML = searching ? searchResultsHtml() : courseGroups
+    .filter(g => !activeGroup || g.name === activeGroup)
+    .map(g => `
+    <section>
+      <h3 class="group-title">${g.name}<span>${g.courses.length} chủ đề</span></h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 ${g.courses.length > 2 ? "xl:grid-cols-3" : ""} gap-4">${g.courses.map(courseCardHtml).join('')}</div>
+    </section>`).join('');
 
-  grid.innerHTML = filteredCourses.map(course => {
-    const num = String(coursesRepository.indexOf(course) + 1).padStart(2, "0");
-    return `
-    <div onclick="window.app.openCourse('${course.id}')" style="--accent: ${accentFor(course.category)}" class="group glass-card accent-card rounded-2xl p-5 cursor-pointer flex flex-col">
+  window.lucide?.createIcons();
+}
+
+function courseCardHtml(course) {
+  const num = String(orderedCourses.indexOf(course) + 1).padStart(2, "0");
+  return `
+    <a href="${lessonHash(course)}" style="--accent: ${accentFor(course.category)}" class="group glass-card accent-card rounded-2xl p-5 flex flex-col">
       <div class="flex items-start justify-between">
         <div class="icon-tile">
           <i data-lucide="${course.icon}" class="w-6 h-6" stroke-width="1.75"></i>
@@ -94,16 +175,42 @@ export function renderHomeView() {
       </div>
       <div class="mt-5 flex-1">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-300"><span class="accent-text">${num}</span> · ${course.category}</span>
-        <h3 class="text-base font-bold text-slate-900 dark:text-zinc-100 mt-1 leading-snug">${course.title}</h3>
-        <p class="text-slate-500 dark:text-zinc-400 text-sm mt-2 line-clamp-2">${course.description}</p>
+        <h4>${course.title}</h4>
+        <p class="line-clamp-2">${course.description}</p>
       </div>
-      <div class="mt-4 font-mono text-[11px] text-slate-500 dark:text-zinc-400">${course.status === "draft"
-        ? `<span class="accent-text">●</span> Đang biên soạn · ${course.badge}`
-        : `${course.lessons.length} bài · ${course.badge}`}</div>
-    </div>`;
-  }).join('');
+      <div class="mt-4 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-zinc-400">
+        <span>${course.status === "draft" ? `<span class="accent-text">●</span> Đang biên soạn` : `${course.lessons.length} bài`}</span>
+        <span class="level-tag">${course.badge}</span>
+      </div>
+    </a>`;
+}
 
-  window.lucide?.createIcons();
+function searchResultsHtml() {
+  const query = escapeHtml(searchQuery.trim());
+  const { match, courses, lessons } = search(searchQuery, c => !activeGroup || groupFor(c.category) === activeGroup);
+  if (!courses.length && !lessons.length) {
+    return `<p class="py-10 text-center text-slate-500 dark:text-zinc-400" role="status">Không tìm thấy “${query}”${activeGroup ? ` trong ${activeGroup}` : ""}. Thử từ khoá ngắn hơn hoặc tên tiếng Anh.</p>`;
+  }
+
+  const row = (course, lesson, title, meta, text) => `
+    <a href="${lessonHash(course, lesson)}" class="result" style="--accent: ${accentFor(course.category)}">
+      <span class="icon-tile icon-tile-sm shrink-0"><i data-lucide="${course.icon}" class="w-[18px] h-[18px]" stroke-width="1.75"></i></span>
+      <span class="min-w-0">
+        <span class="result-title">${highlight(title, match)}</span>
+        <span class="result-meta">${meta}</span>
+        <span class="result-text">${highlight(text, match)}</span>
+      </span>
+    </a>`;
+
+  const section = (label, rows) => rows.length ? `
+    <section>
+      <h3 class="group-title">${label}<span>${rows.length} kết quả</span></h3>
+      <div class="space-y-2.5">${rows.join('')}</div>
+    </section>` : "";
+
+  return section("Bài học", lessons.map(({ course, lesson, snippet }) =>
+      row(course, lesson, lesson.title, `${course.title} · Bài ${lesson.num} · ${lesson.badge}`, snippet)))
+    + section("Chủ đề", courses.map(c => row(c, null, c.title, `${c.category} · ${c.lessons.length} bài · ${c.badge}`, c.description)));
 }
 
 function renderFilterTabs() {
@@ -112,18 +219,16 @@ function renderFilterTabs() {
 
   // Dựng một lần; các lần sau chỉ đổi trạng thái để indicator trượt mượt
   if (!container.dataset.built) {
-    // Tab lấy từ badge của các course, theo thứ tự xuất hiện
-    const badges = [...new Set(coursesRepository.map(c => c.badge))];
-    const tabs = [{ label: "Tất cả", value: "" }, ...badges.map(b => ({ label: b, value: b }))];
+    const tabs = [{ label: "Tất cả", value: "", count: orderedCourses.length },
+      ...courseGroups.map(g => ({ label: g.name, value: g.name, count: g.courses.length }))];
 
     container.innerHTML = `<span class="segmented-indicator" aria-hidden="true"></span>` + tabs.map(t => {
-      const count = t.value ? coursesRepository.filter(c => c.badge === t.value).length : coursesRepository.length;
-      return `<button role="tab" data-badge="${t.value}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">${t.label}<span class="font-mono text-[10px] ml-1.5 opacity-50">${count}</span></button>`;
+      return `<button role="tab" data-group="${t.value}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">${t.label}<span class="font-mono text-[10px] ml-1.5 opacity-50">${t.count}</span></button>`;
     }).join('');
 
     container.querySelectorAll("button").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeBadge = btn.dataset.badge;
+        activeGroup = btn.dataset.group;
         renderHomeView();
       });
     });
@@ -142,7 +247,7 @@ function updateFilterIndicator(animate) {
   const indicator = container.querySelector(".segmented-indicator");
   let activeBtn = null;
   container.querySelectorAll("button").forEach(btn => {
-    const active = btn.dataset.badge === activeBadge;
+    const active = btn.dataset.group === activeGroup;
     if (active) activeBtn = btn;
     btn.setAttribute("aria-selected", String(active));
     btn.classList.toggle("text-slate-900", active);
@@ -159,18 +264,28 @@ function updateFilterIndicator(animate) {
   if (!animate) { void indicator.offsetWidth; indicator.style.transition = ""; }
 }
 
-export function openCourse(courseId) {
-  const course = coursesRepository.find(c => c.id === courseId);
-  if (!course) return;
-
-  currentCourseId = courseId;
-  currentLessonId = course.lessons[0]?.id || "";
-
-  document.getElementById("home-view")?.classList.add("hidden");
+function showLesson(course, lesson) {
+  const homeView = document.getElementById("home-view");
+  if (isHomeVisible() && homeView) homeScroll = homeView.scrollTop;
+  homeView?.classList.add("hidden");
   document.getElementById("course-detail-view")?.classList.remove("hidden");
+  setMobileSearchOpen(false);
+  document.getElementById("search-input")?.blur();
 
+  // Nút trở về giữ lại kết quả tìm kiếm nếu có
+  const back = document.getElementById("back-home-link");
+  if (back) {
+    back.href = homeHash(searchQuery);
+    back.querySelector("span").textContent = searchQuery.trim() ? "Trở về kết quả tìm kiếm" : "Trở về Trang chủ";
+  }
+
+  currentCourseId = course.id;
+  currentLessonId = lesson?.id || "";
+  // Chuyển tới bài nằm trong phần đang gập thì mở phần đó ra
+  if (lesson) sectionOpen.delete(`${course.id}/${lesson.section || "Khác"}`);
+  document.title = `${lesson ? `${lesson.title} · ` : ""}${course.title} · ${SITE_TITLE}`;
   renderSidebarLessons();
-  selectLesson(currentLessonId);
+  renderLesson(course, lesson);
 }
 
 export function renderSidebarLessons() {
@@ -186,31 +301,88 @@ export function renderSidebarLessons() {
   const iconElem = document.getElementById("sidebar-course-icon");
   if (iconElem) iconElem.innerHTML = `<i data-lucide="${course.icon}" class="w-[18px] h-[18px]" stroke-width="1.75"></i>`;
 
-  container.innerHTML = course.lessons.map(lesson => {
-    const active = lesson.id === currentLessonId;
-    return `
-    <button onclick="window.app.selectLesson('${lesson.id}')" id="lesson-btn-${lesson.id}" ${active ? 'aria-current="page"' : ''} class="lesson-item ${active ? 'is-active' : ''}">
+  const sections = lessonSections(course);
+  if (sections.length < 2) {
+    container.innerHTML = course.lessons.map(l => lessonItemHtml(course, l)).join('');
+  } else {
+    container.innerHTML = sections.map(({ name, lessons }) => {
+      const key = `${course.id}/${name}`;
+      const isCurrent = lessons.some(l => l.id === currentLessonId);
+      const open = sectionOpen.get(key) ?? (isCurrent || course.lessons.length <= COLLAPSE_FROM);
+      return `
+      <details class="lesson-section" data-key="${escapeHtml(key)}" ${open ? 'open' : ''}>
+        <summary><i data-lucide="chevron-right" class="w-4 h-4"></i>${name}<span>${lessons.length} bài</span></summary>
+        <div class="space-y-1">${lessons.map(l => lessonItemHtml(course, l)).join('')}</div>
+      </details>`;
+    }).join('');
+    container.querySelectorAll("summary").forEach(summary => {
+      const details = summary.parentElement;
+      // click chạy trước khi <details> đổi trạng thái
+      summary.addEventListener("click", () => sectionOpen.set(details.dataset.key, !details.open));
+    });
+  }
+
+  window.lucide?.createIcons();
+
+  // Danh sách dài: cuộn sidebar tới bài đang đọc
+  const item = container.querySelector(".is-active");
+  if (item) {
+    const list = container.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    if (box.top < list.top || box.bottom > list.bottom) container.scrollTop += box.top - list.top - list.height / 3;
+  }
+}
+
+// Gom các bài liền nhau có cùng `section` (không bắt buộc) thành một phần
+function lessonSections(course) {
+  const sections = [];
+  for (const lesson of course.lessons) {
+    const name = lesson.section || "Khác";
+    if (sections.at(-1)?.name !== name) sections.push({ name, lessons: [] });
+    sections.at(-1).lessons.push(lesson);
+  }
+  return sections;
+}
+
+function lessonItemHtml(course, lesson) {
+  const active = lesson.id === currentLessonId;
+  return `
+    <a href="${lessonHash(course, lesson)}" id="lesson-btn-${lesson.id}" ${active ? 'aria-current="page"' : ''} class="lesson-item ${active ? 'is-active' : ''}">
       <span class="lesson-num">${lesson.num}</span>
       <div class="flex-1 min-w-0">
         <p class="text-sm font-semibold leading-snug ${active ? 'text-slate-900 dark:text-zinc-50' : 'text-slate-700 dark:text-zinc-300'}">${lesson.title}</p>
         <p class="text-xs text-slate-500 dark:text-zinc-500 truncate mt-1">${lesson.badge}</p>
       </div>
-    </button>`;
-  }).join('');
-
-  window.lucide?.createIcons();
+    </a>`;
 }
 
-export function selectLesson(lessonId) {
-  currentLessonId = lessonId;
-  const course = coursesRepository.find(c => c.id === currentCourseId);
-  if (!course) return;
+// Nút bài trước / bài sau ở cuối bài
+function renderLessonPager(course, lesson) {
+  const pager = document.getElementById("lesson-pager");
+  if (!pager) return;
+  const at = course.lessons.indexOf(lesson);
+  const link = (target, label, icon, cls) => target ? `
+    <a href="${lessonHash(course, target)}" class="pager-link ${cls}">
+      <i data-lucide="${icon}" class="w-5 h-5 shrink-0" stroke-width="1.75"></i>
+      <span class="min-w-0"><span class="pager-label">${label}</span><span class="pager-title">${target.title}</span></span>
+    </a>` : "";
+  pager.innerHTML = lesson
+    ? link(course.lessons[at - 1], "Bài trước", "arrow-left", "is-prev") + link(course.lessons[at + 1], "Bài sau", "arrow-right", "is-next")
+    : "";
+  pager.classList.toggle("hidden", !pager.innerHTML);
+}
 
-  const lesson = course.lessons.find(l => l.id === lessonId);
+function renderLesson(course, lesson) {
   const contentContainer = document.getElementById("lesson-content");
-  if (!lesson || !contentContainer) return;
+  if (!contentContainer) return;
+  renderLessonPager(course, lesson);
+  if (!lesson) { // chủ đề chưa có bài nào
+    document.getElementById("lesson-breadcrumb")?.replaceChildren();
+    document.getElementById("lesson-meta")?.replaceChildren();
+    contentContainer.innerHTML = `<p class="text-slate-500 dark:text-zinc-400">Chủ đề này đang được biên soạn.</p>`;
+    return;
+  }
 
-  renderSidebarLessons();
   contentContainer.innerHTML = lesson.content;
   renderLessonChrome(course, lesson, contentContainer);
   enhanceCodeBlocks(contentContainer);
@@ -225,8 +397,8 @@ function renderLessonChrome(course, lesson, contentContainer) {
     const sep = `<span class="text-slate-300 dark:text-zinc-700">/</span>`;
     const link = "hover:text-slate-900 dark:hover:text-zinc-200";
     crumb.innerHTML = `
-      <a href="#" onclick="window.app.navigateToHome(); return false;" class="${link}">Trang chủ</a>${sep}
-      <a href="#" onclick="window.app.selectLesson('${course.lessons[0].id}'); return false;" class="${link}">${course.title}</a>${sep}
+      <a href="#/" class="${link}">Trang chủ</a>${sep}
+      <a href="${lessonHash(course, course.lessons[0])}" class="${link}">${course.title}</a>${sep}
       <span class="text-slate-700 dark:text-zinc-300 truncate max-w-[60vw]">${lesson.title}</span>`;
   }
 
@@ -301,10 +473,6 @@ function guessCodeLabel(code) {
   return "Code";
 }
 
-export function navigateToHome() {
-  renderHomeView();
-}
-
 export function toggleTheme() {
   const isDark = document.documentElement.classList.toggle("dark");
   try {
@@ -333,15 +501,6 @@ function closeSidebarOnMobile() {
   if (window.matchMedia("(min-width: 768px)").matches) return;
   document.getElementById("course-sidebar")?.classList.add("-translate-x-full");
 }
-
-// Bind các hàm điều hướng vào object window.app
-window.app = {
-  openCourse,
-  selectLesson,
-  navigateToHome,
-  toggleTheme,
-  toggleSidebar
-};
 
 // Khởi chạy khi DOM sẵn sàng
 if (document.readyState === "loading") {

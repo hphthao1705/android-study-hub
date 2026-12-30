@@ -23,7 +23,7 @@ LEVELS = {"Chuyên Sâu", "Thực Chiến", "Mẹo Hay"}
 # Generic openers that make a lesson title long without saying more
 WEAK_OPENERS = ("cấu hình &", "cấu hình và", "cách ", "giới thiệu về", "tìm hiểu")
 
-FIELD = re.compile(r'^\s*(id|num|badge|title|description|category|status):\s*"((?:[^"\\]|\\.)*)"', re.M)
+FIELD = re.compile(r'^\s*(id|num|section|badge|title|description|category|status):\s*"((?:[^"\\]|\\.)*)"', re.M)
 
 
 def norm(text):
@@ -50,6 +50,7 @@ def parse(path):
 def main():
     theme = open("js/data/category-theme.js", encoding="utf-8").read()
     accents = set(re.findall(r'^\s*"([^"]+)":\s*"#', theme, re.M))
+    grouped = set(re.findall(r'"([^"]+)"', theme.split("CATEGORY_GROUPS = [")[1].split("];")[0]))
 
     errors, warnings = [], []
     for path in sorted(glob.glob("js/courses/*.js")):
@@ -58,7 +59,9 @@ def main():
             where = f"{path} · course {c['id']}"
             cat = c["category"]
             if cat not in accents:
-                errors.append(f"{where}: category '{cat}' has no glow color in CATEGORY_ACCENTS")
+                errors.append(f"{where}: category '{cat}' has no color in CATEGORY_ACCENTS")
+            if cat not in grouped:
+                errors.append(f"{where}: category '{cat}' is not in any CATEGORY_GROUPS group (it would land in 'Khác')")
             if len(cat) > CATEGORY_MAX_CHARS or len(cat.split()) > CATEGORY_MAX_WORDS:
                 errors.append(f"{where}: category '{cat}' is longer than {CATEGORY_MAX_WORDS} words / {CATEGORY_MAX_CHARS} chars")
             if len(c.get("title", "").split()) > COURSE_TITLE_MAX_WORDS:
@@ -69,6 +72,14 @@ def main():
             if c.get("badge") not in LEVELS:
                 errors.append(f"{where}: course badge '{c.get('badge')}' must be one of {sorted(LEVELS)}")
             course_title_words = set(norm(c.get("title", "")).split()) - {"and", "google", "play"}
+
+        names = [l.get("section") for l in lessons]
+        if any(names):
+            if not all(names):
+                errors.append(f"{path}: some lessons have a section and some do not; give every lesson one")
+            starts = [n for i, n in enumerate(names) if i == 0 or n != names[i - 1]]
+            for n in sorted({n for n in starts if n and starts.count(n) > 1}):
+                errors.append(f"{path}: section '{n}' is split; keep its lessons next to each other")
 
         for l in lessons:
             title, badge = l.get("title", ""), l.get("badge", "")

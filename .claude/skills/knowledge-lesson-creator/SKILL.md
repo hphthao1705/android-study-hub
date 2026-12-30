@@ -9,12 +9,12 @@ Turn raw material from the user into **one** short, scannable Vietnamese lesson 
 
 ## Where lessons live
 
-- `js/courses/<course>.js`: one module per course. It exports a course object (`id`, `title`, `category`, `icon`, `badge`, `description`, `lessons: [...]`; `icon` is a [Lucide](https://lucide.dev/icons) icon name such as `database`, and `badge` also drives the home page filter tabs) and defines local helpers at the top: `header`, `sectionTitle`, `card`, `text`, `code`, `inlineCode`.
+- `js/courses/<course>.js`: one module per course. It exports a course object (`id`, `title`, `category`, `icon`, `badge`, `description`, `lessons: [...]`; `icon` is a [Lucide](https://lucide.dev/icons) icon name such as `database`, `badge` is the content-level tag on the card, and `category` decides the home page group) and defines local helpers at the top: `header`, `sectionTitle`, `card`, `text`, `code`, `inlineCode`.
 - `js/data/courses-repository.js`: imports and lists every course. A new course must be added here.
 - `images/<course-id>/`: screenshots for that course.
 - `README.md`: the course table (one row per course, listing its topics) and the project-structure tree.
 
-Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits. A new category must follow the rules below and get its own color in `js/data/category-theme.js`.
+Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits. A new category must follow the rules below and get its own color in `js/data/category-theme.js`, plus a home page group in `CATEGORY_GROUPS`. Lesson and course `id`s are part of shared links (`#/<courseId>/<lessonId>`), so never change an existing one.
 
 ## Naming conventions
 
@@ -27,6 +27,7 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
 | Category | English, 1 to 3 words, at most 18 characters, Title Case, `&` allowed. A broad field, not a product. Needs an entry in `CATEGORY_ACCENTS` with a hue no other category uses. | `Concurrency`, `Media & Streaming` |
 | Lesson `title` | **Short name: at most 25 characters** (one line in the sidebar). Vietnamese, sentence case: capitalize only the first word, proper nouns and technical terms. Same text in `title` and `header(...)`. See "Short lesson titles" below. | `Đặt giá khi test`, `Webhook RTDN` |
 | Lesson `badge` | Short English group tag (at most ~16 characters), identical to the tag in `header(...)`. A broader group than the title: never the title itself, a translation of it, the category, or a level word. | `QC Testing`, `Backend`, `Security` |
+| Lesson `section` | Optional. Names a collapsible sidebar part, 1 to 3 words. Use it once a course has about 8 lessons: then every lesson in the course needs one, and lessons of a section must be next to each other. | `Flow`, `Giá & test mua` |
 | Lesson order | The order a reader would do things in (e.g. name the build before uploading it). Renumber `num` and `header(...)` when reordering. | |
 
 ## Short lesson titles
@@ -59,7 +60,7 @@ Run this from the repo root after adding or renaming a lesson, course or categor
 python .claude/skills/knowledge-lesson-creator/scripts/check_names.py
 ```
 
-It checks lesson title length and form, badge overlap, course description length (home card), course badge level, and that every category is short and has a glow color.
+It checks lesson title length and form, badge overlap, course description length (home card), course badge level, and that every category is short and has a color and a home page group.
 
 ## Steps
 
@@ -69,13 +70,14 @@ It checks lesson title length and form, badge overlap, course description length
 
 2. **Pick the course**
    - Add the lesson to the existing course that matches the topic. Read that file first and copy its helpers and markup style exactly.
-   - Only create a new course when nothing fits. Then copy the helper block from a similar course, pick a Lucide `icon` name and reuse an existing `badge` where one fits (each distinct badge becomes a filter tab); if the course introduces a new `category`, add its color to `CATEGORY_ACCENTS` in `js/data/category-theme.js` (otherwise it falls back to indigo), register it in `courses-repository.js`, and add it to both README sections.
+   - Only create a new course when nothing fits. Then copy the helper block from a similar course, pick a Lucide `icon` name and reuse an existing `badge` where one fits; if the course introduces a new `category`, add its color to `CATEGORY_ACCENTS` in `js/data/category-theme.js` (otherwise it falls back to indigo) and put it in one of the `CATEGORY_GROUPS` there (otherwise it lands in "Khác"), register it in `courses-repository.js`, and add it to both README sections.
 
 3. **Write the lesson object** (append to `lessons`, next `num`, zero-padded):
    ```js
    {
      id: "kebab-case-id",
      num: "03",
+     section: "Flow",              // only if the course already uses sections
      badge: "Git",                 // short tag
      title: "Git revert",          // very short, plain, lowercase after the first word
      desc: "One sentence: what the reader will be able to do.",

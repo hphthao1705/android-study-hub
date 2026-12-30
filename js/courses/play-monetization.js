@@ -30,6 +30,7 @@ export const playMonetizationCourse = {
     {
       id: "monetization-models",
       num: "01",
+      section: "Nền tảng",
       badge: "Fundamentals",
       title: "3 mô hình kiếm tiền",
       desc: "App Pricing (Paid App), One-time Products (Consumable / Non-consumable) và Subscriptions: bản chất, cơ chế và ràng buộc kỹ thuật.",
@@ -231,6 +232,7 @@ export const playMonetizationCourse = {
     {
       id: "play-console-vs-gcp",
       num: "02",
+      section: "Nền tảng",
       badge: "Console Setup",
       title: "Play Console vs GCP",
       desc: "Phân định vai trò giữa Google Play Console và Google Cloud Platform (GCP), và khi nào mới cần đụng đến GCP (Server-side Receipt Validation).",
@@ -395,6 +397,7 @@ export const playMonetizationCourse = {
     {
       id: "pricing-during-testing",
       num: "03",
+      section: "Giá & test mua",
       badge: "QC Testing",
       title: "Đặt giá khi test",
       desc: "Có nên đặt giá tạm cho QC test rồi sửa lại trước Go-live? One-time product thì được, Subscription thì không nên. License Testing và cách làm chuẩn.",
@@ -572,6 +575,7 @@ val params = BillingFlowParams.ProductDetailsParams.newBuilder()
     {
       id: "multi-quantity-limit",
       num: "04",
+      section: "Giá & test mua",
       badge: "Pricing",
       title: "Cảnh báo Multi-quantity",
       desc: "Thông báo trong bảng Availability and pricing không giới hạn số lần mua, mà chỉ tắt ô chọn số lượng (x2, x5) trong một lần thanh toán khi đơn giá vượt ngưỡng ~100 USD.",
@@ -689,6 +693,7 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "non-consumable-test-errors",
       num: "05",
+      section: "Giá & test mua",
       badge: "QC Testing",
       title: "Lỗi mua Non-consumable",
       desc: "ITEM_ALREADY_OWNED (7), ITEM_UNAVAILABLE (4), DEVELOPER_ERROR (5): nguyên nhân thường gặp khi test gói mua 1 lần trên Internal/Closed testing và cách xử lý từng lỗi.",
@@ -814,6 +819,7 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "refund-test-order",
       num: "06",
+      section: "Giá & test mua",
       badge: "QC Testing",
       title: "Refund đơn test",
       desc: "Refund đơn License testing có mất tiền không? Ý nghĩa từng trường trên màn hình Refund order, vì sao phải tích Remove entitlement, và khi nào refund mà không thu hồi quyền.",
@@ -933,6 +939,7 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "rtdn-webhook-setup",
       num: "07",
+      section: "Subscription",
       badge: "Backend",
       title: "Webhook RTDN",
       desc: "Real-time Developer Notifications: Google Play đẩy sự kiện mua / gia hạn / hủy / refund qua Cloud Pub/Sub về webhook backend. Cách setup Topic, Push Subscription, liên kết Play Console và checklist kiểm tra.",
@@ -1130,6 +1137,7 @@ billingClient.consumeAsync(params) { result, _ -&gt; /* ... */ }</code></pre>
     {
       id: "retention-offer-setup",
       num: "08",
+      section: "Subscription",
       badge: "Subscription",
       title: "Retention Offer",
       desc: "Hiện ưu đãi ngay khi khách bấm hủy gói trên Google Play: gắn offer vào base plan đang bán, chọn Cohort-level, cấu hình User criteria, Offer criteria, Phases, hạn chế lạm dụng và xử lý RTDN ở backend.",

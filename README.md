@@ -16,7 +16,7 @@
 
 - **Zero-Dependency Architecture:** Pure Vanilla JS, HTML5, and Tailwind CSS (CDN). No Webpack, Vite, or Node.js runtime required.
 - **Deep-Dive Engineering:** Covers low-level mechanics (CPS, State Machines, LL-HLS, Hardware TEE DRM, ART JIT escape analysis).
-- **Interactive SPA Experience:** Dual-view system (Dashboard Grid & Dedicated Reader) with instant client-side keyword search.
+- **Interactive SPA Experience:** Dual-view system (Dashboard Grid & Dedicated Reader) with shareable lesson links (`#/<courseId>/<lessonId>`) and accent-insensitive full-text search across every lesson.
 - **Pluggable Course System:** Modular repository pattern (`window.coursesRepository`) allowing independent lesson files without bloat.
 - **Developer UX:** Native dark/light mode toggle with state persistence and typography optimized for code tracing.
 
@@ -47,10 +47,11 @@ android-study-hub/
 ├── css/
 ├── images/                    # Lesson screenshots (per course)
 └── js/
-    ├── app.js                     # SPA logic: dashboard, reader, search, theme
+    ├── app.js                     # SPA logic: routing, dashboard, reader, theme
+    ├── search.js                  # Full-text lesson search
     ├── data/
     │   ├── courses-repository.js  # Registers every course shown on the dashboard
-    │   └── category-theme.js      # Accent color per category
+    │   └── category-theme.js      # Accent color and home page group per category
     └── courses/
         ├── coroutines-flow.js     # Kotlin Coroutines & Flow
         ├── room-database.js       # Room Database & SQLite Architecture

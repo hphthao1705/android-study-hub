@@ -9,6 +9,7 @@ export const coroutinesCourse = {
     {
       id: "cps-decompile-jit",
       num: "01",
+      section: "Coroutines",
       badge: "Bytecode",
       title: "CPS & COROUTINE_SUSPENDED",
       desc: "Continuation Passing Style, Virtual Program Counter, Sentinel Value & Escape Analysis.",
@@ -127,6 +128,7 @@ Object fetchUser(String id, Continuation \\$completion) {
     {
       id: "label-bitmasking",
       num: "02",
+      section: "Coroutines",
       badge: "State Machine",
       title: "Biến label & bitmasking",
       desc: "Virtual Program Counter, Tái sử dụng đối tượng Heap & Cơ chế phòng chống hỏng trạng thái đệ quy.",
@@ -237,6 +239,7 @@ public final Object invokeSuspend(Object result) {
     {
       id: "coroutine-context",
       num: "03",
+      section: "Coroutines",
       badge: "Threading",
       title: "CoroutineContext & luồng",
       desc: "Monoid Pattern, CombinedContext Tree, CoroutineScheduler, Work-Stealing, CPU_PERMIT & Starvation Prevention.",
@@ -317,6 +320,7 @@ public final Object invokeSuspend(Object result) {
     {
       id: "flow-on-boundaries",
       num: "04",
+      section: "Flow",
       badge: "Context Safety",
       title: "Toán tử flowOn",
       desc: "Ranh giới Upstream, bản chất ChannelFlowOperator, giải mã 2 tầng crash khi bọc withContext quanh emit và Context Fusion.",
@@ -368,6 +372,7 @@ public final Object invokeSuspend(Object result) {
     {
       id: "exception-transparency",
       num: "05",
+      section: "Flow",
       badge: "Error Handling",
       title: "Exception Transparency",
       desc: "Flow Invariant, SafeCollector under-the-hood, thảm họa nuốt lỗi hạ lưu & ranh giới bất biến của toán tử .catch.",
@@ -412,6 +417,7 @@ public final Object invokeSuspend(Object result) {
     {
       id: "flow-advanced-backpressure",
       num: "06",
+      section: "Flow",
       badge: "Reactive Flow",
       title: "Backpressure & operators",
       desc: "Bản chất Backpressure qua suspend, Buffer Overflow, Flattening (Concat/Merge/Latest) và Throttling.",
@@ -458,6 +464,7 @@ public final Object invokeSuspend(Object result) {
     {
       id: "compose-lifecycle-collection",
       num: "07",
+      section: "Flow",
       badge: "Lifecycle",
       title: "Flow trong Compose",
       desc: "collectAsStateWithLifecycle, repeatOnLifecycle, cạm bẫy Deadlock tuần tự & bí mật 5000ms.",
@@ -492,6 +499,7 @@ public final Object invokeSuspend(Object result) {
     {
       id: "channels-concurrency-select",
       num: "08",
+      section: "Channels",
       badge: "CSP",
       title: "Channels & select",
       desc: "Triết lý CSP, Buffer Types, Pipelines, Fan-in/Fan-out, Atomic Multiplexing và so sánh Channel vs Flow.",

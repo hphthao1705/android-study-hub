@@ -17,3 +17,19 @@ export const FALLBACK_ACCENT = "#6F7FC4";
 export function accentFor(category) {
   return CATEGORY_ACCENTS[category] || FALLBACK_ACCENT;
 }
+
+// Mảng kiến thức trên trang chủ (tab lọc và các nhóm thẻ), theo thứ tự hiển thị.
+// Category chưa xếp vào mảng nào sẽ nằm ở "Khác".
+export const CATEGORY_GROUPS = [
+  { name: "Kotlin & Data", categories: ["Concurrency", "Persistence", "Architecture & DI"] },
+  { name: "UI & Media", categories: ["UI & Graphics", "Media & Streaming"] },
+  { name: "Google Play", categories: ["Monetization", "Build & Release"] },
+  { name: "Tools & AI", categories: ["AI Tools", "Developer Tools"] },
+];
+
+const OTHER_GROUP = "Khác";
+export const GROUP_NAMES = [...CATEGORY_GROUPS.map(g => g.name), OTHER_GROUP];
+
+export function groupFor(category) {
+  return CATEGORY_GROUPS.find(g => g.categories.includes(category))?.name || OTHER_GROUP;
+}
