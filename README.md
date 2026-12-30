@@ -50,7 +50,7 @@ android-study-hub/
     ├── app.js                     # SPA logic: dashboard, reader, search, theme
     ├── data/
     │   ├── courses-repository.js  # Registers every course shown on the dashboard
-    │   └── category-theme.js      # Glow color per category
+    │   └── category-theme.js      # Accent color per category
     └── courses/
         ├── coroutines-flow.js     # Kotlin Coroutines & Flow
         ├── room-database.js       # Room Database & SQLite Architecture

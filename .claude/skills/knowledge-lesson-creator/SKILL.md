@@ -14,7 +14,7 @@ Turn raw material from the user into **one** short, scannable Vietnamese lesson 
 - `images/<course-id>/`: screenshots for that course.
 - `README.md`: the course table (one row per course, listing its topics) and the project-structure tree.
 
-Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits. A new category must follow the rules below and get its own glow color in `js/data/category-theme.js`.
+Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, AI Tools, Monetization, Build & Release, Developer Tools. Reuse one when it fits. A new category must follow the rules below and get its own color in `js/data/category-theme.js`.
 
 ## Naming conventions
 
@@ -69,7 +69,7 @@ It checks lesson title length and form, badge overlap, course description length
 
 2. **Pick the course**
    - Add the lesson to the existing course that matches the topic. Read that file first and copy its helpers and markup style exactly.
-   - Only create a new course when nothing fits. Then copy the helper block from a similar course, pick a Lucide `icon` name and reuse an existing `badge` where one fits (each distinct badge becomes a filter tab); if the course introduces a new `category`, add its glow color to `CATEGORY_ACCENTS` in `js/data/category-theme.js` (otherwise it falls back to indigo), register it in `courses-repository.js`, and add it to both README sections.
+   - Only create a new course when nothing fits. Then copy the helper block from a similar course, pick a Lucide `icon` name and reuse an existing `badge` where one fits (each distinct badge becomes a filter tab); if the course introduces a new `category`, add its color to `CATEGORY_ACCENTS` in `js/data/category-theme.js` (otherwise it falls back to indigo), register it in `courses-repository.js`, and add it to both README sections.
 
 3. **Write the lesson object** (append to `lessons`, next `num`, zero-padded):
    ```js
@@ -102,7 +102,7 @@ It checks lesson title length and form, badge overlap, course description length
 
 4. **Markup building blocks** (copy from the course file; these are the ones in use):
    - The page itself renders the breadcrumb and the chips row (`Chuyên Đề <num>`, lesson `badge`, reading time) from the lesson object, so `header(...)` only outputs the title and subtitle. Never hard-code those chips in `content`.
-   - Shared classes, styled in `css/styles.css` with the course's category color (`--accent`): `lesson-header`, `lesson-title`, `lesson-subtitle`, `section-title`, `section-num`, `lesson-card` (glass card: use `${card}`). Do not use per-course Tailwind colours for these.
+   - Shared classes, styled in `css/styles.css` and `css/garden.css` with the course's category color (`--accent`): `lesson-header`, `lesson-title`, `lesson-subtitle`, `section-title`, `section-num`, `lesson-card` (glass card: use `${card}`). Do not use per-course Tailwind colours for these.
    - Text: `<p class="${text}">`, lists `<ul class="list-disc pl-5 space-y-1.5 ${text}">` / `<ol class="list-decimal ...">`.
    - Code block: `<pre class="${code}"><code>...</code></pre>`. The app wraps every `<pre>` in a frame with a label and a Copy button; the label is guessed (Terminal, PowerShell, Kotlin, Gradle, JSON, XML...). Override it with `<pre data-label="Kotlin · Room setup">`. Inline: `<code class="${inlineCode}">...</code>` (styled globally).
    - Tip / warning callout:

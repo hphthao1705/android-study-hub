@@ -1,0 +1,241 @@
+/* ===== Giao diện "Garden": thẻ phẳng bo lớn, hoa, màu theo category =====
+   Kiểu dáng dùng chung cho hai theme; chỉ bảng biến dưới đây là khác nhau.
+   Tiền tố html:root để thắng các class dark:* của Tailwind.
+   Class slate-* và zinc-* của Tailwind trỏ vào --slate-* / --zinc-* (xem tailwind.config trong index.html). */
+
+/* Light: nền kem, chữ xanh rừng */
+html:root {
+  color-scheme: light;
+  --paper: #faf6eb;
+  --ink: #25301f;
+  --ink-soft: #4c5842;
+  --leaf: #3b7e4e;
+  --leaf-deep: #2c6140;
+  --mint: #dff0e4;
+  --line: rgba(37, 48, 31, 0.1);
+  --line-strong: rgba(37, 48, 31, 0.22);
+  --surface: #fff;
+  --field: #faf6eb;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --shadow: rgba(37, 48, 31, 0.16);
+  --active-bg: #25301f;
+  --active-ink: #faf6eb;
+  --code-bg: #25301f;
+  --chip-ink: #2c6140;
+  --tint: 32%; /* lượng màu category pha vào --surface */
+  --hill: #8fc79a;
+  --stem: #2c6140;
+  --nav-space: 88px; /* chỗ chừa cho thanh nav nổi */
+
+  --slate-50: 250 246 235;
+  --slate-100: 243 238 223;
+  --slate-200: 232 227 211;
+  --slate-300: 205 203 184;
+  --slate-400: 112 121 100;
+  --slate-500: 94 105 84;
+  --slate-600: 76 88 66;
+  --slate-700: 58 70 50;
+  --slate-800: 46 58 39;
+  --slate-900: 37 48 31;
+  --slate-950: 24 32 20;
+}
+
+/* Dark: vườn ban đêm. Class dark:* trong HTML dùng zinc, nên zinc được đổi sang tông xanh rừng */
+html:root.dark {
+  color-scheme: dark;
+  --paper: #141a12;
+  --ink: #f3eedf;
+  --ink-soft: #b3baa4;
+  --leaf: #8fc79a;
+  --leaf-deep: #a9d8b3;
+  --mint: #293424;
+  --line: rgba(250, 246, 235, 0.1);
+  --line-strong: rgba(250, 246, 235, 0.24);
+  --surface: #1e271a;
+  --field: #293424;
+  --nav-bg: rgba(30, 39, 26, 0.92);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --active-bg: #f5b82e;
+  --active-ink: #141a12;
+  --code-bg: #0e130c;
+  --chip-ink: #a9d8b3;
+  --tint: 25%;
+  --hill: #35553c;
+  --stem: #4b8a5b;
+
+  --slate-50: 250 246 235;
+  --slate-100: 243 238 223;
+  --slate-200: 227 223 205;
+  --slate-300: 205 207 187;
+  --slate-400: 179 186 164;
+  --slate-500: 150 159 135;
+  --slate-600: 95 107 84;
+  --slate-700: 67 79 59;
+  --slate-800: 51 64 45;
+  --slate-900: 14 19 12;
+  --slate-950: 14 19 12;
+
+  --zinc-50: 250 246 235;
+  --zinc-100: 243 238 223;
+  --zinc-200: 227 223 205;
+  --zinc-300: 205 207 187;
+  --zinc-400: 179 186 164;
+  --zinc-500: 150 159 135;
+  --zinc-600: 95 107 84;
+  --zinc-700: 67 79 59;
+  --zinc-800: 51 64 45;
+  --zinc-900: 30 39 26;
+  --zinc-950: 14 19 12;
+}
+
+html:root body { font-family: 'Inter', sans-serif; background: var(--paper); color: var(--ink); }
+html:root ::selection { background: color-mix(in srgb, #f5b82e 38%, var(--paper)); }
+html:root :focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+html:root .custom-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); }
+html:root .custom-scroll::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink) 38%, transparent); }
+
+/* ----- Thanh nav nổi ----- */
+html:root .site-header {
+  position: absolute; top: 14px; left: 16px; right: 16px; height: 58px; max-width: 1100px; margin: 0 auto;
+  padding: 0 10px 0 18px; border: 0; border-radius: 28px;
+  background: var(--nav-bg); box-shadow: 0 12px 34px color-mix(in srgb, var(--shadow) 65%, transparent);
+}
+/* Trang bài học: nav trải hết chiều ngang để thẳng mép với sidebar */
+html:root body:has(#course-detail-view:not(.hidden)) .site-header { max-width: none; }
+html:root .site-header h1 {
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ink);
+}
+html:root #search-input { background: var(--field); border-color: transparent; color: var(--ink); padding-top: .55rem; padding-bottom: .55rem; }
+html:root #search-input::placeholder { color: rgb(var(--slate-400)); }
+html:root #search-input:focus { border-color: var(--leaf); }
+html:root #theme-toggle-btn { width: 38px; height: 38px; background: var(--active-bg); border-color: var(--active-bg); color: var(--active-ink); }
+html:root #theme-toggle-btn:hover { filter: brightness(1.12); }
+
+/* ----- Trang chủ ----- */
+html:root #home-view { padding-top: var(--nav-space); padding-bottom: 5rem; }
+html:root .home-hero { text-align: center; padding-top: clamp(1.5rem, 5vh, 3.5rem); }
+html:root .home-hero h2 {
+  font-size: clamp(2.4rem, 1.3rem + 4.4vw, 4.5rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance;
+}
+html:root .hero-accent { color: var(--leaf); }
+html:root .home-hero p { max-width: 34rem; margin: 1rem auto 0; font-size: 1.075rem; line-height: 1.5; color: var(--ink-soft); text-wrap: balance; }
+
+/* Hoa mọc lên từ mép trên của lưới thẻ */
+.garden { display: none; }
+html:root .garden { display: block; position: absolute; bottom: 100%; width: 210px; height: auto; pointer-events: none; }
+html:root .garden-left { left: 12px; }
+html:root .garden-right { right: 12px; }
+.garden .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: garden-sway 6s ease-in-out infinite alternate; }
+.garden .sway:nth-of-type(2) { animation-duration: 7.5s; animation-delay: -3s; }
+.garden .sway:nth-of-type(3) { animation-duration: 5.2s; animation-delay: -1.5s; }
+@keyframes garden-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .garden .sway { animation: none; } }
+@media (max-width: 1099px) { html:root .garden { display: none; } }
+
+html:root .garden-hill { fill: var(--hill); }
+html:root .garden .stem { stroke: var(--stem); }
+
+/* Trăng sao: chỉ hiện ban đêm */
+.night-sky { display: none; }
+html:root.dark .night-sky { display: block; position: absolute; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; }
+@media (max-width: 1099px) { html:root.dark .night-sky { display: none; } }
+
+/* Bộ lọc: các viên rời, viên đang chọn nền xanh rừng */
+html:root .segmented { display: flex; width: max-content; margin: 0 auto; padding: 0; gap: 8px; background: none; border: 0; }
+html:root .segmented button {
+  padding: .6rem 1rem; border-radius: 14px; font-size: .84rem; font-weight: 500; color: var(--ink);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: color .2s, box-shadow .2s;
+}
+html:root .segmented button:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+html:root .segmented button[aria-selected="true"] { background: transparent; box-shadow: none; color: var(--active-ink); }
+html:root .segmented button span { opacity: .65; }
+html:root .segmented-indicator { top: 0; bottom: 0; border-radius: 14px; background: var(--active-bg); box-shadow: none; }
+
+/* Thẻ course */
+html:root .glass-card {
+  background: var(--surface); border-color: var(--line); border-radius: 24px; padding: 1.5rem; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none; transition: transform .25s, box-shadow .25s;
+}
+html:root .glass-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -10px var(--shadow); }
+html:root .glass-card h3 { font-size: 1.3rem; font-weight: 500; letter-spacing: -0.012em; margin-top: .4rem; }
+html:root .glass-card p { font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+html:root .accent-text { color: color-mix(in srgb, var(--accent) 60%, var(--ink)); }
+
+html:root .icon-tile {
+  color: var(--ink); border: 0; border-radius: 9999px; box-shadow: none;
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
+}
+html:root .accent-card:hover .icon-tile { transform: rotate(-8deg) scale(1.05); }
+
+/* ----- Trang bài học ----- */
+html:root #lesson-scroll { padding-top: var(--nav-space); }
+html:root #course-sidebar {
+  height: auto; margin: var(--nav-space) 0 16px 16px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+}
+html:root #course-sidebar > div { border-color: var(--line); }
+html:root #sidebar-course-title { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.012em; }
+@media (max-width: 767px) {
+  html:root #course-sidebar { top: 0; bottom: 0; max-width: calc(100vw - 32px); box-shadow: 0 24px 60px var(--shadow); }
+  html:root #course-sidebar.-translate-x-full { --tw-translate-x: calc(-100% - 90px); }
+}
+html:root #mobile-sidebar-toggle { border-radius: 14px; border-color: var(--line); padding: .6rem 1rem; color: var(--ink); }
+
+html:root .lesson-item { background: transparent; border-color: transparent; border-radius: 14px; }
+html:root .lesson-item:hover { background: var(--paper); }
+html:root .lesson-item p:first-child { font-weight: 500; }
+html:root .lesson-item.is-active { background: color-mix(in srgb, var(--accent) var(--tint), var(--surface)); }
+html:root .lesson-item.is-active::before { display: none; }
+html:root .lesson-item.is-active p { color: var(--ink); }
+html:root .lesson-num { border: 0; border-radius: 9999px; padding: 6px 7px; background: var(--paper); color: var(--ink-soft); }
+html:root .lesson-item.is-active .lesson-num { background: color-mix(in srgb, var(--surface) 80%, transparent); color: var(--ink); }
+
+html:root .chip { font-family: inherit; font-size: 13px; padding: 10px 14px; border-radius: 14px; background: var(--surface); border-color: var(--line); color: var(--ink); }
+html:root .chip-accent { border-color: transparent; background: color-mix(in srgb, var(--accent) var(--tint), var(--surface)); }
+
+html:root .lesson-header { border-color: var(--line); }
+html:root .lesson-title, html:root .lesson-prose h1 {
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.18; color: var(--ink); text-wrap: balance;
+}
+html:root .lesson-subtitle { font-size: 1.075rem; color: var(--ink-soft); }
+html:root .section-title { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.012em; color: var(--ink); }
+html:root .section-num {
+  width: 32px; height: 32px; border: 0; border-radius: 9999px; font-family: inherit; font-size: 13px;
+  color: var(--ink); background: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
+}
+html:root .lesson-card { background: var(--surface); border-radius: 20px; border-color: var(--line); box-shadow: none; }
+
+html:root .lesson-prose {
+  --prose-text: var(--ink-soft);
+  --prose-heading: var(--ink);
+  --prose-accent: var(--leaf-deep);
+  --prose-border: var(--line);
+  --prose-th-bg: var(--paper);
+}
+html:root .lesson-prose h2 { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.012em; }
+
+html:root #lesson-content :not(pre) > code { background: var(--mint); border-color: transparent; color: var(--chip-ink); }
+html:root .code-frame { border: 0; border-radius: 18px; background: var(--code-bg); }
+html:root .code-frame-head { padding: 10px 16px; color: rgba(250, 246, 235, 0.72); background: rgba(250, 246, 235, 0.06); border-color: rgba(250, 246, 235, 0.1); }
+html:root .code-copy { color: rgba(250, 246, 235, 0.72); }
+html:root .code-copy:hover { color: #fff; }
+html:root .code-copy.copied { color: #ffd469; }
+html:root #lesson-content .code-frame pre { color: #faf6eb; }
+html:root .lesson-prose table { background: var(--surface); }
+
+/* Light: màu nhấn -500/-600 của Tailwind hơi nhạt trên nền trắng/kem: dùng tông đậm hơn cho dễ đọc */
+html:not(.dark) #lesson-content :is(.text-amber-500, .text-amber-600) { color: #a8500a; }
+html:not(.dark) #lesson-content :is(.text-emerald-500, .text-emerald-600) { color: #04724f; }
+html:not(.dark) #lesson-content :is(.text-sky-500, .text-sky-600) { color: #0369a1; }
+html:not(.dark) #lesson-content .text-cyan-600 { color: #0e7490; }
+html:not(.dark) #lesson-content .text-teal-600 { color: #0f766e; }
+html:not(.dark) #lesson-content .text-rose-500 { color: #be123c; }
+html:not(.dark) #lesson-content .text-indigo-500 { color: #4f46e5; }
+html:root.dark #lesson-content .text-indigo-500 { color: #a5b4fc; }
+html:root #lesson-content .bg-slate-900 .text-red-500, html:root #lesson-content pre .text-red-500 { color: #f87171; }
+
+/* Hàng bộ lọc vẫn cuộn ngang được trên mobile, chỉ ẩn thanh cuộn */
+html:root .custom-scroll:has(> .segmented)::-webkit-scrollbar { display: none; }
+
+/* Chữ phụ trong khối code nền tối */
+html:root #lesson-content .bg-slate-900 :is(.text-slate-400, .text-slate-500) { color: rgba(250, 246, 235, 0.7); }
