@@ -43,7 +43,7 @@ const roomSeniorGuideLesson = {
             <td><code>NULL</code></td>
             <td>Giá trị rỗng / không tồn tại</td>
             <td><code>null</code> (<code>String?</code>, <code>Int?</code>)</td>
-            <td>Chiếm ít dung lượng nhất. Trong mệnh đề so sánh: <code>NULL = NULL</code> luôn trả về <code>false</code>.</td>
+            <td>Chiếm ít dung lượng nhất. <code>NULL = NULL</code> trả về <code>NULL</code>, không phải <code>true</code>, nên <code>WHERE col = NULL</code> không khớp dòng nào. Dùng <code>IS NULL</code>.</td>
           </tr>
           <tr>
             <td><code>INTEGER</code></td>
