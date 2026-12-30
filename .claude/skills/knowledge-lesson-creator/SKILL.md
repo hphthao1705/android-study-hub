@@ -25,14 +25,14 @@ Current categories: Concurrency, Persistence, Media & Streaming, UI & Graphics, 
 | Course `badge` | Content level only: `Chuyên Sâu` (internals, deep dive), `Thực Chiến` (hands-on, console/ops), `Mẹo Hay` (quick tips). | |
 | Course `status` | Optional. `"draft"` while a course has only placeholder lessons; the card then shows `Đang biên soạn`. Never use the badge for status. | |
 | Category | English, 1 to 3 words, at most 18 characters, Title Case, `&` allowed. A broad field, not a product. Needs an entry in `CATEGORY_ACCENTS` with a hue no other category uses. | `Concurrency`, `Media & Streaming` |
-| Lesson `title` | **Short name: at most 25 characters** (one line in the sidebar). Vietnamese, sentence case: capitalize only the first word, proper nouns and technical terms. Same text in `title` and `header(...)`. See "Short lesson titles" below. | `Đặt giá khi test`, `Webhook RTDN` |
-| Lesson `badge` | Short English group tag (at most ~16 characters), identical to the tag in `header(...)`. A broader group than the title: never the title itself, a translation of it, the category, or a level word. | `QC Testing`, `Backend`, `Security` |
+| Lesson `title` | **Short name: at most 25 characters** (one line in the sidebar). Vietnamese by default; use the standard English term when Vietnamese has no natural equivalent. Sentence case: capitalize only the first word, proper nouns and technical terms. Exactly the same text in `title` and `header(...)`. See "Short lesson titles" below. | `Đặt giá khi test`, `Git revert` |
+| Lesson `badge` | Always English, even when the title is Vietnamese: a group tag of 1 to 2 words (at most ~16 characters), identical to the tag in `header(...)`. A broader group than the title: never the title itself, a translation of it, the category, or a level word. | `QC Testing`, `Backend`, `Security` |
 | Lesson `section` | Optional. Names a collapsible sidebar part, 1 to 3 words. Use it once a course has about 8 lessons: then every lesson in the course needs one, and lessons of a section must be next to each other. | `Flow`, `Giá & test mua` |
 | Lesson order | The order a reader would do things in (e.g. name the build before uploading it). Renumber `num` and `header(...)` when reordering. | |
 
 ## Short lesson titles
 
-A lesson title names the topic only. Everything else goes to the subtitle (`header(...)` 4th argument) and `desc`.
+A lesson title names the topic only. Everything else goes to the subtitle (the `subtitle` argument of `header(num, tag, title, subtitle)`) and `desc`.
 
 - At most 25 characters. Aim for 2 to 4 words.
 - Do not list contents with `&`, `vs`, commas: keep the one or two key terms.
@@ -60,7 +60,9 @@ Run this from the repo root after adding or renaming a lesson, course or categor
 python .claude/skills/knowledge-lesson-creator/scripts/check_names.py
 ```
 
-It checks lesson title length and form, badge overlap, course description length (home card), course badge level, and that every category is short and has a color and a home page group.
+It checks lesson title length and form, badge overlap, course description length (home card), course badge level, that every category is short and has a color and a home page group, and that lesson sections are complete and not split.
+
+If the script is missing or Python is not available (for example in a chat or sandbox without the repo), check the names by hand against the table above and tell the user the script was not run. The same goes for the preview in step 8: name every check you could not run, and never report it as passed.
 
 ## Steps
 
@@ -78,8 +80,8 @@ It checks lesson title length and form, badge overlap, course description length
      id: "kebab-case-id",
      num: "03",
      section: "Flow",              // only if the course already uses sections
-     badge: "Git",                 // short tag
-     title: "Git revert",          // very short, plain, lowercase after the first word
+     badge: "Git",                 // English group tag, 1 to 2 words
+     title: "Git revert",          // standard term, so English; otherwise Vietnamese. Sentence case
      desc: "One sentence: what the reader will be able to do.",
      content: `
        <div class="space-y-8">
@@ -107,6 +109,7 @@ It checks lesson title length and form, badge overlap, course description length
    - Shared classes, styled in `css/styles.css` and `css/garden.css` with the course's category color (`--accent`): `lesson-header`, `lesson-title`, `lesson-subtitle`, `section-title`, `section-num`, `lesson-card` (glass card: use `${card}`). Do not use per-course Tailwind colours for these.
    - Text: `<p class="${text}">`, lists `<ul class="list-disc pl-5 space-y-1.5 ${text}">` / `<ol class="list-decimal ...">`.
    - Code block: `<pre class="${code}"><code>...</code></pre>`. The app wraps every `<pre>` in a frame with a label and a Copy button; the label is guessed (Terminal, PowerShell, Kotlin, Gradle, JSON, XML...). Override it with `<pre data-label="Kotlin · Room setup">`. Inline: `<code class="${inlineCode}">...</code>` (styled globally).
+   - Link to another lesson: `<a class="lesson-link" href="#/<course-id>/<lesson-id>">bài 03, Đặt giá khi test</a>`. Never write a bare "Chuyên Đề 03". When lessons are reordered, update the numbers in these links.
    - Tip / warning callout:
      ```html
      <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
@@ -127,22 +130,28 @@ It checks lesson title length and form, badge overlap, course description length
      Add `max-w-2xl mx-auto` to the img class for small or narrow screenshots.
    - Every image needs a meaningful Vietnamese `alt` and a `figcaption`.
    - With no screenshot, do not generate images. Add a diagram only when it really helps, as a small table or inline SVG using the same Tailwind colours.
-   - Screenshots often show emails, names or internal URLs. Point these out to the user before committing: the site is public on Netlify.
+   - Screenshots often show emails, names or internal URLs. See the checklist in step 9.
 
 6. **Escaping inside the template literal**
    - Backslashes must be doubled (`D:\\`, `"$env:ProgramFiles\\GitHub CLI"`).
    - Write `<` and `>` in code as `&lt;` `&gt;`.
-   - Never leave a literal `${` or backtick in lesson text: escape it as `\${` or `` \` ``.
+   - In text and code the reader sees, escape a literal `${` as `\${` and a backtick as `` \` `` (for example a Kotlin string template: `"Hello \${name}"`).
+   - Do not escape the template's own interpolations: `${header(...)}`, `${sectionTitle(...)}`, `${card}`, `${text}`, `${code}`, `${inlineCode}` must stay as they are, or the page prints them as plain text.
 
 7. **Update docs**
-   - `README.md`: append the new topic to the course's row in the course table (short English phrase, key commands in backticks).
+   - `README.md`: add the new topic to the course's row in the course table (short English phrase, key commands in backticks). Keep the row to about two lines: with several new lessons, or when the row is already long, merge related topics into one phrase instead of listing every lesson.
    - If the lesson broadens the course, update the course `description` too.
 
 8. **Verify**
    - Run the name check (see "Check names") and fix every error.
-   - Start the `static` preview (`.claude/launch.json`, port 5173). Run `window.app.openCourse('<course-id>'); window.app.selectLesson('<lesson-id>')`, check there are no console errors, images load (`naturalWidth > 0`), and the lesson renders. Take a screenshot.
+   - Start the `static` preview (`.claude/launch.json`, port 5173). Open `http://localhost:5173/#/<course-id>/<lesson-id>`, check the URL stays on that lesson (a wrong id falls back to another page), there are no console errors, images load (`naturalWidth > 0`), and the lesson renders. Take a screenshot.
 
-9. **Commit only when the user asks.** Use the repo style: `docs(<course-id>): add lesson on <topic>`, with a short bullet body.
+9. **Commit only when the user asks.** Use the repo style: `docs(<course-id>): add lesson on <topic>`, with a short bullet body. The site is public on Netlify, so check the new images and lesson text before `git add`:
+   - [ ] No email addresses, real names, avatars or account IDs.
+   - [ ] No internal URLs, project IDs, package names or order numbers that are not already public.
+   - [ ] No tokens, keys or passwords, including in code samples and terminal output.
+
+   Tell the user about anything you find and let them decide (crop, blur or replace) before committing.
 
 ## Gotchas
 
